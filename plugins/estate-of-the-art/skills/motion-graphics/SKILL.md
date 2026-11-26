@@ -60,11 +60,11 @@ Placement: 16:9 keeps text inside a 5% margin; 9:16 keeps it out of the top tent
 | `effort` | `medium`; `light` for a small change or a single card |
 | `media_budget_credits` | `0` |
 | `reference_assets` | the base video ("the base video: draw the overlays over it; keep its picture, timing and sound exactly"), the logo ("the agency logo, use as is"), the headshot ("the agent's photo for the lower third") |
-| `cloud_project_id` | only to change a video this agent made |
+| `edit_job_id` | only to change a video this agent made: that result's job id |
 
-The call returns a `cloud_project_id` and a card that follows the turn. In Review it waits for the user's Generate; in Auto it starts at once. Tell the user what the card shows and end the turn. When the next step needs the result, `check_job({ job_id: <cloud_project_id> })` once.
+The call starts the turn at once (about one to three minutes) and returns a `job_id` with a card that follows it. Tell the user what is being made and end the turn. When the next step needs the result, `check_job({ job_id })`.
 
-**Standalone cards** (a title card before the tour, an end card after): the same call without the base video, the card's own length (3 to 5 s), then join with `merge_media({ video_urls: [title, cut, end] })`, or put the card's URL on the video project's timeline and assemble again.
+**Standalone cards** (a title card before the tour, an end card after): the same call without the base video, the card's own length (3 to 5 s), then join with `merge_media({ operation: "merge_videos", video_urls: [title, cut, end] })`, or put the card's URL on the video project's timeline and assemble again.
 
 **For several aspects**, one turn per aspect at its own size; copy and timing identical, layout adapted.
 
@@ -74,7 +74,7 @@ The call returns a `cloud_project_id` and a card that follows the turn. In Revie
 
 ## 5. Changes and delivery
 
-A change is another turn with the same `cloud_project_id` and the feedback as `prompt` ("Move the price tag to the top right and make it 20% smaller"), usually `effort: "light"`. Changes the user makes in the card update it in place: do not repeat them. Deliver the URL, the final cost the result states, and the elements included.
+A change is another turn with `edit_job_id` set to the last result's job id and the feedback as `prompt` ("Move the price tag to the top right and make it 20% smaller"), usually `effort: "light"`. Changes the user makes in the card update it in place: do not repeat them. Deliver the URL, the final cost the result states, and the elements included.
 
 ## When something goes wrong
 
