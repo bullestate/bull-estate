@@ -17,7 +17,7 @@ The cloud motion agent draws graphics in code (HyperFrames: HTML on a timeline) 
 - **Keep the disclosure label.** The cut's "AI-enhanced", "Virtually staged" or "Artist's impression" label stays visible, and no graphic covers it. When the cut has none and the footage needs one, the overlay draws it in a corner.
 - **Price before spending.** `estimate_generation({ operation: "motion_graphics" })` before the first turn and give it beside `get_credits_balance`. `media_budget_credits: 0` unless the user wants generated images.
 - **One turn, one card.** Agent turns follow the account's Review or Auto setting; in Review the card's Generate is the user's. Call nothing to wait.
-- **No extra takes; lost is not failed.** One turn per request; `check_job` with the `cloud_project_id` once when the result is needed. Never start a duplicate turn while one runs.
+- **No extra takes; lost is not failed.** One turn per request; `check_job` with the returned `job_id` once when the result is needed. Never start a duplicate turn while one runs.
 - **Read the model first.** The agent picks its own models for anything it generates. Any frame or clip you make yourself for it goes through `get_model_params({ model })` first.
 - Argument names not given here are in each tool's own schema.
 
