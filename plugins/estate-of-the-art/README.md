@@ -1,0 +1,43 @@
+# Estate of the Art
+
+Real-estate video inside Claude. Upload listing photos, a floor plan or architectural renders and get a cinematic property video with narration (a voiceover or an on-camera presenter), captions and branded motion graphics, in 16:9 for the listing and 9:16 for Reels, TikTok and Shorts.
+
+## Install
+
+```text
+/plugin install estate-of-the-art@estate-of-the-art-marketplace
+```
+
+The marketplace is local for now: add it first with `/plugin marketplace add <path to estate-of-the-art-plugin>`.
+
+## Connect
+
+The plugin talks to the Estate of the Art MCP server.
+
+- Production: `https://estateoftheart.app/mcp` (the URL in `.mcp.json`). Development: `http://localhost:3001/mcp`.
+- Production: `https://estateoftheart.app/mcp`.
+
+In Claude Code run `/mcp`, choose `estate-of-the-art` and sign in. In Claude desktop or web, open the plugin's Connectors tab, press Connect and sign in.
+
+## Skills
+
+| Skill | Use it for |
+|---|---|
+| `estate-of-the-art` | Getting started, account and credits, uploads, mixed requests |
+| `listing-video` | Real listing photos into a cinematic tour, 16:9 and 9:16 |
+| `virtual-staging` | Empty rooms staged as stills and video, with before/after |
+| `floorplan-to-video` | A 2D plan or design sketch into photoreal rooms and a walkthrough |
+| `render-to-film` | Architectural visualizations and pre-construction launch films |
+| `presenter-video` | An on-camera presenter, stock or your own Character |
+| `voiceover` | Narration in English (ElevenLabs) and Hebrew (Deepdub) |
+| `characters` | Browse stock presenters and narrators, or create your own |
+| `social-reel` | 9:16 reels of 15 to 30 seconds, hook first |
+| `twilight-luxury` | Twilight and sky replacement, cloud motion, drone-feel exteriors |
+| `captions` | Burned-in or sidecar subtitles, including Hebrew |
+| `motion-graphics` | Branded titles, price tags, agent lower thirds, maps and end cards |
+| `examples` | Find and reuse a proven prompt from the examples catalog |
+| `submit-feedback` | Send product feedback to the Estate of the Art team |
+
+## Honest listings
+
+Real listings never change structure, windows, views or fixed fixtures. Staged, generated or enhanced media carries a "Virtually staged" or "AI-enhanced" label by default, and the original photos are kept, as California AB 723 and most MLS rules require.

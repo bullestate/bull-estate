@@ -1,0 +1,15 @@
+node_modules/
+.DS_Store
+*.log
+.claude/
+*.zip
+
+# Agent notes stay local, as in creative-claw-marketplace.
+CLAUDE.md
+AGENTS.md
+
+# Local-only working files (notes, drafts, builds). Never committed.
+/local/
+
+# Eval scenarios and fixtures stay local.
+/evals/

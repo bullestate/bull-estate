@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "estate-of-the-art": {
+      "type": "http",
+      "url": "https://estateoftheart.app/mcp"
+    }
+  }
+}

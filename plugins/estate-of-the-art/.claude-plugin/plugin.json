@@ -1,0 +1,37 @@
+{
+  "name": "estate-of-the-art",
+  "displayName": "Estate of the Art: Real-Estate Video from Photos, Floor Plans & Renders",
+  "description": "Turn listing photos, floor plans and architectural renders into cinematic real-estate videos. Property tour videos, virtual staging with before/after, floor plan to walkthrough, twilight and luxury exteriors, on-camera presenters and voiceover in English and Hebrew, captions, branded price and agent overlays, and 9:16 reels for Instagram, TikTok and YouTube Shorts. After adding, connect the Estate of the Art server and sign in.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Estate of the Art",
+    "url": "https://estateoftheart.app"
+  },
+  "homepage": "https://estateoftheart.app",
+  "license": "Apache-2.0",
+  "keywords": [
+    "real-estate-video",
+    "listing-video",
+    "property-video",
+    "property-tour",
+    "house-tour-video",
+    "virtual-tour",
+    "virtual-staging",
+    "floor-plan-to-video",
+    "architectural-visualization",
+    "pre-construction-marketing",
+    "real-estate-marketing",
+    "realtor-tools",
+    "twilight-photos",
+    "sky-replacement",
+    "real-estate-reels",
+    "ai-video-generator",
+    "image-to-video",
+    "voiceover",
+    "hebrew-voiceover",
+    "ai-presenter",
+    "captions",
+    "motion-graphics",
+    "estateoftheart"
+  ]
+}
