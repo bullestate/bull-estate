@@ -50,7 +50,7 @@ Ask one question when it is unknown: a stock voice, a designed voice, or their o
 
 | Voice | Call | What happens |
 |---|---|---|
-| Stock (English) | `update_character({ id, voice_model: "speech/elevenlabs-v4", voice_id })` | Reuse an English stock voice; `get_model_params({ model: "speech/elevenlabs-v4" })` lists the IDs; nothing is generated |
+| Stock (English) | `update_character({ id, voice_model: "speech/elevenlabs-v4", voice_id })` | Reuse an English stock Character's voice: its `voice_id` is in the `search_characters` result; nothing is generated |
 | Designed | `design_voice({ prompt: "<description>", character_id: id })`, then `update_character({ id, voice_preview_id })` | Three auditions in the card; the user picks one and it is saved on this Character |
 | Cloned | `clone_voice({ character_id: id, consent: true })` | Opens the voice-capture card: it records consent, gives a reading script in the user's language, clones, plays a test line |
 
