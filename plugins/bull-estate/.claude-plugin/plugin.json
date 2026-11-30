@@ -10,6 +10,8 @@
   "homepage": "https://bullestate.co",
   "repository": "https://github.com/bullestate/bull-estate",
   "license": "Apache-2.0",
+  "privacyPolicyUrl": "https://bullestate.co/privacy/",
+  "termsOfServiceUrl": "https://bullestate.co/terms/",
   "keywords": [
     "real-estate-video",
     "listing-video",
