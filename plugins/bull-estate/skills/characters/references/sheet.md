@@ -4,7 +4,7 @@ Only when `create_character` showed no sheet options, or the user wants another 
 
 ## The method: a layout board plus the face
 
-Image 1 is the server's layout board (a grey mannequin posed in three panels), Image 2 the face photo. The board fixes framing, crop and scale, so the model only dresses the figure and gives it the face. Without it, GPT Image tends to draw a second head and Seedream draws the front figure too large. The board's URL is in `get_model_params` for the sheet model (on Creative Claw it was `/character-sheet/layout-neutral.jpg` on the app's domain).
+Image 1 is the server's layout board (a grey mannequin posed in three panels), Image 2 the face photo. The board fixes framing, crop and scale, so the model only dresses the figure and gives it the face. Without it, GPT Image tends to draw a second head and Seedream draws the front figure too large. The board's URL is in `get_model_params` for the sheet model.
 
 ## Settings
 

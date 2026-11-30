@@ -4,7 +4,7 @@ node_modules/
 .claude/
 *.zip
 
-# Agent notes stay local, as in creative-claw-marketplace.
+# Agent notes stay local.
 CLAUDE.md
 AGENTS.md
 

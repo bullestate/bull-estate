@@ -1,13 +1,15 @@
 ---
-name: estate-of-the-art
-description: "Route general, mixed or account requests for Estate of the Art, the real-estate video studio. Use for a first run or 'what can you do', credits and past charges, uploading or organizing listing photos, plans and renders, checking a job, or a request that spans several deliverables; prefer a focused skill for one clear outcome."
+name: bull-estate
+description: "Route general, mixed or account requests for Bull Estate, the real-estate video studio. Use for a first run or 'what can you do', credits and past charges, uploading or organizing listing photos, plans and renders, checking a job, or a request that spans several deliverables; prefer a focused skill for one clear outcome."
 ---
 
-# Estate of the Art
+# Bull Estate
 
-Estate of the Art turns listing photos, floor plans and architectural renders into cinematic property videos with narration (a voiceover or an on-camera presenter), captions and branded motion graphics. This skill routes the request, runs the first session, and handles the account, uploads and jobs. The focused skills hold the production steps.
+Bull Estate turns listing photos, floor plans and architectural renders into cinematic property videos with narration (a voiceover or an on-camera presenter), captions and branded motion graphics. This skill routes the request, runs the first session, and handles the account, uploads and jobs. The focused skills hold the production steps.
 
-**Not connected yet?** If no Estate of the Art tools (such as `list_models` or `generate_video`) are available, the plugin is installed but the server is not connected. In Claude Code the user runs `/mcp`, picks `estate-of-the-art` and signs in; in Claude desktop or web they open the plugin's Connectors tab and press Connect. Then they ask again. Do not substitute other tools or describe a result that was not generated.
+**Not connected yet?** If no Bull Estate tools (such as `list_models` or `generate_video`) are available, the plugin is installed but the server is not connected. In Claude Code the user runs `/mcp`, picks `bull-estate` and signs in; in Claude desktop or web they open the plugin's Connectors tab and press Connect. Then they ask again. Do not substitute other tools or describe a result that was not generated.
+
+The server may still call itself Estate of the Art, Bull Estate's former name, in its instructions, tool descriptions and results, and its links may use `estateoftheart.app`. It is the same service; call it Bull Estate to the user.
 
 ## Route the request
 
@@ -47,7 +49,7 @@ A request with several parts runs one focused skill per part, in this order: the
 
 ## First run
 
-One message, no tool calls, in the user's language: Estate of the Art makes property videos from photos, plans or renders, with a narrator or presenter, captions and the agent's branding. Ask what they have (photos of a listing, a plan, renders), the property's address and highlights, the language, and whether a presenter should appear on camera. Offer `examples` to see finished pieces.
+One message, no tool calls, in the user's language: Bull Estate makes property videos from photos, plans or renders, with a narrator or presenter, captions and the agent's branding. Ask what they have (photos of a listing, a plan, renders), the property's address and highlights, the language, and whether a presenter should appear on camera. Offer `examples` to see finished pieces.
 
 Then, one step per message and each optional:
 

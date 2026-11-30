@@ -13,7 +13,7 @@ These were checked on Deepdub's model with transcripts.
 
 - **No niqqud.** The model chooses vowels from context; niqqud made it misread words in testing.
 - **English words in Hebrew letters.** Brand names and terms written in Latin letters inside Hebrew were sometimes spelled out letter by letter. Write them as they sound: אייפון, לינקדאין, וי איי פי, פנטהאוז, לופט, סמארט הום.
-- **Brand and project names** spelled the way they should sound: אסטייט אוף דה ארט.
+- **Brand and project names** spelled the way they should sound: בול אסטייט.
 - **Money with its units.** 2,450,000 שקלים, or for agorot "149 שקלים ו-90 אגורות". "2.45 מ׳ ש״ח" is read badly: write "שני מיליון ארבע מאות וחמישים אלף שקלים" or "2,450,000 שקלים".
 - **Phone numbers as one hyphenated number:** 054-1234567 is read digit by digit. Groups separated by commas are read as whole numbers and the leading zero is dropped.
 - **Dates and plain numbers** read correctly: "כניסה ב-1 במרץ 2027".

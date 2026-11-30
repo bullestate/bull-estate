@@ -1,28 +1,29 @@
-# Estate of the Art
+# Bull Estate
 
 Real-estate video inside Claude. Upload listing photos, a floor plan or architectural renders and get a cinematic property video with narration (a voiceover or an on-camera presenter), captions and branded motion graphics, in 16:9 for the listing and 9:16 for Reels, TikTok and Shorts.
 
 ## Install
 
 ```text
-/plugin install estate-of-the-art@estate-of-the-art-marketplace
+/plugin marketplace add bullestate/bull-estate
+/plugin install bull-estate@bull-estate
 ```
 
-Add the marketplace first: `/plugin marketplace add <path to the estate-of-the-art-plugin folder>`.
+Claude.ai, Claude Desktop, ChatGPT and Codex: see the [install guide](https://bullestate.co/how-to-connect/).
 
 ## Connect
 
-The plugin talks to the Estate of the Art MCP server.
+The plugin talks to the Bull Estate MCP server.
 
 The server is `https://estateoftheart.app/mcp` (the URL in `.mcp.json`).
 
-In Claude Code run `/mcp`, choose `estate-of-the-art` and sign in. In Claude desktop or web, open the plugin's Connectors tab, press Connect and sign in.
+In Claude Code run `/mcp`, choose `bull-estate` and sign in. In Claude desktop or web, open the plugin's Connectors tab, press Connect and sign in.
 
 ## Skills
 
 | Skill | Use it for |
 |---|---|
-| `estate-of-the-art` | Getting started, account and credits, uploads, mixed requests |
+| `bull-estate` | Getting started, account and credits, uploads, mixed requests |
 | `listing-video` | Real listing photos into a cinematic tour, 16:9 and 9:16 |
 | `virtual-staging` | Empty rooms staged as stills and video, with before/after |
 | `floorplan-to-video` | A 2D plan or design sketch into photoreal rooms and a walkthrough |
@@ -37,7 +38,7 @@ In Claude Code run `/mcp`, choose `estate-of-the-art` and sign in. In Claude des
 | `captions` | Burned-in or sidecar subtitles, including Hebrew |
 | `motion-graphics` | Branded titles, price tags, agent lower thirds, maps and end cards |
 | `examples` | Find and reuse a proven prompt from the examples catalog |
-| `submit-feedback` | Send product feedback to the Estate of the Art team |
+| `submit-feedback` | Send product feedback to the Bull Estate team |
 
 ## Honest listings
 

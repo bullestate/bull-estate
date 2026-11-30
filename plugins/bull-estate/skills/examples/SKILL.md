@@ -1,6 +1,6 @@
 ---
 name: examples
-description: "Search the Estate of the Art examples catalog of finished real-estate pieces (staging before/after, twilight exteriors, plan-to-walkthrough, Hebrew presenter tours, 9:16 reels) and reuse one's exact prompt, model, settings and Characters on the user's own property. Use for 'show me examples', 'what can it do', 'make it like this one', or to start from a proven prompt."
+description: "Search the Bull Estate examples catalog of finished real-estate pieces (staging before/after, twilight exteriors, plan-to-walkthrough, Hebrew presenter tours, 9:16 reels) and reuse one's exact prompt, model, settings and Characters on the user's own property. Use for 'show me examples', 'what can it do', 'make it like this one', or to start from a proven prompt."
 ---
 
 # Examples

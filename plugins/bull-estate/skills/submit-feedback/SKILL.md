@@ -1,6 +1,6 @@
 ---
 name: submit-feedback
-description: "Send actionable product and quality feedback to the Estate of the Art team when the user asks or agrees to send a report: a tool failure, a bad staging or video result, a confusing step, a missing feature, or praise. Not for refund requests or for fixing the media itself."
+description: "Send actionable product and quality feedback to the Bull Estate team when the user asks or agrees to send a report: a tool failure, a bad staging or video result, a confusing step, a missing feature, or praise. Not for refund requests or for fixing the media itself."
 ---
 
 # Submit feedback
@@ -9,7 +9,7 @@ Turn the user's report into one concise, useful `submit_feedback` call. Feedback
 
 Include this skill's name, and any other skill actually followed, in the optional `skills_used` field when the tool offers it. Never send other plugin names, private data or local paths.
 
-**Not connected yet?** If no Estate of the Art tools (such as `list_models`) are available, the server is not connected: in Claude Code the user runs `/mcp` and signs in to `estate-of-the-art`; in Claude desktop or web they open the plugin's Connectors tab and press Connect. Do not describe a report that was not sent.
+**Not connected yet?** If no Bull Estate tools (such as `list_models`) are available, the server is not connected: in Claude Code the user runs `/mcp` and signs in to `bull-estate`; in Claude desktop or web they open the plugin's Connectors tab and press Connect. Do not describe a report that was not sent.
 
 ## When to offer
 
@@ -33,7 +33,7 @@ A generation that produced a playable result is charged even if the user is not 
 - Disappointing creative result, no malfunction: `generation_quality`.
 - Failed, corrupt or unplayable output is a bug, even when a URL exists.
 - Check the job's real charge and refund with `manage_account` (its activity section) instead of guessing from a status.
-- A user who wants a refund or compensation: point them to the support contact on estateoftheart.app with the job ID and a short description, and offer to report the underlying quality issue separately. Do not infer refund intent, suggest compensation or promise a response time.
+- A user who wants a refund or compensation: point them to the support contact on bullestate.co with the job ID and a short description, and offer to report the underlying quality issue separately. Do not infer refund intent, suggest compensation or promise a response time.
 
 ## Build the report
 
@@ -69,7 +69,7 @@ attemptedTask: Hebrew presenter tour captions
 
 ## Skill problems you notice
 
-The skills carry all of Estate of the Art's how-to, so a wrong or unclear step matters. With `source: "agent"` and `category: "confusing"`, report, without the user's private details:
+The skills carry all of Bull Estate's how-to, so a wrong or unclear step matters. With `source: "agent"` and `category: "confusing"`, report, without the user's private details:
 
 - a step whose tool name or argument did not match the tool's schema;
 - a prompt template that produced the same defect twice;

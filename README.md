@@ -1,44 +1,144 @@
-# Estate of the Art marketplace
+# Bull Estate
 
-The Claude plugin for [Estate of the Art](https://estateoftheart.app): listing photos, floor plans and architectural renders in, cinematic real-estate videos out, with voiceover or an on-camera presenter, captions and branded motion graphics.
+**A real-estate video plugin for Claude, Claude Code, ChatGPT and Codex.** Start from a sketch, a 2D floor plan or listing photos. Bull Estate builds a Blender 3D model of the home, renders visualizations that stay true to that model, and cuts them into narrated listing films with captions and the agent's branding.
 
-The plugin and its skills are local and unpublished for now.
+> [bullestate.co](https://bullestate.co) | [Pricing](https://bullestate.co/pricing/) | [Install guide](https://bullestate.co/how-to-connect/)
 
-## Install locally
+Everything runs on Bull Estate's hosted MCP server at `https://estateoftheart.app/mcp` (the host still carries Bull Estate's former name). You sign in once in the browser; there are no API keys to copy, and one account and credit balance work in every client.
 
-In Claude Code:
+---
+
+## Install
+
+### Claude Code
 
 ```text
-/plugin marketplace add /Users/itay/Documents/dev/tinyworks/estate-of-the-art-plugin
-/plugin install estate-of-the-art@estate-of-the-art-marketplace
+/plugin marketplace add bullestate/bull-estate
+/plugin install bull-estate@bull-estate
 ```
 
-Then run `/mcp`, pick `estate-of-the-art` and sign in. After editing skills, `/reload-plugins`.
+Then run `/mcp`, select **bull-estate** and sign in. The plugin brings the connection and all the skills below.
 
-## MCP server
+### Claude.ai and Claude Desktop
 
-`plugins/estate-of-the-art/.mcp.json` points at production, `https://estateoftheart.app/mcp`. For local development, change it to `http://localhost:3001/mcp` and run `pnpm dev` in the app repo.
+1. Open [claude.ai/customize/connectors](https://claude.ai/customize/connectors?modal=add-custom-connector), which opens the **Add custom connector** dialog. In Claude Desktop, open **Customize** → **Connectors** and add a custom connector.
+2. Name it `Bull Estate` and paste the URL `https://estateoftheart.app/mcp`.
+3. Click **Add**, then **Authenticate**, and sign in.
 
-Production is `https://estateoftheart.app/mcp`. Switch the URL in `.mcp.json` before publishing a version for real users.
+A connector added on claude.ai also appears in Claude Desktop and on mobile. To get the skills as well, add the plugin instead of the connector: in **Customize** → **Plugins**, under **Personal plugins**, click **+** → **Add marketplace**, paste `bullestate/bull-estate`, add Bull Estate, then open the plugin's **Connectors** tab, press **Connect**, click **Add** and sign in.
 
-## Layout
+Use one of the two, not both: two connections to the same server make Claude's sign-in fail. On Team and Enterprise plans, an admin may need to allow custom connectors and plugins.
+
+### ChatGPT
+
+1. Open [ChatGPT Plugins](https://chatgpt.com/plugins), select **+**, then **Add custom MCP server**.
+2. Name it `Bull Estate`. Under **Connection**, enter `https://estateoftheart.app/mcp`.
+3. Set authentication to OAuth, review the warning and select **I understand and want to continue**.
+4. Select **Create as a plugin**, install it and sign in.
+5. In a new chat, type `@` and pick **Bull Estate**.
+
+Your account or workspace policy decides whether you can add custom MCP servers; on a workspace plan, ask your admin if the option is missing.
+
+### Codex
+
+```bash
+codex mcp add bull-estate --url https://estateoftheart.app/mcp
+codex mcp login bull-estate
+```
+
+The second command opens the browser sign-in. Then start a new Codex session and ask it to use Bull Estate.
+
+ChatGPT and Codex get the MCP tools. The skills in this repository are packaged as a Claude plugin.
+
+---
+
+## What you get
+
+### Skills
+
+The `bull-estate` skill routes a request to the focused skill for it and handles the first run, credits, uploads and jobs. Each focused skill is a full playbook: the tool sequence, approval points, camera language, and the fidelity and labelling rules.
+
+| Skill | What it does |
+| --- | --- |
+| [`bull-estate`](plugins/bull-estate/skills/bull-estate/SKILL.md) | Route general, mixed or account requests for Bull Estate, the real-estate video studio. |
+| [`3d-model`](plugins/bull-estate/skills/3d-model/SKILL.md) | Build and edit a hosted Blender 3D model of a property from floor plans, sections, elevations, renders or a description, step by step, with a preview render after each step and an interactive viewer for the user. |
+| [`floorplan-to-video`](plugins/bull-estate/skills/floorplan-to-video/SKILL.md) | Turn a 2D floor plan, a raw design sketch or an off-plan layout into photoreal rooms and a walkthrough video: a 3D overview, eye-level room stills in one consistent finish, then a tour. |
+| [`listing-video`](plugins/bull-estate/skills/listing-video/SKILL.md) | Turn real listing photos of a home into a cinematic property tour video, a 16:9 master plus a 9:16 cut, with slow dolly, push-in, reveal and parallax moves that keep every room exactly as photographed. |
+| [`virtual-staging`](plugins/bull-estate/skills/virtual-staging/SKILL.md) | Virtually stage empty or vacant rooms from real listing photos: furnished stills in a chosen style, before/after comparisons and short staged video clips, labelled 'Virtually staged'. |
+| [`render-to-film`](plugins/bull-estate/skills/render-to-film/SKILL.md) | Turn architectural visualizations and CGI renders of a development into a cinematic launch film: aerial and facade moves, lobby and amenity sequences, unit interiors, views, narration and a developer end card, labelled as an artist's impression. |
+| [`twilight-luxury`](plugins/bull-estate/skills/twilight-luxury/SKILL.md) | Give exterior and view shots a luxury finish: day-to-dusk twilight conversion, sky replacement, glowing windows, moving clouds and water, a slow drone-feel rise, and a day-to-night time-lapse, with before/after and an 'AI-enhanced' label. |
+| [`presenter-video`](plugins/bull-estate/skills/presenter-video/SKILL.md) | Put an on-camera presenter in a property video: a stock agent, architect or designer Character, or the user's own digital twin, standing in the real rooms and speaking the script in their saved voice, intercut with tour shots. |
+| [`voiceover`](plugins/bull-estate/skills/voiceover/SKILL.md) | Write and record property narration: a listing script timed to the shots, spoken by a stock narrator or the user's own Character, in English with ElevenLabs or Hebrew with Deepdub, with correct prices, addresses and names. |
+| [`music`](plugins/bull-estate/skills/music/SKILL.md) | Generate a music bed for a property video with ElevenLabs Music: a calm underscore under narration, a punchy track for a reel, an intro or outro sting, timed to the video's length, then laid on the timeline so it dips under the voice. |
+| [`characters`](plugins/bull-estate/skills/characters/SKILL.md) | Browse the stock presenters and narrators (luxury agent, neighbourhood agent, architect, interior designer, English and Hebrew voices) or create the user's own Character: an approved character sheet plus a stock, designed or consented cloned voice. |
+| [`captions`](plugins/bull-estate/skills/captions/SKILL.md) | Add subtitles to a property video: burned-in captions in a clean, highlighted or bold reel style, or a sidecar SRT/VTT file for YouTube and listing portals, in English, Hebrew (right to left) and other languages, with street, agent and brand names spelled right. |
+| [`motion-graphics`](plugins/bull-estate/skills/motion-graphics/SKILL.md) | Add branded motion graphics to a property video through the cloud motion agent: an opening title with the address, 'Just listed' or open-house badges, price tag, room labels, beds/baths/size callouts, the agent's lower third, a location card, a before/after wipe and an end card with logo and contact. |
+| [`social-reel`](plugins/bull-estate/skills/social-reel/SKILL.md) | Make a vertical 9:16 property reel of 15 to 30 seconds for Instagram Reels, TikTok or YouTube Shorts: hook in the first second, quick 2 to 3 second shots, on-screen text, captions, price and call to action. |
+| [`examples`](plugins/bull-estate/skills/examples/SKILL.md) | Search the Bull Estate examples catalog of finished real-estate pieces (staging before/after, twilight exteriors, plan-to-walkthrough, Hebrew presenter tours, 9:16 reels) and reuse one's exact prompt, model, settings and Characters on the user's own property. |
+| [`submit-feedback`](plugins/bull-estate/skills/submit-feedback/SKILL.md) | Send actionable product and quality feedback to the Bull Estate team when the user asks or agrees to send a report: a tool failure, a bad staging or video result, a confusing step, a missing feature, or praise. |
+
+### MCP tools
+
+One connection to the server gives every client these tools:
+
+| Category | Tools |
+| --- | --- |
+| **Image** | `generate_image`, `load_image` |
+| **Video** | `generate_video`, `check_job` |
+| **3D models** | `create_3d_model`, `run_3d_python`, `get_3d_model`, `show_3d_model`, `render_3d_video` |
+| **Motion graphics** | `generate_motion_graphics` |
+| **Speech and music** | `generate_speech`, `design_voice`, `clone_voice`, `transcribe`, `generate_music`, `list_speech_pronunciations`, `add_speech_pronunciations`, `delete_speech_pronunciations` |
+| **Media editing** | `trim_video`, `scale_video`, `extract_frames`, `merge_media`, `add_audio_to_video`, `overlay_images`, `stitch_clips`, `add_subtitles`, `show_media` |
+| **Models and examples** | `list_models`, `get_model_params`, `search_examples`, `get_example` |
+| **Assets** | `search_assets`, `update_asset`, `delete_asset`, `upload_asset`, `import_media`, `get_upload_url`, `confirm_upload`; `import_chatgpt_media` in ChatGPT |
+| **Characters** | `search_characters`, `create_character`, `update_character`, `delete_character` |
+| **Video projects** | `create_video_project`, `update_video_project`, `get_video_project`, `list_video_projects`, `delete_video_project`, `render_video_shots`, `assemble_video` |
+| **Feedback** | `submit_feedback` |
+| **Cost and account** | `estimate_generation`, `manage_account`, `get_credits_balance` |
+
+---
+
+## Models
+
+| Kind | Models |
+| --- | --- |
+| Video | Seedance 2.5, Seedance 2.5 Flash and Seedance 2.0 Mini (a 480p draft first, 1080p for approved takes), MAGI-2, Wan 3.0 |
+| Images | GPT Image 2.5, Seedream 5.5 |
+| 3D | Blender, rendered with Cycles on cloud GPUs |
+| Speech and music | ElevenLabs (voices, voice design, voice cloning, transcription and music), Deepdub for Hebrew |
+
+The live catalog comes from `list_models`, and `get_model_params` returns each model's settings, limits and directing guide.
+
+---
+
+## Credits and pricing
+
+Bull Estate runs on credits; one credit is one cent. The price of each image, video, voice or GPU tour shows before anything renders, and failed renders are refunded. Building the 3D model and its preview renders are free. Current prices are at [bullestate.co/pricing](https://bullestate.co/pricing/); questions go to [hello@bullestate.co](mailto:hello@bullestate.co).
+
+---
+
+## Honest listings
+
+In photos of a real listing, Bull Estate never changes the structure, windows, views or fixed fixtures; only what you ask for changes. Staged, AI-enhanced and generated media carries a label by default ("Virtually staged", "AI-enhanced", "AI visualization", "Artist's impression" or "AI-generated presenter"), and the original photos are kept and delivered alongside, as California AB 723 and most MLS rules require.
+
+---
+
+## Repository layout
 
 ```
-.claude-plugin/marketplace.json
-plugins/estate-of-the-art/
-  .claude-plugin/plugin.json
-  .mcp.json
+.claude-plugin/marketplace.json     Marketplace manifest
+plugins/bull-estate/
+  .claude-plugin/plugin.json        Plugin manifest
+  .mcp.json                         The Bull Estate MCP server
   README.md
-  skills/<skill>/SKILL.md
-  skills/<skill>/references/*.md
+  skills/<skill>/SKILL.md           One skill per outcome
+  skills/<skill>/references/*.md    Longer reference material
 ```
 
-## Validate
+Check the manifests with `claude plugin validate .`.
 
-```bash
-claude plugin validate .
-```
+---
 
-```bash
-claude plugin validate plugins/estate-of-the-art
-```
+## License
+
+[Apache-2.0](LICENSE)

@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "estate-of-the-art": {
+    "bull-estate": {
       "type": "http",
       "url": "https://estateoftheart.app/mcp"
     }
