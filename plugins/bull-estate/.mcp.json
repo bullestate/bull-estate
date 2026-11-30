@@ -2,7 +2,7 @@
   "mcpServers": {
     "bull-estate": {
       "type": "http",
-      "url": "https://estateoftheart.app/mcp"
+      "url": "https://app.bullestate.co/mcp"
     }
   }
 }

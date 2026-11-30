@@ -15,7 +15,7 @@ Claude.ai, Claude Desktop, ChatGPT and Codex: see the [install guide](https://bu
 
 The plugin talks to the Bull Estate MCP server.
 
-The server is `https://estateoftheart.app/mcp` (the URL in `.mcp.json`).
+The server is `https://app.bullestate.co/mcp` (the URL in `.mcp.json`).
 
 In Claude Code run `/mcp`, choose `bull-estate` and sign in. In Claude desktop or web, open the plugin's Connectors tab, press Connect and sign in.
 

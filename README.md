@@ -4,7 +4,7 @@
 
 > [bullestate.co](https://bullestate.co) | [Pricing](https://bullestate.co/pricing/) | [Install guide](https://bullestate.co/how-to-connect/)
 
-Everything runs on Bull Estate's hosted MCP server at `https://estateoftheart.app/mcp` (the host still carries Bull Estate's former name). You sign in once in the browser; there are no API keys to copy, and one account and credit balance work in every client.
+Everything runs on Bull Estate's hosted MCP server at `https://app.bullestate.co/mcp`. You sign in once in the browser; there are no API keys to copy, and one account and credit balance work in every client.
 
 ---
 
@@ -22,7 +22,7 @@ Then run `/mcp`, select **bull-estate** and sign in. The plugin brings the conne
 ### Claude.ai and Claude Desktop
 
 1. Open [claude.ai/customize/connectors](https://claude.ai/customize/connectors?modal=add-custom-connector), which opens the **Add custom connector** dialog. In Claude Desktop, open **Customize** → **Connectors** and add a custom connector.
-2. Name it `Bull Estate` and paste the URL `https://estateoftheart.app/mcp`.
+2. Name it `Bull Estate` and paste the URL `https://app.bullestate.co/mcp`.
 3. Click **Add**, then **Authenticate**, and sign in.
 
 A connector added on claude.ai also appears in Claude Desktop and on mobile. To get the skills as well, add the plugin instead of the connector: in **Customize** → **Plugins**, under **Personal plugins**, click **+** → **Add marketplace**, paste `bullestate/bull-estate`, add Bull Estate, then open the plugin's **Connectors** tab, press **Connect**, click **Add** and sign in.
@@ -32,7 +32,7 @@ Use one of the two, not both: two connections to the same server make Claude's s
 ### ChatGPT
 
 1. Open [ChatGPT Plugins](https://chatgpt.com/plugins), select **+**, then **Add custom MCP server**.
-2. Name it `Bull Estate`. Under **Connection**, enter `https://estateoftheart.app/mcp`.
+2. Name it `Bull Estate`. Under **Connection**, enter `https://app.bullestate.co/mcp`.
 3. Set authentication to OAuth, review the warning and select **I understand and want to continue**.
 4. Select **Create as a plugin**, install it and sign in.
 5. In a new chat, type `@` and pick **Bull Estate**.
@@ -42,7 +42,7 @@ Your account or workspace policy decides whether you can add custom MCP servers;
 ### Codex
 
 ```bash
-codex mcp add bull-estate --url https://estateoftheart.app/mcp
+codex mcp add bull-estate --url https://app.bullestate.co/mcp
 codex mcp login bull-estate
 ```
 
