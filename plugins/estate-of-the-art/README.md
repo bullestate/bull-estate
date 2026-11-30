@@ -8,14 +8,13 @@ Real-estate video inside Claude. Upload listing photos, a floor plan or architec
 /plugin install estate-of-the-art@estate-of-the-art-marketplace
 ```
 
-The marketplace is local for now: add it first with `/plugin marketplace add <path to estate-of-the-art-plugin>`.
+Add the marketplace first: `/plugin marketplace add <path to the estate-of-the-art-plugin folder>`.
 
 ## Connect
 
 The plugin talks to the Estate of the Art MCP server.
 
-- Production: `https://estateoftheart.app/mcp` (the URL in `.mcp.json`). Development: `http://localhost:3001/mcp`.
-- Production: `https://estateoftheart.app/mcp`.
+The server is `https://estateoftheart.app/mcp` (the URL in `.mcp.json`).
 
 In Claude Code run `/mcp`, choose `estate-of-the-art` and sign in. In Claude desktop or web, open the plugin's Connectors tab, press Connect and sign in.
 
@@ -28,8 +27,10 @@ In Claude Code run `/mcp`, choose `estate-of-the-art` and sign in. In Claude des
 | `virtual-staging` | Empty rooms staged as stills and video, with before/after |
 | `floorplan-to-video` | A 2D plan or design sketch into photoreal rooms and a walkthrough |
 | `render-to-film` | Architectural visualizations and pre-construction launch films |
+| `3d-model` | A Blender 3D model built from plans, with a viewer, plan checks and GPU tour videos |
 | `presenter-video` | An on-camera presenter, stock or your own Character |
 | `voiceover` | Narration in English (ElevenLabs) and Hebrew (Deepdub) |
+| `music` | Music beds and stings with ElevenLabs Music, timed to the video and ducked under narration |
 | `characters` | Browse stock presenters and narrators, or create your own |
 | `social-reel` | 9:16 reels of 15 to 30 seconds, hook first |
 | `twilight-luxury` | Twilight and sky replacement, cloud motion, drone-feel exteriors |

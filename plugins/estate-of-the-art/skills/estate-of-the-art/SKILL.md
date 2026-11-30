@@ -16,9 +16,11 @@ Estate of the Art turns listing photos, floor plans and architectural renders in
 | A tour video from real listing photos | `listing-video` |
 | Empty rooms furnished, a before/after | `virtual-staging` |
 | A floor plan or design sketch turned into rooms and a walkthrough | `floorplan-to-video` |
+| A 3D model of the home from its plans, a dollhouse view, a fly-through with true geometry | `3d-model` |
 | A launch film from CGI renders, a pre-construction project | `render-to-film` |
 | Someone on camera presenting the property | `presenter-video` |
 | Narration only, any language, Hebrew included | `voiceover` |
+| Background music, a soundtrack, a sting | `music` |
 | Pick a stock presenter or narrator, or make their own | `characters` |
 | A vertical reel for Instagram, TikTok or Shorts | `social-reel` |
 | Twilight, a new sky, moving clouds, a drone feel | `twilight-luxury` |
@@ -27,7 +29,7 @@ Estate of the Art turns listing photos, floor plans and architectural renders in
 | "Show me what's possible", a proven prompt to reuse | `examples` |
 | Tell the team about a bug, a bad result or a wish | `submit-feedback` |
 
-A request with several parts runs one focused skill per part, in this order: the pictures (listing, staging, plan, render, twilight), then voice, then the cut, then captions and overlays. One video project holds the whole piece, so later skills read it with `get_video_project` instead of asking again.
+A request with several parts runs one focused skill per part, in this order: the pictures (listing, staging, plan, render, twilight), then voice, then music, then the cut, then captions and overlays. One video project holds the whole piece, so later skills read it with `get_video_project` instead of asking again.
 
 ## House rules
 
@@ -63,6 +65,7 @@ Reuse before creating: check `search_assets`, `search_characters` and existing v
 | Files on the user's device, in a chat client | `import_media` opens the upload card. Several files at once; the user tags each photo's room (Exterior, Living, Kitchen, Bedrooms, Bathrooms, Plan) in the card. Use the returned URLs and tags |
 | Local files, in Claude Code | `get_upload_url` per file, upload the bytes with the returned method, URL and headers (an Azure upload needs `x-ms-blob-type: BlockBlob`), then `confirm_upload`. Phone photos are turned upright on confirm |
 | A direct image or video URL, a listing page's photo links | `upload_asset({ url })`, then `check_job` before using it |
+| A PDF (plan set, floor plans, up to 50 MB) | Any route above: type `document` with `get_upload_url`, or a PDF link with `upload_asset`. The first 30 pages come back as image assets tagged `pdf-page`, each with its URL and ID. You can't see inside the PDF: open a page with `load_image` before reading dimensions from it, and pass page URLs, not the PDF, to other tools. A password-protected PDF is refused; ask for an unlocked copy or the pages as images |
 | Earlier work | `search_assets` by name, tag or type |
 
 Name rooms only from what the photo shows, never from file names or upload order. Tag assets so later skills find them: `update_asset({ id, name, tags: ["property:<slug>", "room:kitchen", "original"] })`. Originals keep the `original` tag; never overwrite or delete them, because disclosure needs them. `delete_asset` only on the user's explicit request, naming what goes.

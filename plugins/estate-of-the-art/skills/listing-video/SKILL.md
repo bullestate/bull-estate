@@ -83,7 +83,7 @@ Show the video project (it opens a view; `get_video_project` after edits) with t
 
 ## 5. Narration, captions, overlays
 
-Offer once, in one message: a voiceover (`voiceover`), an on-camera presenter (`presenter-video`), captions (`captions`), and branded titles, price and agent card (`motion-graphics`). Narration is written to the shot order and lengths. Music is not generated here; a track the user owns can go on the timeline.
+Offer once, in one message: a voiceover (`voiceover`), an on-camera presenter (`presenter-video`), a music bed (`music`), captions (`captions`), and branded titles, price and agent card (`motion-graphics`). Narration is written to the shot order and lengths. Music comes after the narration is placed, at the project's length, with `duck: true` so it dips under the voice; a track the user owns can go on the timeline the same way.
 
 ## 6. Assemble and deliver
 

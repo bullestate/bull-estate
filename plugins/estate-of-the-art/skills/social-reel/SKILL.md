@@ -8,7 +8,7 @@ description: "Make a vertical 9:16 property reel of 15 to 30 seconds for Instagr
 A reel is built for the scroll: the best thing first, quick cuts, text that works with the sound off, and the call to action before the viewer leaves. It reuses existing tour clips where it can and renders native vertical shots where cropping would lose the room.
 
 **The user provides:** listing photos or an existing tour (video project or clips), the hook or the property's best feature, price and call to action, optional voiceover or a music track they own.
-**They get:** one 9:16 reel at 1080x1920, 15 to 30 s, with hook text, captions or on-screen text, price and CTA, and the disclosure label.
+**They get:** one 9:16 reel at 1080x1920, 15 to 30 s, with hook text, captions or on-screen text, a music bed, price and CTA, and the disclosure label.
 
 ## House rules
 
@@ -67,7 +67,7 @@ Group new renders into one `create_video_project` (or the listing's project with
 
 - Most reels play muted: every beat needs readable text. Hook text, room labels, price and CTA come from `motion-graphics` as one overlay over the cut, in the brand's colours.
 - Voiceover: an upbeat script at about 2.7 words per second (`voiceover`), then captions with a bold word-by-word look (`captions`, preset `bold_pop` or `one_word`).
-- Music: only a track the user owns or licensed, on the timeline under the voice. Trending platform audio is added by the user in the app, not here.
+- Music: a reel needs it more than a tour. Generate a punchy bed at the reel's length with the `music` skill (it starts on the beat and ends on a button) and put it on the timeline with `duck: true` under any voice; a track the user owns goes on the same way. Trending platform audio is added by the user in the app, not here.
 - **Safe zones:** keep text out of the top tenth and the bottom fifth of the frame, where the app's buttons, captions and handle sit, and off the right edge's icons.
 
 ## 4. Assemble, check, deliver

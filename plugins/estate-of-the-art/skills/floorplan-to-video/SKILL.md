@@ -7,7 +7,7 @@ description: "Turn a 2D floor plan, a raw design sketch or an off-plan layout in
 
 The plan is the ground truth. It becomes a 3D overview the user checks, then one eye-level still per room in one finish palette, then a walkthrough. Everything made here is a visualization and is labelled as one.
 
-**The user provides:** a floor plan (image, PDF page screenshot or sketch), optional dimensions, ceiling height, finishes, style, a few reference photos, property facts.
+**The user provides:** a floor plan (image, PDF or sketch), optional dimensions, ceiling height, finishes, style, a few reference photos, property facts.
 **They get:** a 3D overview of the layout, a photoreal still per room, a 30 to 60 second walkthrough in 16:9 (and 9:16), labelled "Visualization: AI-generated from the floor plan".
 
 ## House rules
@@ -36,7 +36,7 @@ The plan is the ground truth. It becomes a 3D overview the user checks, then one
 ## 1. Examples and the plan
 
 1. `search_examples({ query: "floor plan to walkthrough <style>", output_type: "video" })`; open a fit with `get_example`.
-2. Upload the plan and any references. A PDF goes in as a screenshot of the plan page.
+2. Upload the plan and any references. A PDF uploads as it is: the result lists its pages (the first 30) as image assets. Open the plan page with `load_image` before you read it, and use that page's URL as the plan image, never the PDF's.
 3. Read the plan with `references/plan-reading.md` and write the **room table**: each room's name, size, windows (wall and count), doors (to where, swing), fixed items (kitchen run, bath, shower, built-in wardrobes), and the north arrow if shown. Show it to the user with any question about unclear marks. **Stop until they confirm it.**
 4. Agree the finish in one question: style, floor material, wall colour, kitchen and bath finishes, time of day. Write it as one **finish line** that every room prompt repeats word for word.
 
