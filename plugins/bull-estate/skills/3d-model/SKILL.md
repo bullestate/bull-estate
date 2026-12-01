@@ -15,7 +15,8 @@ A hosted Blender scene the user owns: you build it with small Python edits, look
 - **The plan is the truth.** Walls, openings, levels and room sizes come from the drawings, never from taste. Where a drawing is unclear, keep it simple and say what you assumed.
 - **Look before you claim.** A successful operation only means the code ran. Render from the camera that matters, look at the image the reply attaches, fix the biggest visible defect, render again.
 - **Small steps.** One coherent edit per commit, about five minutes per operation at most. Split a house by floor, then by room.
-- **One operation at a time.** If a reply says an operation is still running, poll it with `get_3d_model({ id, operation_id, wait_seconds: 25 })`; never send another meanwhile.
+- **One operation at a time.** If a reply says an operation is still running, poll it with `get_3d_model({ id, operation_id, wait_seconds: 55 })`; never send another meanwhile.
+- **Fewer, fuller calls.** Each call is a round trip the user waits for: edit and check in the same operation, and never redefine the preloaded helpers.
 - **Show at the end of a round.** After the last edit of a round is verified: `show_3d_model({ id })`, once.
 - **Free to build.** Operations and preview renders cost nothing. GPU tours (`render_3d_video`) cost credits for the GPU time they take, and AI images and video from a render cost their usual credits: estimate and ask first, as in the other skills.
 - **Disclose.** Stills and videos made from the model are "3D visualization", and photoreal ones "AI visualization from the plans", labelled as in `floorplan-to-video`.
@@ -24,20 +25,13 @@ A hosted Blender scene the user owns: you build it with small Python edits, look
 
 1. `create_3d_model({ name })` once per property, or `get_3d_model()` to find an existing one. Revision 0 is an empty scene.
 2. **Inspect** with `run_3d_python({ id, operation_id, commit: false, code })`: read names, dimensions, bounds; render a preview. Nothing is saved.
-3. **Edit** with `run_3d_python({ ..., commit: true, revision: <the one you inspected>, summary })`. A reply of `revision_conflict` means someone else moved the model on: inspect again, write the edit against the new revision, use a new `operation_id`.
-4. **Check**: `result = views(["plan", "iso_ne", "iso_sw", "CAM_main"])` in a `commit: false` operation. The reply attaches every published image as one sheet, in publish order, so you see the plan cut and the angles at once. Compare the plan cut with the sheet (`references/reading-plans.md`), fix and repeat. For a detail, publish one render on its own; `load_image` opens any earlier render or the plan at full size.
-5. **Places**: once a floor's rooms exist, add one camera per room the user will want to visit, named `VIEW_<n>_<Place>` (`VIEW_1_Living_room`, `VIEW_2_Kitchen`, `VIEW_3_Master_bedroom`). Put it at eye level (1.6 m above that floor), in a corner or doorway, looking into the room, with an 18–24 mm lens, and commit. The viewer turns them into buttons, in that order, that fly the user to each room. Check each with `views(["VIEW_2_Kitchen"])` first.
+3. **Edit and check in one call**: `run_3d_python({ ..., commit: true, revision: <the one you inspected>, summary })` whose code ends with `result = views(["plan", "iso_ne", "iso_sw", "CAM_main"])`. The commit saves the edit and the reply attaches every published image as one sheet, in publish order, so you see the plan cut and the angles at once. Compare the plan cut with the sheet (`references/reading-plans.md`); if something is off, the next commit fixes it (the reply's `revision_after` is the revision to write it against). A reply of `revision_conflict` means someone else moved the model on: inspect again, write the edit against the new revision, use a new `operation_id`.
+4. **Details**: for a closer look, publish one render on its own in a `commit: false` operation; `load_image` opens any earlier render or the plan at full size.
+5. **Places**: once a floor's rooms exist, add one camera per room the user will want to visit, named `VIEW_<n>_<Place>` (`VIEW_1_Living_room`, `VIEW_2_Kitchen`, `VIEW_3_Master_bedroom`). Put it at eye level (1.6 m above that floor), in a corner or doorway, looking into the room, with an 18–24 mm lens, and commit them all in one operation ending with `views(["VIEW_1_Living_room", "VIEW_2_Kitchen", ...])`. The viewer turns them into buttons, in that order, that fly the user to each room.
 6. **Show**: `show_3d_model({ id })`.
 
 ```python
-from mathutils import Vector
-def place(name, eye, look_at, lens=22):
-    cam = bpy.data.objects.get(name) or bpy.data.objects.new(name, bpy.data.cameras.new(name))
-    if cam.name not in bpy.context.scene.collection.objects: bpy.context.scene.collection.objects.link(cam)
-    cam.location = eye
-    cam.rotation_euler = (Vector(look_at) - Vector(eye)).to_track_quat("-Z", "Y").to_euler()
-    cam.data.lens = lens
-place("VIEW_2_Kitchen", (5.8, 1.0, 1.6), (8.5, 3.5, 0.9))
+place("VIEW_2_Kitchen", (5.8, 1.0, 1.6), (8.5, 3.5, 0.9))  # preloaded: adds or moves the camera
 ```
 
 `operation_id` is an idempotency key: descriptive and new for each logical step (`walls-ground-01`, `openings-ground-01`, `preview-top-02`). Reuse it only to retry the identical request after a lost reply.
@@ -68,6 +62,7 @@ result = {"walls": len([o for o in bpy.data.objects if o.name.startswith("ENV_wa
 - **Interiors need a ceiling to read**, but a ceiling hides the inside in the viewer. Render interiors in a `commit: false` operation: add a temporary `CEIL_` slab there, render, and it's discarded with the rest of the inspection.
 - Name every object by role: `ENV_` (walls, floors, roof), `OPEN_` (window and door frames), `FURN_`, `CAM_`, `LGT_`, `SITE_` (ground, walls, trees). Keep each floor in a collection (`GF`, `FF`, `ROOF`, `SITE`): the viewer shows one toggle per collection, so the user can lift the roof or hide the first floor.
 - Lights: Sun, Spot or Point only; the GLB the viewer loads drops Area lights. A working rig: one sun, a modest world colour.
+- **Preloaded in every operation** (don't define them): `material(name, rgb, rough=0.8)`, `collection(name)`, `box(name, x0, y0, x1, y1, z0, z1, mat, coll)`, `cut(wall, x0, y0, x1, y1, z0, z1)` and `place(name, eye, look_at, lens=22)`; `references/house-modelling.md` says what each does.
 - `result` is a short summary (names, counts, dimensions), at most 64 KiB. Print for debugging; the tail comes back as `output`.
 - At most 8 published files per operation: PNG, JPEG or MP4. No network fetches and no file paths outside the operation.
 - `views(names, size=(960, 540), cut=1.4)` renders standard Workbench views and publishes each as `view-<name>.png`:
@@ -87,7 +82,7 @@ Read `references/reading-plans.md` before reading a plan set and `references/hou
 
 ## Fly-throughs and photoreal
 
-Read `references/tour-camera.md`. Keyframe `CAM_tour_<n>` cameras, check a storyboard of stills, commit, then `render_3d_video({ id })` renders them on GPUs and shows the user the tour with buttons to use it in a video project. For photoreal output, a clip goes to `generate_video` on `video/seedance-2.5` with `extras.omni_reference_task_type: "edit"` and the restyled first frame in `image_urls` (or a video project shot with `inputs.video_ref_mode: "edit"`). Estimate and get a yes first.
+Read `references/tour-camera.md`. Keyframe `CAM_tour_<n>` cameras, check a storyboard of stills, commit, then `render_3d_video({ id })` renders them on GPUs and shows the user the tour with buttons to use it in a video project. For photoreal output, a clip goes to `generate_video` on `video/seedance-2.5` with `extras.omni_reference_task_type: "edit"` and the restyled first frame in `image_urls` (or a video project shot with `inputs.video_ref_mode: "edit"`). The render returns each clip's first frame, so restyle those directly, all clips at once. Estimate and get a yes first.
 
 ## When something goes wrong
 

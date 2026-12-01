@@ -10,41 +10,21 @@ Keep the floor's top surface 5 mm below the walls' bottom (slab top at −0.005 
 
 ## Walls with openings
 
-Build each wall as a box along its line, then cut openings with an exact boolean and apply it. One helper, defined at the top of each operation that needs it:
+Build each wall as a box along its line, then cut openings with an exact boolean and apply it. These helpers are preloaded in every operation; call them, never define them again:
+
+| Helper | What it does |
+|---|---|
+| `material(name, rgb, rough=0.8)` | Gets or makes a material: Principled base colour and roughness, and `diffuse_color`, which Workbench previews show |
+| `collection(name)` | Gets or makes a collection (`GF`, `FF`, `ROOF`, `SITE`) linked to the scene |
+| `box(name, x0, y0, x1, y1, z0, z1, mat, coll)` | An axis-aligned box between two corners, with the material, in the collection (an object or its name) |
+| `cut(wall, x0, y0, x1, y1, z0, z1)` | An opening through `wall`: an exact boolean, applied. A zero x or y span becomes 0.6 m, so a cut along the wall's line goes through it |
+| `place(name, eye, look_at, lens=22)` | Adds or moves a camera at `eye`, looking at `look_at` |
 
 ```python
-import bpy, math
-
-def material(name, rgb, rough=0.8):
-    m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
-    m.use_nodes = True
-    m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*rgb, 1)
-    m.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = rough
-    m.diffuse_color = (*rgb, 1)  # what Workbench previews and the viewport show
-    return m
-
-def box(name, x0, y0, x1, y1, z0, z1, mat, collection):
-    bpy.ops.mesh.primitive_cube_add(size=1, location=((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2))
-    o = bpy.context.object
-    o.name, o.scale = name, (abs(x1 - x0), abs(y1 - y0), abs(z1 - z0))
-    bpy.ops.object.transform_apply(scale=True)
-    o.data.materials.append(mat)
-    for c in o.users_collection: c.objects.unlink(o)
-    collection.objects.link(o)
-    return o
-
-def cut(wall, x0, y0, x1, y1, z0, z1):
-    """An opening through `wall`: the cutter box is a little thicker than the wall."""
-    bpy.ops.mesh.primitive_cube_add(size=1, location=((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2))
-    cutter = bpy.context.object
-    cutter.scale = (abs(x1 - x0) or 0.6, abs(y1 - y0) or 0.6, z1 - z0)
-    mod = wall.modifiers.new("cut", "BOOLEAN"); mod.operation, mod.object, mod.solver = "DIFFERENCE", cutter, "EXACT"
-    bpy.context.view_layer.objects.active = wall
-    bpy.ops.object.modifier_apply(modifier=mod.name)
-    bpy.data.objects.remove(cutter)
+plaster = material("plaster", (0.90, 0.88, 0.83), 0.9)
+north = box("ENV_wall_north", 0, 9.8, 12, 10, 0, 2.8, plaster, "GF")
+cut(north, 2.0, 9.8, 3.2, 10, 0.9, 2.1)   # a 1.2 m window, sill 0.9 m, head 2.1 m
 ```
-
-Collections: `bpy.data.collections.get("GF") or bpy.data.collections.new("GF")`, linked once to `scene.collection`.
 
 Opening heights come from the elevations: a window's sill (u.k.) and head; doors from the floor to about 2.10–2.25 m; sliding doors full height to the head. Add a thin dark frame (`OPEN_`) inside each opening and a glass pane (low roughness, alpha) set back 5 cm.
 
@@ -82,4 +62,4 @@ Simple blocks at true sizes give scale and help video models recognise rooms: so
 
 ## Each commit
 
-One floor's shell, or one floor's openings, or the roof, per commit, with a one-line `summary`. After each: the top-down check from `reading-plans.md` and one eye-level preview.
+One floor's shell with its openings, or the roof, per commit, with a one-line `summary`. End the same operation's code with the check: `result = views(["plan", "iso_ne", "<an eye-level camera>"])`, the top-down check from `reading-plans.md` plus one eye-level preview, so the edit and its check are one call.

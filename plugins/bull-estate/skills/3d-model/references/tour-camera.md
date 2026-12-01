@@ -38,7 +38,7 @@ Commit the `CAM_tour_<n>` cameras, then `render_3d_video({ id, quality: "draft" 
 
 It costs credits for the GPU time it takes. Price it with `estimate_generation({ operation: "3d_render", params: { quality, resolution, duration_seconds } })`, tell the user, and get a yes before rendering. The estimate is held when the render starts, the finished render charges what it actually used, and a failed render is refunded.
 
-Each shot's frames are split across up to 5 GPUs and joined back seamlessly, so a single continuous move through the house renders as fast as the same move cut into shots. Cut only where the edit calls for a cut.
+The tour's frames are shared equally across up to 5 GPUs and each shot joins back seamlessly, so the number and length of shots don't change the speed. Cut only where the edit calls for a cut.
 
 For a quick check inside an operation, Workbench renders about 1 s a frame on the session's CPU: a 5 s move at 960×540 takes about 2 minutes. Never render EEVEE clips in the session (40–80 s a frame).
 
@@ -48,8 +48,8 @@ Each clip becomes a shot: `clipUrl` set to the clip, or `add_take { shot_id, url
 
 ## Making it photoreal
 
-The clay clip carries the geometry and the camera; the video model carries the look. Ask the user and estimate first: it costs credits.
+The clay clip carries the geometry and the camera; the video model carries the look. Ask the user and estimate the whole tour first, once: it costs credits. Do every clip at once, not one after another.
 
-1. Restyle the clip's first frame: `generate_image` with the frame as `image_url` and the architect's render as a style reference in `extras.image_urls`, keeping walls, openings and furniture exactly where they are.
-2. `generate_video` on `video/seedance-2.5`: `video_urls: [<clay clip>]`, `image_urls: [<restyled frame>]`, `extras.omni_reference_task_type: "edit"`, `aspect_ratio: "auto"`, no `duration`; the prompt says to keep the camera move, layout and timing of @Video1 and take the materials and light from @Image1.
-3. Label the result "AI visualization from the plans".
+1. Restyle every clip's first frame, all `generate_image` calls together: `render_3d_video` returns each clip's first frame as an image asset (extract one only where none is listed). Give the frame as `image_url` and the architect's render as a style reference in `extras.image_urls`, keeping walls, openings and furniture exactly where they are.
+2. Send every clip's edit together: `generate_video` on `video/seedance-2.5` with `video_urls: [<clay clip>]`, `image_urls: [<restyled frame>]`, `extras.omni_reference_task_type: "edit"`, `aspect_ratio: "auto"`, no `duration`; the prompt says to keep the camera move, layout and timing of @Video1 and take the materials and light from @Image1. In a video project, one `render_video_shots` batch does the same with one approval.
+3. Label the results "AI visualization from the plans".
