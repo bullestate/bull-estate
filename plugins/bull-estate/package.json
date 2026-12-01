@@ -1,6 +1,6 @@
 {
   "name": "@bullestate/plugin",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Bull Estate plugin for Claude, Codex, Cursor, OpenClaw, Hermes and compatible agents",
   "type": "module",
   "license": "Apache-2.0",

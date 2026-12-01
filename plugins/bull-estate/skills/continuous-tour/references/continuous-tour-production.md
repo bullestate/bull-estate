@@ -1,6 +1,6 @@
 # Continuous tour production — reusable prompt and QA templates (V1.47)
 
-Use only with the active V1.47 runbook in SKILL.md. Replace placeholders using inspected media, current live schemas, and approved quote. These are templates, not actual inputs, guarantees or permission to generate. Keep navigation and finale Stage A source-guided; Stage B is graphic-only. Do not copy example durations into an unrelated project.
+Use with the active V1.54 [autonomous production orchestration contract](autonomous-production-orchestrator.md) and runbook in SKILL.md. V1.54 supersedes repeated routine approvals within an explicitly accepted cost/scope envelope; preserve all design, QA and provider approval gates. Use also including V1.51 [real design inspiration](real-design-inspiration.md) and prior continuous-tour requirements. Replace placeholders using inspected media, current live schemas, and approved quote. These are templates, not actual inputs, guarantees or permission to generate. Keep navigation and finale Stage A source-guided; Stage B is graphic-only. Do not copy example durations into an unrelated project.
 
 ## Run sheet per take
 

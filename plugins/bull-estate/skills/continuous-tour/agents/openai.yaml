@@ -1,6 +1,6 @@
 interface:
   display_name: "Bull Estate — Continuous Tour Film"
-  short_description: "Continuous plan-accurate walkthrough film"
+  short_description: "Plan-accurate walkthrough or cinematic one-shot film"
   default_prompt: "Use $continuous-tour for this."
 dependencies:
   tools:
