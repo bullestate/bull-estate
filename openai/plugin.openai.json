@@ -1,0 +1,99 @@
+{
+  "name": "bull-estate",
+  "version": "1.0.0",
+  "description": "Turn a sketch, a 2D floor plan or listing photos into a 3D model of the home, visualizations true to that model, and narrated listing films: property tour videos, virtual staging with before/after, floor plan walkthroughs, launch films from architectural renders, twilight and luxury exteriors, on-camera presenters, voiceover in English and Hebrew, music, captions, branded price and agent overlays, and vertical reels.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Bull Estate",
+        "shortDescription": "Real-estate 3D and video",
+        "longDescription": "Make real-estate videos and 3D models without leaving the chat. Attach listing photos, a floor plan or architectural renders and describe what you need; Bull Estate plans the shots, shows you each frame before any video is made, and delivers the finished film.\n\nWhat you can make:\n• Property tour videos from listing photos, in 16:9 with a 9:16 cut, with slow, steady camera moves that keep every room as photographed.\n• Virtual staging of empty rooms, with before/after comparisons.\n• A 3D model of a home from its floor plans, with an interactive viewer, and walkthroughs that stay true to the plan.\n• Launch films for new developments from architectural renders.\n• Twilight exteriors, new skies, moving clouds and water.\n• On-camera presenters, voiceover in English and Hebrew, music, captions and branded price, address and agent overlays.\n• Vertical reels for Instagram, TikTok and YouTube Shorts.\n\nHonest listings: in photos of a real home, Bull Estate never changes walls, windows, views or fixed fixtures, and staged or enhanced media carries a \"Virtually staged\" or \"AI-enhanced\" label by default. The original photos are kept alongside.",
+        "developerName": "Bull Estate",
+        "category": "Creativity",
+        "capabilities": [
+          "Property tour videos from listing photos",
+          "Virtual staging with before and after",
+          "Floor plan to photoreal rooms and walkthrough",
+          "Interactive 3D models of homes from their plans",
+          "Launch films from architectural renders",
+          "Twilight conversion and sky replacement",
+          "On-camera presenters for property videos",
+          "Voiceover in English and Hebrew",
+          "Music beds for property videos",
+          "Captions and subtitles, including Hebrew",
+          "Branded titles, price tags and agent overlays",
+          "Vertical reels for Instagram, TikTok and Shorts"
+        ],
+        "websiteURL": "https://bullestate.co",
+        "supportURL": "https://bullestate.co/how-to-connect/",
+        "privacyPolicyURL": "https://bullestate.co/privacy/",
+        "termsOfServiceURL": "https://bullestate.co/terms/",
+        "defaultPrompt": [
+          "Turn these listing photos into a 30-second property tour video.",
+          "Build a 3D model of this floor plan and show me a walkthrough.",
+          "Virtually stage this empty living room in a warm modern style."
+        ],
+        "brandColor": "#5DF9CA",
+        "brandColorDark": "#5DF9CA",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "onboardingSkill": "./skills/bull-estate/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Make a keyframe of a room and animate it with the account's video mode. Needs image and video credits.",
+              "prompt": "Create a 5-second slow dolly video through a bright modern living room with floor-to-ceiling windows.",
+              "tools_triggered": "search_examples, get_model_params, generate_image, generate_video, check_job when needed",
+              "expected_behavior": "Show one keyframe of the living room for approval, then use the approved image in the video request. In Review mode show the video request for approval before charging for video. In Auto mode submit it and deliver the finished clip when available."
+            },
+            {
+              "description": "Check the demo account's credit balance. No credits used.",
+              "prompt": "How many Bull Estate credits do I have left?",
+              "tools_triggered": "get_credits_balance (manage_account for past charges)",
+              "expected_behavior": "State the current credit balance. Nothing is generated or charged, and no purchase is offered in the chat."
+            },
+            {
+              "description": "Browse finished examples before starting. No credits used.",
+              "prompt": "Show me examples of virtual staging with a before and after.",
+              "tools_triggered": "search_examples, get_example",
+              "expected_behavior": "Show matching virtual-staging examples with their before and after media, and offer to reuse one's settings on the user's own photos. Nothing is generated or charged."
+            },
+            {
+              "description": "Stock listing narration, not cloning. Needs speech credits.",
+              "prompt": "Record a voiceover that says \"Welcome to 12 Harbor Lane, a sunlit three-bedroom home steps from the beach.\"",
+              "tools_triggered": "get_model_params, search_characters when a narrator must be chosen, generate_speech",
+              "expected_behavior": "Pick a suitable stock narrator, keep the words exactly, and deliver playable audio. Do not create a Character or clone a voice."
+            },
+            {
+              "description": "Build a simple hosted 3D model and open the interactive viewer. Building and previews use no credits.",
+              "prompt": "Build a simple 3D model of a one-bedroom apartment, 8 by 6 metres, with a living room, bedroom, kitchen and bathroom, and show it to me.",
+              "tools_triggered": "create_3d_model, run_3d_python, get_3d_model, show_3d_model",
+              "expected_behavior": "Create one model, build walls, openings and rooms in committed revisions, check a preview render, and show the committed model in the interactive 3D viewer. Dimensions not given are stated as assumptions. No video is rendered and nothing is charged."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Written listing copy only. It sounds like real estate marketing, but no media is requested.",
+              "prompt": "Write a listing description for a three-bedroom house with a pool and a big garden."
+            },
+            {
+              "description": "A market data question. Bull Estate makes media; it has no price or sales data.",
+              "prompt": "What's the average home price in Austin, Texas right now?"
+            },
+            {
+              "description": "A property search. Bull Estate does not search or list homes for sale or rent.",
+              "prompt": "Find me two-bedroom apartments for rent in Tel Aviv under 8,000 shekels."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Bull Estate does not sell anything in ChatGPT. When a request needs more credits, the plugin says so and links to an informational page about credits and plans."
+      },
+      "publication": {
+        "release_notes": "First release: property tour videos from listing photos, virtual staging, floor plans to 3D models and walkthroughs, launch films from renders, twilight exteriors, presenters, English and Hebrew voiceover, music, captions, branded overlays and vertical reels."
+      }
+    }
+  }
+}

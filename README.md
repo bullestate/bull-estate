@@ -48,7 +48,14 @@ codex mcp login bull-estate
 
 The second command opens the browser sign-in. Then start a new Codex session and ask it to use Bull Estate.
 
-ChatGPT and Codex get the MCP tools. The skills in this repository are packaged as a Claude plugin.
+### Cursor, OpenClaw, Hermes and other agents
+
+The same skills and server are packaged for other clients, following the Agent Plugins layout:
+
+- **Codex** reads `.agents/plugins/marketplace.json` and `plugins/bull-estate/.codex-plugin/plugin.json`; each skill's `agents/openai.yaml` names the Bull Estate server.
+- **Cursor** reads `.cursor-plugin/marketplace.json` and `plugins/bull-estate/.cursor-plugin/plugin.json`. To test locally, link the plugin folder: `ln -s /path/to/bull-estate/plugins/bull-estate ~/.cursor/plugins/local/bull-estate`.
+- **OpenClaw** reads `plugins/bull-estate/openclaw.plugin.json`.
+- **Hermes and other Agent Plugins v1 clients** read `plugins/bull-estate/plugin.json` and `mcp.json`. With Hermes, connecting the server directly is the reliable path: `hermes mcp add bull-estate --url https://app.bullestate.co/mcp --auth oauth`, then `hermes mcp login bull-estate`.
 
 ---
 
@@ -62,6 +69,7 @@ The `bull-estate` skill routes a request to the focused skill for it and handles
 | --- | --- |
 | [`bull-estate`](plugins/bull-estate/skills/bull-estate/SKILL.md) | Route general, mixed or account requests for Bull Estate, the real-estate video studio. |
 | [`3d-model`](plugins/bull-estate/skills/3d-model/SKILL.md) | Build and edit a hosted Blender 3D model of a property from floor plans, sections, elevations, renders or a description, step by step, with a preview render after each step and an interactive viewer for the user. |
+| [`continuous-tour`](plugins/bull-estate/skills/continuous-tour/SKILL.md) | Produce a long, continuous walkthrough film that stays true to the plans: a validated Blender model and camera route, approved room designs, Seedance takes guided by the Blender video, a roof-off ascent into the furnished floor plan, and one timed music cue. |
 | [`floorplan-to-video`](plugins/bull-estate/skills/floorplan-to-video/SKILL.md) | Turn a 2D floor plan, a raw design sketch or an off-plan layout into photoreal rooms and a walkthrough video: a 3D overview, eye-level room stills in one consistent finish, then a tour. |
 | [`listing-video`](plugins/bull-estate/skills/listing-video/SKILL.md) | Turn real listing photos of a home into a cinematic property tour video, a 16:9 master plus a 9:16 cut, with slow dolly, push-in, reveal and parallax moves that keep every room exactly as photographed. |
 | [`virtual-staging`](plugins/bull-estate/skills/virtual-staging/SKILL.md) | Virtually stage empty or vacant rooms from real listing photos: furnished stills in a chosen style, before/after comparisons and short staged video clips, labelled 'Virtually staged'. |
@@ -102,7 +110,7 @@ One connection to the server gives every client these tools:
 
 | Kind | Models |
 | --- | --- |
-| Video | Seedance 2.5, Seedance 2.5 Flash and Seedance 2.0 Mini (a 480p draft first, 1080p for approved takes), MAGI-2, Wan 3.0 |
+| Video | Seedance 2.5, Seedance 2.5 Flash and Seedance 2.0 Mini (a 480p draft first, 1080p for approved takes), Kling 4.0 Omni (first and last frames, references, native sound), MAGI-2, Wan 3.0 |
 | Images | GPT Image 2.5, Seedream 5.5 |
 | 3D | Blender, rendered with Cycles on cloud GPUs |
 | Speech and music | ElevenLabs (voices, voice design, voice cloning, transcription and music), Deepdub for Hebrew |
@@ -126,16 +134,29 @@ In photos of a real listing, Bull Estate never changes the structure, windows, v
 ## Repository layout
 
 ```
-.claude-plugin/marketplace.json     Marketplace manifest
+.claude-plugin/marketplace.json     Claude marketplace
+.agents/plugins/marketplace.json    Codex marketplace
+.cursor-plugin/marketplace.json     Cursor marketplace
 plugins/bull-estate/
-  .claude-plugin/plugin.json        Plugin manifest
-  .mcp.json                         The Bull Estate MCP server
-  README.md
+  .claude-plugin/plugin.json        Claude plugin manifest
+  .codex-plugin/plugin.json         Codex plugin manifest
+  .cursor-plugin/plugin.json        Cursor plugin manifest
+  .mcp.json                         The Bull Estate MCP server (Claude, Codex)
+  mcp.json, plugin.json             Portable Agent Plugins v1 manifests (Cursor, Hermes)
+  openclaw.plugin.json              OpenClaw manifest
+  package.json                      Package metadata for OpenClaw and npm
   skills/<skill>/SKILL.md           One skill per outcome
-  skills/<skill>/references/*.md    Longer reference material
+  skills/<skill>/agents/openai.yaml Codex and ChatGPT skill metadata
+  skills/<skill>/references/*       Longer reference material
+openai/                             ChatGPT and Codex directory listing, review cases, /mcp/chatgpt server
+skill-variants/openai/              ChatGPT and Codex notes, ChatGPT-only or replacement skills
+scripts/
+  validate-skills.sh                Skill and manifest checks (CI)
+  version-sync.sh                   Sets one version in every manifest
+  build-openai-plugin.mjs           Builds the ChatGPT and Codex directory ZIP (see openai/README.md)
 ```
 
-Check the manifests with `claude plugin validate .`.
+Check everything with `bash scripts/validate-skills.sh` and `claude plugin validate .`; CI runs both on every push. Release with `bash scripts/version-sync.sh X.Y.Z`.
 
 ---
 
