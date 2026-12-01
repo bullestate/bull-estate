@@ -1,7 +1,7 @@
 {
   "name": "bull-estate",
   "displayName": "Bull Estate: Real-Estate 3D Models and Video from Plans, Photos & Renders",
-  "description": "Turn a sketch, a 2D floor plan or listing photos into a Blender 3D model, visualizations true to that model, and narrated listing films. Property tour videos, virtual staging with before/after, floor plan to walkthrough, launch films from architectural renders, twilight and luxury exteriors, on-camera presenters and voiceover in English and Hebrew, music, captions, branded price and agent overlays, and 9:16 reels for Instagram, TikTok and YouTube Shorts. Bull Estate works in Claude, Claude Code, ChatGPT and Codex. After adding, connect the Bull Estate server and sign in.",
+  "description": "Real estate videos, virtual staging and 3D home models from listing photos, floor plans and renders. Blender is built in, so plan-based tours start from a measured 3D model of the home, and leading AI video, image and voice models are picked per shot. House tours, social reels, before/after staging, floor plan walkthroughs, launch films for new developments, twilight exteriors, on-camera presenters, voiceover in 90+ languages, captions, music and branded overlays.",
   "version": "0.3.1",
   "author": {
     "name": "Bull Estate",
