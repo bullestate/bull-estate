@@ -9,7 +9,7 @@ Bull Estate turns listing photos, floor plans and architectural renders into cin
 
 **Not connected yet?** If no Bull Estate tools (such as `list_models` or `generate_video`) are available, the plugin is installed but the server is not connected. In Claude Code the user runs `/mcp`, picks `bull-estate` and signs in; in Claude desktop or web they open the plugin's Connectors tab and press Connect. Then they ask again. Do not substitute other tools or describe a result that was not generated.
 
-The server may still call itself Estate of the Art, Bull Estate's former name, in its instructions, tool descriptions and results, and its links may use `estateoftheart.app`. It is the same service; call it Bull Estate to the user.
+Media links use `media.estateoftheart.app`, Bull Estate's media host.
 
 ## Route the request
 
