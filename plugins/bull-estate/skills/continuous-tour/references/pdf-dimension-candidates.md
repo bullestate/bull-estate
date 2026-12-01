@@ -1,3 +1,8 @@
+# pdf-dimension-candidates.py
+
+Save this as `pdf-dimension-candidates.py` and run it with Python 3 and PyMuPDF. It is reference code for the steps in SKILL.md, not something the plugin runs.
+
+```python
 """Candidate extraction from orthogonal vector dimension lines, not a universal parser.
 Run: python pdf_dimension_candidates.py plan.pdf --page 1
 All outputs require visual/semantic review; centimetres must be confirmed from the sheet.
@@ -43,3 +48,4 @@ if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('pdf');p.add_argument('--page',type=int,default=1);args=p.parse_args()
     with fitz.open(args.pdf) as d:
         print(json.dumps({'page':args.page,'candidates':extract(d[args.page-1])},indent=2))
+```
