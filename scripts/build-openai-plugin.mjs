@@ -51,7 +51,8 @@ const manifest = {
   keywords: overlay.keywords ?? base.keywords,
   extensions: { ...base.extensions, "com.openai": structuredClone(overlay.extensions["com.openai"]) },
 };
-delete manifest.$schema;
+// The portal recognises a root plugin.json only as an Agent Plugins manifest.
+manifest.$schema = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json";
 const openai = manifest.extensions["com.openai"];
 if (demoUrl) openai.review.demo_recording_url = demoUrl;
 
@@ -67,8 +68,9 @@ if (!ui.shortDescription || chars(ui.shortDescription) > 30 || /\n/.test(ui.shor
 if (!ui.longDescription || chars(ui.longDescription) > 4000) fail("interface.longDescription is required, at most 4000 characters");
 if (/\b(free trial|discount|promo(tion)?|\$\d)/i.test(`${ui.shortDescription} ${ui.longDescription}`)) fail("listing text must not advertise pricing, trials, discounts or promotions");
 // The dashboard refuses more than 25 keywords, and flags a listing that names another AI assistant, model or platform.
+// Blender is 3D software, not AI, and the listing names it on purpose (built-in 3D modelling).
 if ((manifest.keywords ?? []).length > 25) fail(`keywords: at most 25 (have ${manifest.keywords.length})`);
-const OTHER_AI = /Seedance|Kling|\bWan\b|MAGI|Seedream|GPT Image|ElevenLabs|Deepdub|Blender|Claude|Gemini|Grok|Codex|\bVeo\b|\bSora\b/i;
+const OTHER_AI = /Seedance|Kling|\bWan\b|\bMAGI\b|Seedream|GPT Image|ElevenLabs|Deepdub|Claude|Gemini|Grok|Codex|\bVeo\b|\bSora\b/i;
 const translations = openai.publication?.translations ?? {};
 const listingText = [manifest.description, ui.displayName, ui.shortDescription, ui.longDescription, ...(ui.capabilities ?? []), ...Object.values(translations).flatMap((t) => [t.subtitle, t.description])];
 if (listingText.some((text) => OTHER_AI.test(text ?? ""))) fail("listing name, description, capabilities and translations must not name another AI assistant, model or platform");
