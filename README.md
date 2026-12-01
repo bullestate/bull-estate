@@ -82,7 +82,6 @@ The `bull-estate` skill routes a request to the focused skill for it and handles
 | [`captions`](plugins/bull-estate/skills/captions/SKILL.md) | Add subtitles to a property video: burned-in captions in a clean, highlighted or bold reel style, or a sidecar SRT/VTT file for YouTube and listing portals, in English, Hebrew (right to left) and other languages, with street, agent and brand names spelled right. |
 | [`motion-graphics`](plugins/bull-estate/skills/motion-graphics/SKILL.md) | Add branded motion graphics to a property video through the cloud motion agent: an opening title with the address, 'Just listed' or open-house badges, price tag, room labels, beds/baths/size callouts, the agent's lower third, a location card, a before/after wipe and an end card with logo and contact. |
 | [`social-reel`](plugins/bull-estate/skills/social-reel/SKILL.md) | Make a vertical 9:16 property reel of 15 to 30 seconds for Instagram Reels, TikTok or YouTube Shorts: hook in the first second, quick 2 to 3 second shots, on-screen text, captions, price and call to action. |
-| [`examples`](plugins/bull-estate/skills/examples/SKILL.md) | Search the Bull Estate examples catalog of finished real-estate pieces (staging before/after, twilight exteriors, plan-to-walkthrough, Hebrew presenter tours, 9:16 reels) and reuse one's exact prompt, model, settings and Characters on the user's own property. |
 | [`submit-feedback`](plugins/bull-estate/skills/submit-feedback/SKILL.md) | Send actionable product and quality feedback to the Bull Estate team when the user asks or agrees to send a report: a tool failure, a bad staging or video result, a confusing step, a missing feature, or praise. |
 
 ### MCP tools
@@ -97,7 +96,7 @@ One connection to the server gives every client these tools:
 | **Motion graphics** | `generate_motion_graphics` |
 | **Speech and music** | `generate_speech`, `design_voice`, `clone_voice`, `transcribe`, `generate_music`, `list_speech_pronunciations`, `add_speech_pronunciations`, `delete_speech_pronunciations` |
 | **Media editing** | `trim_video`, `scale_video`, `extract_frames`, `merge_media`, `add_audio_to_video`, `overlay_images`, `stitch_clips`, `add_subtitles`, `show_media` |
-| **Models and examples** | `list_models`, `get_model_params`, `search_examples`, `get_example` |
+| **Models** | `list_models`, `get_model_params` |
 | **Assets** | `search_assets`, `update_asset`, `delete_asset`, `upload_asset`, `import_media`, `get_upload_url`, `confirm_upload`; `import_chatgpt_media` in ChatGPT |
 | **Characters** | `search_characters`, `create_character`, `update_character`, `delete_character` |
 | **Video projects** | `create_video_project`, `update_video_project`, `get_video_project`, `list_video_projects`, `delete_video_project`, `render_video_shots`, `assemble_video` |

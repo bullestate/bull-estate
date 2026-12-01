@@ -1,39 +1,47 @@
 {
-  "name": "bull-estate",
+  "name": "app-6b0edeb69b008191afe67ebc1ea4ab97",
   "version": "1.0.0",
-  "description": "Turn a sketch, a 2D floor plan or listing photos into a 3D model of the home, visualizations true to that model, and narrated listing films: property tour videos, virtual staging with before/after, floor plan walkthroughs, launch films from architectural renders, twilight and luxury exteriors, on-camera presenters, voiceover in English and Hebrew, music, captions, branded price and agent overlays, and vertical reels.",
+  "description": "Real estate videos, virtual staging and 3D home models from listing photos, floor plans and architectural renders: house tours, social reels, before/after staging, floor plan walkthroughs, launch films for new developments, twilight exteriors, on-camera presenters, voiceover in 90+ languages, captions, music and branded overlays.",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Bull Estate",
-        "shortDescription": "Real-estate 3D and video",
-        "longDescription": "Make real-estate videos and 3D models without leaving the chat. Attach listing photos, a floor plan or architectural renders and describe what you need; Bull Estate plans the shots, shows you each frame before any video is made, and delivers the finished film.\n\nWhat you can make:\n• Property tour videos from listing photos, in 16:9 with a 9:16 cut, with slow, steady camera moves that keep every room as photographed.\n• Virtual staging of empty rooms, with before/after comparisons.\n• A 3D model of a home from its floor plans, with an interactive viewer, and walkthroughs that stay true to the plan.\n• Launch films for new developments from architectural renders.\n• Twilight exteriors, new skies, moving clouds and water.\n• On-camera presenters, voiceover in English and Hebrew, music, captions and branded price, address and agent overlays.\n• Vertical reels for Instagram, TikTok and YouTube Shorts.\n\nHonest listings: in photos of a real home, Bull Estate never changes walls, windows, views or fixed fixtures, and staged or enhanced media carries a \"Virtually staged\" or \"AI-enhanced\" label by default. The original photos are kept alongside.",
+        "shortDescription": "Listing videos, staging & 3D",
+        "longDescription": "Turn listing photos, floor plans and architectural renders into property videos, virtual staging and 3D home models, right in ChatGPT. Attach your media and say what you need. Bull Estate plans the shots, shows you each key frame for approval, and delivers the finished video.\n\nWhat you can make:\n• Listing videos and house tours: a cinematic tour from your listing photos, with smooth camera moves that keep every room exactly as photographed, in 16:9 for YouTube and listing sites plus a 9:16 cut.\n• Social reels: 15 to 30 second vertical videos for Instagram Reels, TikTok and YouTube Shorts, such as \"Just listed\", \"Open house\" and \"Just sold\" posts, price reveals and agent intros.\n• Virtual staging: furnish empty rooms in the style you choose, declutter, and show before/after comparisons as stills or short clips.\n• Floor plan to 3D: turn a 2D floor plan or a hand sketch into an interactive 3D model of the home, a dollhouse view, photoreal room designs and a walkthrough video that stays true to the plan.\n• New developments and off-plan sales: launch films from architectural renders, with aerial and facade moves, lobby and amenity sequences, unit interiors and a developer end card.\n• Exteriors: day-to-dusk twilight, a blue sky in place of a grey one, glowing windows, moving clouds and water, and drone-style rises.\n• Presenters and narration: an on-camera agent, architect or designer, or your own digital twin, walking viewers through the home, and voiceover in 90+ languages, with native Hebrew.\n• Finishing touches: captions and subtitles (right-to-left included), a music bed, and branded titles with the address, price, beds, baths and size, your logo, agent card and contact details.\n\nWho it's for: real estate agents and brokers, developers and new-home sales teams, architects and interior designers, home stagers, real estate photographers, vacation-rental hosts, property managers, and owners selling a home or planning a build.\n\nHonest listings: in photos of a real home, Bull Estate never changes walls, windows, views or fixed fixtures. Staged and enhanced media carries a \"Virtually staged\" or \"AI-enhanced\" label by default, renders are labelled as an artist's impression, and your original photos are kept alongside.\n\nGood to know: Bull Estate makes images, video and audio. It does not search for homes, estimate prices, or post to your social accounts or listing portals. A video takes a few minutes. In Review mode you approve each video request before it renders.",
         "developerName": "Bull Estate",
         "category": "Creativity",
         "capabilities": [
-          "Property tour videos from listing photos",
-          "Virtual staging with before and after",
-          "Floor plan to photoreal rooms and walkthrough",
-          "Interactive 3D models of homes from their plans",
-          "Launch films from architectural renders",
-          "Twilight conversion and sky replacement",
-          "On-camera presenters for property videos",
-          "Voiceover in English and Hebrew",
+          "Listing videos and house tours from listing photos",
+          "Vertical reels for Instagram, TikTok and YouTube Shorts",
+          "Just listed, open house and just sold videos",
+          "Virtual staging of empty rooms, with before and after",
+          "Decluttering rooms in listing photos",
+          "Floor plan to interactive 3D model of the home",
+          "Hand sketch to 3D house model",
+          "3D floor plans and dollhouse views",
+          "Floor plan walkthrough videos",
+          "Photoreal room designs from a floor plan",
+          "Launch films for new developments from architectural renders",
+          "Off-plan and pre-construction marketing videos",
+          "Twilight photos and sky replacement",
+          "Drone-style exteriors with moving clouds and water",
+          "On-camera agent presenters and digital twins",
+          "Voiceover in 90+ languages, including Hebrew",
+          "Captions and subtitles, including right-to-left",
           "Music beds for property videos",
-          "Captions and subtitles, including Hebrew",
-          "Branded titles, price tags and agent overlays",
-          "Vertical reels for Instagram, TikTok and Shorts"
+          "Branded price, address, agent and logo overlays",
+          "Vacation rental promo videos"
         ],
         "websiteURL": "https://bullestate.co",
         "supportURL": "https://bullestate.co/how-to-connect/",
         "privacyPolicyURL": "https://bullestate.co/privacy/",
         "termsOfServiceURL": "https://bullestate.co/terms/",
         "defaultPrompt": [
-          "Turn these listing photos into a 30-second property tour video.",
-          "Build a 3D model of this floor plan and show me a walkthrough.",
-          "Virtually stage this empty living room in a warm modern style."
+          "Turn these listing photos into a 30-second house tour video, with a 9:16 reel for Instagram.",
+          "Virtually stage this empty living room in a warm modern style and show me a before and after.",
+          "Turn this floor plan into a 3D model of the home and make a walkthrough video."
         ],
-        "brandColor": "#5DF9CA",
+        "brandColor": "#382848",
         "brandColorDark": "#5DF9CA",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"
@@ -45,7 +53,7 @@
             {
               "description": "Make a keyframe of a room and animate it with the account's video mode. Needs image and video credits.",
               "prompt": "Create a 5-second slow dolly video through a bright modern living room with floor-to-ceiling windows.",
-              "tools_triggered": "search_examples, get_model_params, generate_image, generate_video, check_job when needed",
+              "tools_triggered": "get_model_params, generate_image, generate_video, check_job when needed",
               "expected_behavior": "Show one keyframe of the living room for approval, then use the approved image in the video request. In Review mode show the video request for approval before charging for video. In Auto mode submit it and deliver the finished clip when available."
             },
             {
@@ -55,10 +63,10 @@
               "expected_behavior": "State the current credit balance. Nothing is generated or charged, and no purchase is offered in the chat."
             },
             {
-              "description": "Browse finished examples before starting. No credits used.",
-              "prompt": "Show me examples of virtual staging with a before and after.",
-              "tools_triggered": "search_examples, get_example",
-              "expected_behavior": "Show matching virtual-staging examples with their before and after media, and offer to reuse one's settings on the user's own photos. Nothing is generated or charged."
+              "description": "Price a property clip before making it. No credits used.",
+              "prompt": "How many credits would a 10-second property tour video clip cost?",
+              "tools_triggered": "list_models, get_model_params, estimate_generation",
+              "expected_behavior": "Pick a suitable video model, read its settings, and state the estimated credit cost from estimate_generation. Nothing is generated or charged, and no purchase is offered in the chat."
             },
             {
               "description": "Stock listing narration, not cloning. Needs speech credits.",
@@ -95,5 +103,32 @@
         "release_notes": "First release: property tour videos from listing photos, virtual staging, floor plans to 3D models and walkthroughs, launch films from renders, twilight exteriors, presenters, English and Hebrew voiceover, music, captions, branded overlays and vertical reels."
       }
     }
-  }
+  },
+  "keywords": [
+    "real estate video",
+    "listing video",
+    "property tour video",
+    "house tour video",
+    "real estate reels",
+    "virtual staging",
+    "virtual tour",
+    "floor plan to 3d",
+    "3d floor plan",
+    "3d house model",
+    "floor plan walkthrough",
+    "architectural visualization",
+    "render to video",
+    "new development video",
+    "pre-construction marketing",
+    "twilight photo",
+    "sky replacement",
+    "realtor marketing",
+    "real estate agent video",
+    "open house video",
+    "just listed video",
+    "ai presenter",
+    "real estate voiceover",
+    "real estate captions",
+    "vacation rental video"
+  ]
 }

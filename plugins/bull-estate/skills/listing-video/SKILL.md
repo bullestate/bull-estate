@@ -12,7 +12,6 @@ The user's photos are the keyframes. Each photo becomes one short clip with one 
 
 ## House rules
 
-- **Examples first.** Before writing any prompt, call `search_examples` with the user's goal. When one fits, `get_example({ id_or_slug })` and reuse its prompt, model and settings with the user's own media and facts.
 - **Read the model first.** Call `get_model_params({ model })` before the first use of each model in the conversation. It returns settings, limits, reference tokens and the directing guide, and it wins over this page.
 - **Real stays real.** Never change structure, walls, windows, doors, floors, ceilings, built-in fixtures, the view out of a window or the street. Only what the user asked for changes.
 - **Disclose.** Generated or enhanced media carries an "AI-enhanced" label (staged rooms: "Virtually staged"), on by default (California AB 723 and most MLS rules). Keep the original photos and give their URLs with the delivery. The label comes off only when the user asks.
@@ -32,11 +31,10 @@ The user's photos are the keyframes. Each photo becomes one short clip with one 
 | Cheapest | `video/seedance-2.0-mini` | 4 to 15 s, 480p or 720p; for a timing test |
 | Alternative | `video/wan-3.0` (`video/wan-3.0-prime` faster, dearer) | On request or when Seedance refuses a shot. 2 to 30 s. Tokens are `Image 1`, with a space |
 
-## 1. Check examples, gather the photos
+## 1. Gather the photos
 
-1. `search_examples({ query: "listing tour from photos <style or property type>", output_type: "video" })`; open a fit with `get_example`.
-2. Get the photos in (`import_media`, or `get_upload_url` then `confirm_upload`, or `upload_asset` for links) and the facts. Reuse the room tags from the upload card; otherwise name each room only from what the photo shows. Several photos of one room are angles of the same space: keep them together.
-3. Skip photos that are blurry, dark, duplicates or show people, personal items or licence plates; say which and why.
+1. Get the photos in (`import_media`, or `get_upload_url` then `confirm_upload`, or `upload_asset` for links) and the facts. Reuse the room tags from the upload card; otherwise name each room only from what the photo shows. Several photos of one room are angles of the same space: keep them together.
+2. Skip photos that are blurry, dark, duplicates or show people, personal items or licence plates; say which and why.
 
 ## 2. Plan the shots
 

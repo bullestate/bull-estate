@@ -12,7 +12,6 @@ A saved Character (picture plus voice) presents the property. Their lines are sp
 
 ## House rules
 
-- **Examples first.** Before writing any prompt, call `search_examples` with the user's goal. When one fits, `get_example({ id_or_slug })` and reuse its prompt, model and settings with the user's own media and facts.
 - **Read the model first.** Call `get_model_params({ model })` before the first use of each model in the conversation. It wins over this page.
 - **Real stays real.** Placing the presenter changes nothing in the room: walls, windows, views, fixtures and furniture stay as photographed.
 - **Disclose.** "AI-generated presenter" is on by default, also for a digital twin of the agent, plus "AI-enhanced" for the rooms (California AB 723 and platform AI-content rules). The label comes off only when the user asks.
@@ -33,12 +32,11 @@ A saved Character (picture plus voice) presents the property. Their lines are sp
 | Voice | The Character's own engine | `speech/elevenlabs-v4` for English and most languages, `speech/deepdub-etts-4` for stock Hebrew voices. Leave `model` out to use the saved one |
 | On request | `video/wan-3.0`, `video/wan-3.0-prime` | Audio references too; tokens `Image 1`, `Audio 1` |
 
-## 1. Examples, presenter, script
+## 1. Presenter and script
 
-1. `search_examples({ query: "presenter property tour <language>", output_type: "video" })`; open a fit with `get_example`.
-2. **The presenter.** `search_characters({ query: "<role>", language, gender, on_camera: true })` shows stock agents, architects and designers with their sheet and a voice demo; the user picks one. Their own: `characters` skill first. Confirm the Character has both a sheet and a voice.
-3. **The script.** Write it, or keep the user's word for word. Split it into presenter lines (to camera, 6 to 15 s each, two to four in a video) and voiceover lines (over tour shots). Budget at most 2.5 spoken words per second plus half a second of air at each end. Describe the home, never the buyer (fair-housing rules). Numbers, prices and names as spoken words; Hebrew follows the `voiceover` skill's rules.
-4. Show the script split into shots. **Stop until the user approves it.**
+1. **The presenter.** `search_characters({ query: "<role>", language, gender, on_camera: true })` shows stock agents, architects and designers with their sheet and a voice demo; the user picks one. Their own: `characters` skill first. Confirm the Character has both a sheet and a voice.
+2. **The script.** Write it, or keep the user's word for word. Split it into presenter lines (to camera, 6 to 15 s each, two to four in a video) and voiceover lines (over tour shots). Budget at most 2.5 spoken words per second plus half a second of air at each end. Describe the home, never the buyer (fair-housing rules). Numbers, prices and names as spoken words; Hebrew follows the `voiceover` skill's rules.
+3. Show the script split into shots. **Stop until the user approves it.**
 
 ## 2. Plan the video
 

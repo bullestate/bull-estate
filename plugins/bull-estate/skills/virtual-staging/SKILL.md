@@ -12,7 +12,6 @@ Each empty room photo gets furniture, never new architecture. The first staged r
 
 ## House rules
 
-- **Examples first.** Before writing any prompt, call `search_examples` with the user's goal. When one fits, `get_example({ id_or_slug })` and reuse its prompt, model and settings with the user's own media and facts.
 - **Read the model first.** Call `get_model_params({ model })` before the first use of each model in the conversation. It wins over this page.
 - **Real stays real.** Never change structure, walls, wall colour, windows, doors, floors, ceilings, built-in fixtures, light fittings, radiators, sockets, the view out of a window or the street. Staging adds movable things only.
 - **Disclose.** Every staged still and clip carries "Virtually staged", on by default (California AB 723 and most MLS rules). Keep the originals and give their URLs. The label comes off only when the user asks.
@@ -33,12 +32,11 @@ Each empty room photo gets furniture, never new architecture. The first staged r
 | Video | `video/seedance-2.5` | 480p draft, then the approved take at 1080p with `extras.draft_job_id`. `video/seedance-2.5-flash` for lower cost |
 | On request | `video/wan-3.0`, `video/wan-3.0-prime`, `image/gpt-image-2` | Wan tokens are `Image 1`, Seedance `@Image1` |
 
-## 1. Examples and brief
+## 1. Brief
 
-1. `search_examples({ query: "virtual staging <room> <style>", output_type: "image" })`; open a fit with `get_example` and reuse its prompt.
-2. Get the photos in (`import_media`, `get_upload_url` + `confirm_upload`, or `upload_asset`) and tag each `original`.
-3. One bundled question for what is missing: which rooms, the style (`references/staging-styles.md`), and the buyer the listing aims at. Describe the property, never the buyer's family status, religion or other protected traits (fair-housing rules).
-4. Estimate each room's size from the photo (door height is about 2.1 m) or use the user's numbers. Furniture is sized to that.
+1. Get the photos in (`import_media`, `get_upload_url` + `confirm_upload`, or `upload_asset`) and tag each `original`.
+2. One bundled question for what is missing: which rooms, the style (`references/staging-styles.md`), and the buyer the listing aims at. Describe the property, never the buyer's family status, religion or other protected traits (fair-housing rules).
+3. Estimate each room's size from the photo (door height is about 2.1 m) or use the user's numbers. Furniture is sized to that.
 
 ## 2. Stage the first room and stop
 

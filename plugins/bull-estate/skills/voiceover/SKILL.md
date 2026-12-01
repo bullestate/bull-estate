@@ -12,7 +12,6 @@ One script, one voice, one model per video. The voice is chosen first, the scrip
 
 ## House rules
 
-- **Examples first.** Before writing, call `search_examples({ query, output_type: "audio" })`. When a narration example fits, `get_example({ id_or_slug })` and reuse its script structure, voice and settings with this property's facts.
 - **Read the model first.** Call `get_model_params({ model })` before the first use of each model in the conversation: it gives the voices, settings and script rules, and it wins over this page.
 - **The user's words stand.** A supplied script is spoken as written unless they ask for a rewrite; you only expand numbers and symbols into spoken words.
 - **Honest copy.** Claims (size, views, distances, schools, completion dates) come from the user. Describe the property, never the buyer: no "perfect for young families", "exclusive", or references to religion, nationality or other protected traits (fair-housing rules).

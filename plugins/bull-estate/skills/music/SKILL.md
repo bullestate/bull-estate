@@ -12,7 +12,6 @@ One track per video, written for its job: under a voice it stays out of the way,
 
 ## House rules
 
-- **Examples first.** Before writing, call `search_examples({ query, output_type: "audio" })`. When a music example fits, `get_example({ id_or_slug })` and reuse its prompt and length.
 - **Read the model first.** Call `get_model_params({ model: "music/elevenlabs-music-v2.5" })` before the first track in the conversation: it gives the limits, the exact-length plan and the directing guide, and it wins over this page.
 - **No named artists.** Describe musical traits; never a band, artist, song or lyrics the user does not own.
 - **Price before spending.** Music is priced per minute of requested length: for long or several tracks, `estimate_generation({ operation: "audio", model, params })` and the balance first.

@@ -12,7 +12,6 @@ The renders are the approved design. Each one becomes a shot with a bigger, more
 
 ## House rules
 
-- **Examples first.** Before writing any prompt, call `search_examples` with the user's goal. When one fits, `get_example({ id_or_slug })` and reuse its prompt, model and settings with the user's own media and facts.
 - **Read the model first.** Call `get_model_params({ model })` before the first use of each model in the conversation. It wins over this page.
 - **The design stays true.** Keep the massing, floor count, facade grid, balcony lines, materials, landscaping and surroundings exactly as rendered. No extra floors, towers, beaches or views. Sales claims (dates, amenities, prices) come only from the user.
 - **Disclose.** "Artist's impression. Computer-generated images; the final design may differ." is on by default, on screen and in the end card. The label comes off only when the user asks.
@@ -33,12 +32,11 @@ The renders are the approved design. Each one becomes a shot with a bigger, more
 | Frames | `image/gpt-image-2.5-sunburst` | Dusk versions, lifestyle people, ratio extensions of a render |
 | Frames, consistency | `image/seedream-5.5` | Several new frames that must share one look |
 
-## 1. Examples and the brief
+## 1. The brief
 
-1. `search_examples({ query: "pre-construction launch film from renders <type>", output_type: "video" })`; open a fit with `get_example`.
-2. Upload the renders and assets; tag them `property:<slug>` and `original`.
-3. Sort the renders: aerial and context, exterior hero (day, dusk, night), entrance and lobby, amenities (pool, gym, rooftop, gardens), unit interiors, views from units, material details, masterplan.
-4. One bundled question for what is missing: audience (buyers, investors), language, length, the facts above, and whether lifestyle people may appear.
+1. Upload the renders and assets; tag them `property:<slug>` and `original`.
+2. Sort the renders: aerial and context, exterior hero (day, dusk, night), entrance and lobby, amenities (pool, gym, rooftop, gardens), unit interiors, views from units, material details, masterplan.
+3. One bundled question for what is missing: audience (buyers, investors), language, length, the facts above, and whether lifestyle people may appear.
 
 ## 2. The story
 

@@ -12,7 +12,6 @@ Video in, the same video with captions out, or a sidecar file beside it. Caption
 
 ## House rules
 
-- **Examples first.** For a styled look, check `search_examples({ query: "captions <style> real estate", output_type: "video" })` and reuse a fitting example's preset and placement.
 - **Show what is said.** Nothing added, summarised, cleaned up or translated unless the user asks. A translation is a second set, clearly a translation.
 - **No speech, no captions.** A silent tour gets titles from `motion-graphics`, not invented captions.
 - **One captioned video per request**, not several looks. One bundled question at most.

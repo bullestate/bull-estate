@@ -12,7 +12,6 @@ The cloud motion agent draws graphics in code (HyperFrames: HTML on a timeline) 
 
 ## House rules
 
-- **Examples first.** Before writing the brief, call `search_examples({ query: "real estate motion graphics <element or style>", output_type: "video" })`. A fitting example can be the starting project: its `zipUrl` as `project_url`.
 - **Exact copy.** Every word, number, price, phone and licence number on screen is the user's, word for word. Logos and headshots are the user's files, never redrawn. A street map only from a map image the user supplies; otherwise a drawn pin with the distances they gave.
 - **Keep the disclosure label.** The cut's "AI-enhanced", "Virtually staged" or "Artist's impression" label stays visible, and no graphic covers it. When the cut has none and the footage needs one, the overlay draws it in a corner.
 - **Price before spending.** `estimate_generation({ operation: "motion_graphics" })` before the first turn and give it beside `get_credits_balance`. `media_budget_credits: 0` unless the user wants generated images.

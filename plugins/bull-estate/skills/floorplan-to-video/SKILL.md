@@ -12,7 +12,6 @@ The plan is the ground truth. It becomes a 3D overview the user checks, then one
 
 ## House rules
 
-- **Examples first.** Before writing any prompt, call `search_examples` with the user's goal. When one fits, `get_example({ id_or_slug })` and reuse its prompt, model and settings with the user's own media and facts.
 - **Read the model first.** Call `get_model_params({ model })` before the first use of each model in the conversation. It wins over this page.
 - **The plan stays true.** Every wall, door, door swing, window, room proportion and ceiling height comes from the plan. Never add a room, window, door or balcony it does not show. When the plan is unclear, ask.
 - **Disclose.** Everything here is labelled "Visualization: AI-generated from the floor plan; furnishings and finishes are illustrative", on by default. Keep the plan and give its URL. The label comes off only when the user asks.
@@ -33,12 +32,11 @@ The plan is the ground truth. It becomes a 3D overview the user checks, then one
 | Video | `video/seedance-2.5` | Room clips from stills, or a guided walk from many references (up to 30). 480p draft, then 1080p with `extras.draft_job_id` |
 | On request | `video/seedance-2.5-flash`, `video/wan-3.0`, `video/wan-3.0-prime`, `image/gpt-image-2.5-flare` | Wan tokens are `Image 1`, Seedance `@Image1` |
 
-## 1. Examples and the plan
+## 1. The plan
 
-1. `search_examples({ query: "floor plan to walkthrough <style>", output_type: "video" })`; open a fit with `get_example`.
-2. Upload the plan and any references. A PDF uploads as it is: the result lists its pages (the first 30) as image assets. Open the plan page with `load_image` before you read it, and use that page's URL as the plan image, never the PDF's.
-3. Read the plan with `references/plan-reading.md` and write the **room table**: each room's name, size, windows (wall and count), doors (to where, swing), fixed items (kitchen run, bath, shower, built-in wardrobes), and the north arrow if shown. Show it to the user with any question about unclear marks. **Stop until they confirm it.**
-4. Agree the finish in one question: style, floor material, wall colour, kitchen and bath finishes, time of day. Write it as one **finish line** that every room prompt repeats word for word.
+1. Upload the plan and any references. A PDF uploads as it is: the result lists its pages (the first 30) as image assets. Open the plan page with `load_image` before you read it, and use that page's URL as the plan image, never the PDF's.
+2. Read the plan with `references/plan-reading.md` and write the **room table**: each room's name, size, windows (wall and count), doors (to where, swing), fixed items (kitchen run, bath, shower, built-in wardrobes), and the north arrow if shown. Show it to the user with any question about unclear marks. **Stop until they confirm it.**
+3. Agree the finish in one question: style, floor material, wall colour, kitchen and bath finishes, time of day. Write it as one **finish line** that every room prompt repeats word for word.
 
 ## 2. The 3D overview and stop
 

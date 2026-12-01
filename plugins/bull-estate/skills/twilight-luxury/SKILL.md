@@ -12,7 +12,6 @@ The building stays exactly as photographed; only the sky, the light and what mov
 
 ## House rules
 
-- **Examples first.** Before writing any prompt, call `search_examples` with the user's goal. When one fits, `get_example({ id_or_slug })` and reuse its prompt, model and settings with the user's own media.
 - **Read the model first.** Call `get_model_params({ model })` before the first use of each model in the conversation. It wins over this page.
 - **Real stays real.** The building, roof, windows, paint, landscaping, pool shape, driveway, fences, neighbouring buildings, power lines, poles and the street stay as photographed. Never remove a permanent off-site feature: it is a material fact for buyers. Only lights that exist are switched on.
 - **Disclose.** "AI-enhanced: sky and lighting" is on by default (California AB 723 and most MLS rules). Keep the originals and give their URLs. The label comes off only when the user asks.
@@ -31,12 +30,11 @@ The building stays exactly as photographed; only the sky, the light and what mov
 | Recommended, video | `video/seedance-2.5` | Locked-off cinemagraphs, slow rises, first and last frame time-lapses. 480p draft, then 1080p |
 | On request | `video/seedance-2.5-flash`, `video/wan-3.0`, `video/wan-3.0-prime` | Wan tokens `Image 1` |
 
-## 1. Examples and the look
+## 1. The look
 
-1. `search_examples({ query: "twilight exterior <property type>", output_type: "video" })`; open a fit with `get_example`.
-2. Upload the photos; tag them `original`.
-3. Choose the look from `references/looks.md` (blue-hour twilight is the default for a hero exterior; a clean blue sky for a dull daytime photo). One question if the user did not say.
-4. Skip a photo whose sky is mostly hidden by trees or that is shot into the sun; say why.
+1. Upload the photos; tag them `original`.
+2. Choose the look from `references/looks.md` (blue-hour twilight is the default for a hero exterior; a clean blue sky for a dull daytime photo). One question if the user did not say.
+3. Skip a photo whose sky is mostly hidden by trees or that is shot into the sun; say why.
 
 ## 2. The still and stop
 

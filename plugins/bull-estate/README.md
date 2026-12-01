@@ -37,7 +37,6 @@ In Claude Code run `/mcp`, choose `bull-estate` and sign in. In Claude desktop o
 | `twilight-luxury` | Twilight and sky replacement, cloud motion, drone-feel exteriors |
 | `captions` | Burned-in or sidecar subtitles, including Hebrew |
 | `motion-graphics` | Branded titles, price tags, agent lower thirds, maps and end cards |
-| `examples` | Find and reuse a proven prompt from the examples catalog |
 | `submit-feedback` | Send product feedback to the Bull Estate team |
 
 ## Honest listings

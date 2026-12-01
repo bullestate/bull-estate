@@ -12,7 +12,6 @@ A Character is one saved identity: a character sheet (the look), a voice (stock,
 
 ## House rules
 
-- **Examples first.** Before making a new Character, call `search_examples({ query: "presenter <role> <language>" })`: a Character used in a good example may already fit.
 - **Read the model first.** Call `get_model_params({ model })` before the first use of each image or speech model in the conversation. It wins over this page.
 - **Reuse before creating.** `search_characters` first; an improved sheet or new voice updates the same record.
 - **Real people from their own photos.** A likeness only of the user, or of someone who gave explicit permission; never a public figure. Never beautify or redesign the person.

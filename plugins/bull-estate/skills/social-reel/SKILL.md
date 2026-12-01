@@ -12,7 +12,6 @@ A reel is built for the scroll: the best thing first, quick cuts, text that work
 
 ## House rules
 
-- **Examples first.** Before planning, call `search_examples({ query: "real estate reel <hook type>", output_type: "video" })`. When one fits, `get_example({ id_or_slug })` and reuse its structure, prompt and settings.
 - **Read the model first.** Call `get_model_params({ model })` before the first use of each model in the conversation. It wins over this page.
 - **Real stays real.** Never change structure, windows, views or fixed fixtures. A vertical frame may extend ceiling or floor only, and that frame is labelled.
 - **Disclose.** "AI-enhanced" (or "Virtually staged") stays on screen, small, outside the app's button areas, on by default. The label comes off only when the user asks.
