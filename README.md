@@ -48,13 +48,12 @@ codex mcp login bull-estate
 
 The second command opens the browser sign-in. Then start a new Codex session and ask it to use Bull Estate.
 
-### Cursor, OpenClaw, Hermes and other agents
+### Cursor, Hermes and other agents
 
 The same skills and server are packaged for other clients, following the Agent Plugins layout:
 
 - **Codex** reads `.agents/plugins/marketplace.json` and `plugins/bull-estate/.codex-plugin/plugin.json`; each skill's `agents/openai.yaml` names the Bull Estate server.
 - **Cursor** reads `.cursor-plugin/marketplace.json` and `plugins/bull-estate/.cursor-plugin/plugin.json`. To test locally, link the plugin folder: `ln -s /path/to/bull-estate/plugins/bull-estate ~/.cursor/plugins/local/bull-estate`.
-- **OpenClaw** reads `plugins/bull-estate/openclaw.plugin.json`.
 - **Hermes and other Agent Plugins v1 clients** read `plugins/bull-estate/plugin.json` and `mcp.json`. With Hermes, connecting the server directly is the reliable path: `hermes mcp add bull-estate --url https://app.bullestate.co/mcp --auth oauth`, then `hermes mcp login bull-estate`.
 
 ---
@@ -142,8 +141,7 @@ plugins/bull-estate/
   .cursor-plugin/plugin.json        Cursor plugin manifest
   .mcp.json                         The Bull Estate MCP server (Claude, Codex)
   mcp.json, plugin.json             Portable Agent Plugins v1 manifests (Cursor, Hermes)
-  openclaw.plugin.json              OpenClaw manifest
-  package.json                      Package metadata for OpenClaw and npm
+  package.json                      Package metadata for npm
   skills/<skill>/SKILL.md           One skill per outcome
   skills/<skill>/agents/openai.yaml Codex and ChatGPT skill metadata
   skills/<skill>/references/*       Longer reference material

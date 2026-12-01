@@ -25,10 +25,6 @@ for skill in "${skills[@]}"; do
     fail "The bull-estate router does not route to $skill."
 done
 
-# OpenClaw lists skills explicitly; it must match the folders.
-listed="$(node -p "require('$plugin/openclaw.plugin.json').skills.map(s => s.replace('skills/', '')).sort().join(' ')")"
-[[ "$listed" == "$(printf '%s\n' "${skills[@]}" | sort | xargs)" ]] || fail "openclaw.plugin.json skills differ from skills/."
-
 # The Codex manifest repeats the portable OpenAI listing metadata.
 node -e "const a=require('$plugin/plugin.json').extensions['com.openai'].interface, b=require('$plugin/.codex-plugin/plugin.json').interface;
 if (JSON.stringify(a)!==JSON.stringify(b)) { console.error('Codex interface differs from plugin.json com.openai interface.'); process.exit(1) }

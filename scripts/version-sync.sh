@@ -12,7 +12,6 @@ const manifests = [
   ['plugins/bull-estate/package.json', false],
   ['plugins/bull-estate/.claude-plugin/plugin.json', false],
   ['.claude-plugin/marketplace.json', true],
-  ['plugins/bull-estate/openclaw.plugin.json', false],
   ['plugins/bull-estate/plugin.json', false],
   ['plugins/bull-estate/.codex-plugin/plugin.json', false],
   ['.agents/plugins/marketplace.json', true],

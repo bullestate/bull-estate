@@ -8,4 +8,4 @@
 | `skills/<name>/` | A ChatGPT-only skill, or, when `<name>` matches a common skill, its replacement: the whole folder is used instead of the common one. Needs `SKILL.md` (frontmatter `name: <name>`) and `agents/openai.yaml`. Add it to the `bull-estate` router if users should be routed to it. |
 | `exclude.txt` | Optional. One common skill name per line, left out of the OpenAI package. |
 
-Every skill's `agents/openai.yaml` points at `https://app.bullestate.co/mcp/chatgpt` in the package. Claude, Cursor, OpenClaw and Codex-from-git installs keep the common skills on `/mcp`.
+Every skill's `agents/openai.yaml` points at `https://app.bullestate.co/mcp/chatgpt` in the package. Claude, Cursor and Codex-from-git installs keep the common skills on `/mcp`.

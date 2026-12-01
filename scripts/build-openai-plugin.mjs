@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Build the OpenAI plugin directory ZIP (ChatGPT + Codex) from the marketplace plugin.
 //
-// plugins/bull-estate stays the default for Claude, Cursor, OpenClaw and Codex-from-git
+// plugins/bull-estate stays the default for Claude, Cursor and Codex-from-git
 // installs, on the general /mcp endpoint. The OpenAI package differs only where told:
 //   - openai/mcp.json               the ChatGPT surface (/mcp/chatgpt), without in-chat commerce
 //   - openai/plugin.openai.json     name, version, description, keywords and extensions.com.openai
@@ -28,7 +28,7 @@ const checkOnly = process.argv.includes("--check");
 const CHATGPT_MCP_URL = "https://app.bullestate.co/mcp/chatgpt";
 
 // Files that belong to other platforms and must not ship in the OpenAI package.
-const EXCLUDE = new Set([".claude-plugin", ".cursor-plugin", ".codex-plugin", ".mcp.json", "mcp.json", "openclaw.plugin.json", "package.json", ".DS_Store"]);
+const EXCLUDE = new Set([".claude-plugin", ".cursor-plugin", ".codex-plugin", ".mcp.json", "mcp.json", "package.json", ".DS_Store"]);
 
 const errors = [];
 const fail = (message) => errors.push(message);

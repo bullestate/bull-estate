@@ -33,6 +33,6 @@ test("skill variants add, replace and exclude skills in the OpenAI package", () 
   assert.match(read("skills/captions/SKILL.md"), /ChatGPT captions\./, "variant replaces the common skill");
   assert.ok(files.includes("skills/chatgpt-only/references/chatgpt-and-codex.md"));
   assert.match(read("skills/chatgpt-only/agents/openai.yaml"), /url: "https:\/\/app\.bullestate\.co\/mcp\/chatgpt"/);
-  assert.ok(!files.some((f) => f.startsWith(".claude-plugin/") || f === ".mcp.json" || f === "openclaw.plugin.json"));
+  assert.ok(!files.some((f) => f.startsWith(".claude-plugin/") || f === ".mcp.json"));
   fs.rmSync(copy, { recursive: true, force: true });
 });
