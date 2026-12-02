@@ -5,7 +5,19 @@ description: "Produce a plan-accurate film of a home from a validated hosted Ble
 
 # Continuous tour film
 
-Version 1.60 | 2026-12-01 | Music-driven cinematic one-shot, temporal reference mapping, lighting continuity and long-take model comparison.
+Version 1.61 | 2026-12-02 | Frame selection by visibility, readable geometry for design stills, and the first MAGI-2 vs Seedance A/B.
+
+## V1.61 — Choose frames by visibility; never bend the route for the video model (ACTIVE; highest precedence for design stills)
+
+- **The approved route stays.** Never change the camera route, its pace or its angles to help Seedance or MAGI. Fix confusion with references instead.
+- **Pick each space's frames by measurement.** For every space, choose the source frame(s) from the approved Blender video where the most of that space's items are visible and readable: whole silhouettes, not a cut-off corner. Measure it (objects of the space inside the camera frustum and their projected area); do not guess. When in doubt, add another frame of the same space from the same route: a second still costs far less than a wrong video. One still per significant movement in a room, not one per room.
+- **The geometry frame must be readable.** A white-on-white clay frame with flat light gives the image model nothing to follow, so it copies the composition of the style reference instead (pilot: a rectangular island became a faceted, hexagon-like top). Keep the model's regular materials and colours (ask the user before any drastic look change, such as random ID colours), and light it with a directional sun so the top, sides and shadow of each object read apart.
+- **Style references must not share the target's composition.** Give a material crop or a view from a clearly different angle; "copy only materials" in the prompt does not stop the model copying a same-angle reference. Check every still against its Blender frame for silhouette before it goes to video.
+- **Low dolly over a surface:** keep the camera at least 20–25 cm above it, or its top reads as a diagonal.
+- **Measure outputs.** The pilot Seedance 2.5 Flash take returned 29.708 s for a 30 s request; check duration and the timing of the final accent on the decoded file.
+- **MAGI-2 A/B (pilot, same Blender video, 7 stills and prompt):** MAGI-2 runs in reference mode only (no edit), 1080p at 25 fps, exact 30.04 s, 480 credits against 415 for Seedance Flash. It followed the route closely and handled the terrace look-back better; its timing drifted around 6 s and its final plan layout differed. Neither is accepted as architecturally correct without checking against the plan. Offer it as an alternative, priced, never as a silent switch.
+- **A walkable tour** of the same model is the `walkthrough` skill, on request.
+
 
 ## V1.60 — Cinematic one-shot direction and time-coded reference generation (ACTIVE workflow; AI results require QA)
 
