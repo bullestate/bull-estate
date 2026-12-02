@@ -76,11 +76,19 @@ Narration is short: about 2.5 words a second in English, about 2 in Hebrew, and 
 
 ## 5. Frames
 
-Every shot opens on an approved image. Use the user's own image for the shot whenever one exists. Make a new frame only where the script needs one and the user agrees (a dusk version of a render, a sky extended for 16:9, people in a lifestyle shot): `generate_image` on Sunburst with the source as reference, "change nothing else", and the "Artist's impression" label applies. Show new frames one by one with `show_media`, **stop for approval.**
+Every shot opens on an approved image. Use the user's own image for the shot whenever one exists. Make a new frame only where the script needs one and the user agrees (a dusk version of a render, a sky extended for 16:9, people in a lifestyle shot): `generate_image` on Sunburst with the source as reference, "change nothing else", and the "Artist's impression" label applies.
+
+**Realism pass on renders** (when the user wants renders to look photographed): one Sunburst edit per frame at the film's ratio, about 7 credits each: "Turn it into a real photograph of the same scene, shot on a full-frame cinema camera with a {24/35}mm lens: {the light}, physically real materials ({the materials}), gentle depth of field, subtle film grain, true-to-life colour", keep the people already there and add none, then "Preserve exactly:" every building, floor, opening, fixture and piece of furniture by name, and where the ratio changes "extend only sky, ground, floor or ceiling". Compare each result with its render side by side: floor count, facade grid, openings, furniture; a wider or tighter framing is fine, an invented floor or opening is not.
+
+Show new frames one by one with `show_media`, **stop for approval.**
 
 ## 6. Plan the sequences, estimate, render
 
-Read `get_model_params({ model: "video/seedance-2.5" })`. One `create_video_project` with `property`, `brand`, `brief` (the approved brief and script), `target_duration_s`, `defaults: { model: "video/seedance-2.5", aspect_ratio: "16:9", resolution: "480p", clip_muted: true }` and **one shot per sequence**: `durationS` the sequence length, `inputs.image_refs` the shot frames in shot order (at most 12), no `start_frame`, `narration` for that sequence's lines. Set `extras.generate_audio: false` when rendering a single sequence with `generate_video`.
+Read `get_model_params({ model: "video/seedance-2.5" })`. One `create_video_project` with `property`, `brief` (the approved brief and script, the narration lines included), `target_duration_s`, `defaults: { model: "video/seedance-2.5", aspect_ratio: "16:9", resolution: "480p", clip_muted: true }` and **one shot per sequence**: `durationS` the sequence length, `inputs.image_refs` the shot frames in shot order (at most 12) and `inputs.start_frame: null`. Keep the narrator out of `character_ids` and leave `narration` empty on these shots: the project turns narration into spoken lines and voice references for the clip, and a cast member can appear on camera. The narration goes on the timeline in step 8.
+
+Render each sequence with `generate_video` (`image_urls` the frames in order, `duration`, `aspect_ratio: "16:9"`, `resolution: "480p"`, `extras: { generate_audio: false, omni_reference_task_type: "reference" }`, `film_shot: { film_id, shot_id }`), which saves the take to its sequence. `render_video_shots` would first make storyboards and spoken lines that this film does not use.
+
+**Cost.** Seedance 2.5 at 480p is about 18.5 credits a second, and 1080p about five times that. A 45-second film needs about 760 credits of drafts and about 4,000 more for 1080p finals. Say this with the script, before any frame is made.
 
 Sequence prompt:
 
@@ -97,7 +105,7 @@ Silent clip: no music, no speech, no sound effects.
 
 Change size or angle at every cut. Moves stay small: a slow push-in, a lateral slide, a pedestal rise, a short orbit under 20 degrees on a render. Never move through a door or around a corner into space no image shows.
 
-Show the project view with the sequence list, `estimate_generation` for the drafts and the balance. **Stop until approved.** Then `render_video_shots({ id, what: "clips" })`, stop for the batch approval in Review.
+Show the project view with the sequence list, `estimate_generation` for the drafts and the balance. **Stop until approved.** Then render the sequences as above; in Review each one waits for its approval card.
 
 ## 7. Check, finals
 
