@@ -1,6 +1,6 @@
 ---
 name: listing-video
-description: "Turn real listing photos of a home into a cinematic property tour video, a 16:9 master plus a 9:16 cut, with slow dolly, push-in, reveal and parallax moves that keep every room exactly as photographed. Use for a listing video, house tour, property tour or 'animate my listing photos'; staging empty rooms is virtual-staging, a plan without photos is floorplan-to-video."
+description: "Turn real listing photos of a home into a cinematic property tour video, a 16:9 master plus a 9:16 cut, with slow dolly, push-in, reveal and parallax moves that keep every room exactly as photographed. Use for a listing video, house tour, property tour or 'animate my listing photos'; staging empty rooms is virtual-staging, a floor plan (with or without photos) is continuous-tour."
 ---
 
 # Listing video from real photos

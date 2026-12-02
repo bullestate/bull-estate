@@ -1,6 +1,6 @@
 ---
 name: render-to-film
-description: "Turn architectural visualizations and CGI renders of a development into a cinematic launch film: aerial and facade moves, lobby and amenity sequences, unit interiors, views, narration and a developer end card, labelled as an artist's impression. Use for pre-construction, off-plan or new-development marketing videos from renders; real photos are listing-video, a bare floor plan is floorplan-to-video."
+description: "Turn architectural visualizations and CGI renders of a development into a cinematic launch film: aerial and facade moves, lobby and amenity sequences, unit interiors, views, narration and a developer end card, labelled as an artist's impression. Use for pre-construction, off-plan or new-development marketing videos from renders; real photos are listing-video, a floor plan is continuous-tour."
 ---
 
 # Renders to a launch film

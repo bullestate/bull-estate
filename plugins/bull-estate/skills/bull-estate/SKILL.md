@@ -17,9 +17,9 @@ Media links use `media.estateoftheart.app`, Bull Estate's media host.
 |---|---|
 | A tour video from real listing photos | `listing-video` |
 | Empty rooms furnished, a before/after | `virtual-staging` |
-| A floor plan or design sketch turned into rooms and a walkthrough | `floorplan-to-video` |
-| A 3D model of the home from its plans, a dollhouse view, a fly-through with true geometry | `3d-model` |
-| A long, unbroken walkthrough film from plans, true to the model, ending on the furnished plan; or a music-driven cinematic one-shot of the home | `continuous-tour` |
+| Any video from a floor plan, PDF/CAD plan or design sketch: a walkthrough, a tour, a cinematic one-shot, a sales film (always a hosted Blender model, a camera route and Seedance guided by the Blender video; never clips animated from stills) | `continuous-tour` |
+| "Floor plan to video" asked by that name (it only hands over to `continuous-tour`) | `floorplan-to-video` |
+| Only a 3D model of the home from its plans, a dollhouse view, an interactive viewer | `3d-model` |
 | A launch film from CGI renders, a pre-construction project | `render-to-film` |
 | Someone on camera presenting the property | `presenter-video` |
 | Narration only, any language, Hebrew included | `voiceover` |

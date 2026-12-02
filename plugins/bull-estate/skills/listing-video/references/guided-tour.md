@@ -1,6 +1,6 @@
 # Guided walkthrough: one continuous tour
 
-Use this only when the user wants a continuous walk through the home rather than cuts between rooms, and there is a floor plan. It costs more, needs generated in-between views, and every generated view is labelled. The cut-per-room tour in `SKILL.md` stays the default.
+Use this only for real listing photos without a floor plan, when the user wants a continuous walk rather than cuts between rooms. If there is a floor plan, do not use this page: a continuous walk from a plan is `continuous-tour` (a hosted Blender model and camera route, Seedance guided by the Blender video). It costs more, needs generated in-between views, and every generated view is labelled. The cut-per-room tour in `SKILL.md` stays the default for photos.
 
 ## 1. Place every photo on the plan
 
