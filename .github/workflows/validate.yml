@@ -19,3 +19,4 @@ jobs:
       - run: node --test scripts/build-openai-plugin.test.mjs
       - run: npx -y @anthropic-ai/claude-code plugin validate .
       - run: npx -y @anthropic-ai/claude-code plugin validate plugins/bull-estate
+      - run: npx -y @anthropic-ai/claude-code plugin validate plugins/bull-estate-3d
