@@ -26,7 +26,7 @@ In Claude Code run `/mcp`, choose `bull-estate` and sign in. In Claude desktop o
 | `bull-estate` | Getting started, account and credits, uploads, mixed requests |
 | `listing-video` | Real listing photos into a cinematic tour, 16:9 and 9:16 |
 | `virtual-staging` | Empty rooms staged as stills and video, with before/after |
-| `floorplan-to-video` | A 2D plan or design sketch into photoreal rooms and a walkthrough |
+| `floorplan-to-video` | Entry point for a plan: hands the job to `continuous-tour` |
 | `render-to-film` | Architectural visualizations and pre-construction launch films |
 | `3d-model` | A Blender 3D model built from plans, with a viewer, plan checks and GPU tour videos |
 | `presenter-video` | An on-camera presenter, stock or your own Character |

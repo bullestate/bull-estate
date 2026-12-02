@@ -5,8 +5,8 @@ A camera move through the model that a viewer can read, and that a video model c
 ## Rules
 
 - **Eye height 1.6 m** inside; exteriors start higher (8–15 m) and settle lower.
-- **Lens 24–35 mm** (`camera.data.lens`, with the default 36 mm sensor). Wider than 24 mm bends the room into a fisheye.
-- **One move per shot**, 4–8 s, eased in and out: a slow dolly forward, a lateral slide, a gentle rise, an orbit of at most 40° outside. Cut between rooms; do not chain moves through several rooms in one shot.
+- **Lens about 15–18 mm** full-frame equivalent for interiors (`camera.data.lens`, default 36 mm sensor), level verticals, physical dolly not zoom; `continuous-tour` holds the full camera rules and wins over this page.
+- **One continuous take** through the home for a plan-based film, passing only through real openings, smooth eased travel (about 1.2 m/s and 50°/s at most); split into `CAM_tour_<n>` clips only at stable poses for rendering, never as edit cuts between rooms.
 - **Through real openings only.** A path enters a room through a door or a glazed opening in the model, never through a wall, a slab, a pergola or furniture.
 - **Collision check before rendering.** Sample the path every few frames and keep at least 0.3 m from every surface:
 

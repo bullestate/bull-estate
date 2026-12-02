@@ -19,7 +19,7 @@ A hosted Blender scene the user owns: you build it with small Python edits, look
 - **Fewer, fuller calls.** Each call is a round trip the user waits for: edit and check in the same operation, and never redefine the preloaded helpers.
 - **Show at the end of a round.** After the last edit of a round is verified: `show_3d_model({ id })`, once.
 - **Free to build.** Operations and preview renders cost nothing. GPU tours (`render_3d_video`) cost credits for the GPU time they take, and AI images and video from a render cost their usual credits: estimate and ask first, as in the other skills.
-- **Disclose.** Stills and videos made from the model are "3D visualization", and photoreal ones "AI visualization from the plans", labelled as in `floorplan-to-video`.
+- **Disclose.** Stills and videos made from the model are "3D visualization", and photoreal ones "AI visualization from the plans", labelled as in `continuous-tour`. A video from a plan is made only through `continuous-tour` (Blender video as `@Video1`).
 
 ## The loop
 
