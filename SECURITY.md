@@ -6,7 +6,7 @@ This repository holds the Bull Estate plugin: skills and manifests that point at
 
 Email **hello@bullestate.co** with "Security" in the subject. Please include the affected URL, tool or file, steps to reproduce and the impact. Do not open a public issue for a vulnerability.
 
-We reply within 3 business days and keep you updated until it is fixed. Please give us a reasonable time to fix an issue before you disclose it.
+We will acknowledge your report and keep you updated until it is fixed. Please give us a reasonable time to fix an issue before you disclose it.
 
 ## Scope
 
