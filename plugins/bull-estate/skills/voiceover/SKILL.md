@@ -26,6 +26,7 @@ One script, one voice, one model per video. The voice is chosen first, the scrip
 | Recommended, English and most languages | `speech/elevenlabs-v4` | Stock and designed voices, expressive delivery, clones. `extras.voice_settings` with `stability` and `similarity_boost` only |
 | Recommended, Hebrew | `speech/deepdub-etts-4` | Stock Hebrew voices with the most reliable pronunciation. Plain Hebrew, no niqqud, no tags, one speaker: `references/hebrew.md`. Honest limit: stock Hebrew voices sound read aloud, with a flat tone. For an ad, offer a cloned voice of a real narrator, with their consent (`characters`) |
 | Hebrew in a designed or cloned voice | `speech/elevenlabs-v4` | Full niqqud on every spoken Hebrew word |
+| Directed delivery, many languages | `speech/gemini-3.8-flash-tts` | A prebuilt Google voice that acts the direction in `extras.style` (energy, warmth, pace). Plain Hebrew, no niqqud, no tags, one speaker, no Characters |
 | A saved Character | Its own engine | Leave `model` out and use `character_id` |
 
 ## 1. Brief and voice
@@ -64,7 +65,7 @@ Show the script with its timing per shot. **Stop until the user approves it.**
 | `model` | from the table, explicitly (or left out with a Character) |
 | `text` | the approved script, prepared for the model |
 | Voice | `character_id` or `voice_id`, never both |
-| `extras` | only what `get_model_params` lists. ElevenLabs v4: `voice_settings`; `language_code` only for short text in one language. Deepdub: none |
+| `extras` | only what `get_model_params` lists. ElevenLabs v4: `voice_settings`; `language_code` only for short text in one language. Deepdub: none. Gemini: `style`, how to perform it, never spoken |
 
 Over 5,000 characters, split at paragraph breaks with the same voice and join with `merge_media({ audio_urls })`.
 

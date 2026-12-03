@@ -1,11 +1,12 @@
 # Hebrew narration
 
-Two routes, with opposite script rules. Pick the route by the voice, then write the script for that route only. `get_model_params` for the chosen model has the final word.
+Three routes, with opposite script rules. Pick the route by the voice, then write the script for that route only. `get_model_params` for the chosen model has the final word.
 
 | Voice | Model | Script |
 |---|---|---|
 | A stock Hebrew narrator or presenter | `speech/deepdub-etts-4` | Plain Hebrew, **no niqqud** |
 | A designed or cloned Character voice speaking Hebrew | `speech/elevenlabs-v4` | **Full niqqud** on every spoken Hebrew word |
+| A prebuilt Google voice directed in words (energetic presenter, calm luxury) | `speech/gemini-3.8-flash-tts` | Plain Hebrew, **no niqqud**; the direction goes in `extras.style` |
 
 ## Deepdub script rules
 
@@ -58,6 +59,12 @@ Avoid the dramatic, tearful, urgent and confrontational voices for property work
 - Full niqqud on every spoken Hebrew word, in every take, the user's own script included.
 - No `language_code` in a script that mixes Hebrew and English; write each part in its own script.
 - `transcribe` with `language_code: "he"` after the take; auto-detection has dropped Hebrew turns.
+
+## Gemini Hebrew (directed Google voices)
+
+- Plain Hebrew, as for Deepdub. Niqqud on Gemini is untested.
+- How to perform it goes in `extras.style`, in English, never in the script: "An enthusiastic, upbeat Israeli real-estate presenter, warm and smiling, quick pace." Brackets may be read aloud.
+- One speaker in one of its listed voices; it does not speak Characters. For the most reliable names and numbers use Deepdub, and audition them on Gemini.
 
 ## Example lines
 
