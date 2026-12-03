@@ -62,7 +62,7 @@ Keep the project logo and the company logo apart: the project's own logo is the 
 
 ## Animated captions (word by word, over a narrated cut)
 
-Give the agent the exact lines with their on-screen times, and the time each word is spoken (from the narration's word timings, offset by where the narration starts in the cut):
+Give the agent the exact lines with their on-screen times, and the time each word is spoken: take the word timings of the narration take itself (`voiceover`, or `transcribe` on the audio file) and add where each narration track starts in the cut. Do not rely on the agent transcribing the cut.
 
 > Animated captions over the base video. One line at a time, centred, baseline about 80 px above the bottom edge. Copy exactly as written: {0.60-3.30 In the heart of the Hadar quarter in Ramat Hasharon, / 3.30-4.74 on Bialik Boulevard / ...}. Word times: {In 0.60, the 0.66, heart 0.78, ...}; the on-screen copy wins over the transcript's spelling. Font: {Cormorant Garamond 600, about 58 px}, white, lining figures, a soft dark shadow, no boxes, no highlight colours. Each word appears exactly when it is spoken: it fades in while rising about 10 px and going from a slight blur to sharp over 0.35 s, eased out; words not yet spoken are invisible. At the line's end it fades out over 0.25 s. Nothing covers the title, the fact cards, the label or the closer.
 
