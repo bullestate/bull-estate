@@ -24,6 +24,21 @@ These were checked on Deepdub's model with transcripts.
 - **Length:** up to 5,000 characters, about six minutes, per request. Split longer scripts at paragraph breaks with the same voice.
 - Saved workspace pronunciations do not apply. To fix a word, respell it and listen again.
 
+## Directing Deepdub with punctuation
+
+Deepdub has no directions, so the punctuation is the direction:
+
+- An ellipsis (...) for a breath before the important part.
+- Full stops between short fragments, for a measured, confident pace.
+- An exclamation mark on the name and on the call to action.
+- A question to raise interest.
+
+> בלב רמת השרון... ברחוב שקט ומוריק. ארבעה בניינים. גינה פרטית. ומרפסת שמש מול הנוף. רוצים לראות בעצמכם? קבעו פגישה היום!
+
+## How real it sounds
+
+Stock Hebrew voices pronounce well but sound read aloud, and the tone stays flat even with good punctuation. ElevenLabs with niqqud and a stack of emotion tags sounded acted and artificial in testing. For an ad where the voice must sound real, offer a cloned voice of a real narrator, with their consent (`characters`), and say so before the first take.
+
 ## Choosing a Deepdub voice for property work
 
 `search_characters({ language: "he" })` returns the stock Hebrew Characters with their demos. By job:
