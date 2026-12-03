@@ -11,8 +11,10 @@
 // The listing icon is the Claude plugin icon. The reviewer demo URL is private:
 // OPENAI_DEMO_RECORDING_URL, or local/submission/openai-private.json { "demo_recording_url": "..." }.
 //
-// Usage: node scripts/build-openai-plugin.mjs [--check]   (--check validates without zipping)
+// Usage: node scripts/build-openai-plugin.mjs [--check] [--public]   (--check validates without zipping)
 // Output: local/submission/bull-estate-openai-<version>.zip
+// --public builds the copy users download and upload themselves (ChatGPT → Plugins → Add → Upload plugin archive):
+// local/submission/bull-estate-chatgpt.zip, named bull-estate instead of the portal ID, without review cases or the demo URL.
 
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -25,6 +27,7 @@ const source = path.join(repo, "plugins/bull-estate");
 const openaiDir = path.join(repo, "openai");
 const variants = path.join(repo, "skill-variants/openai");
 const checkOnly = process.argv.includes("--check");
+const publicBuild = process.argv.includes("--public");
 const CHATGPT_MCP_URL = "https://app.bullestate.co/mcp/chatgpt";
 
 // Files that belong to other platforms and must not ship in the OpenAI package.
@@ -40,7 +43,7 @@ const overlay = readJson(path.join(openaiDir, "plugin.openai.json"));
 const mcp = readJson(path.join(openaiDir, "mcp.json"));
 
 const privateFile = path.join(repo, "local/submission/openai-private.json");
-const demoUrl = process.env.OPENAI_DEMO_RECORDING_URL || (fs.existsSync(privateFile) ? readJson(privateFile).demo_recording_url : undefined);
+const demoUrl = publicBuild ? undefined : process.env.OPENAI_DEMO_RECORDING_URL || (fs.existsSync(privateFile) ? readJson(privateFile).demo_recording_url : undefined);
 
 const manifest = {
   ...base,
@@ -127,7 +130,7 @@ for (const [name, server] of servers) {
   if (server.url !== CHATGPT_MCP_URL) fail(`MCP URL must be the ChatGPT surface, got ${server.url}`);
 }
 
-if (!openai.review?.demo_recording_url) console.warn("warning: no demo recording URL: set OPENAI_DEMO_RECORDING_URL or local/submission/openai-private.json before submitting for review.");
+if (!publicBuild && !openai.review?.demo_recording_url) console.warn("warning: no demo recording URL: set OPENAI_DEMO_RECORDING_URL or local/submission/openai-private.json before submitting for review.");
 
 // ---- Assemble the package ----
 const staging = fs.mkdtempSync(path.join(os.tmpdir(), "bull-estate-openai-"));
@@ -179,6 +182,8 @@ for (const entry of fs.readdirSync(packageDir, { recursive: true })) {
   if (name.endsWith(".md") && /pass `/i.test(fs.readFileSync(path.join(packageDir, entry), "utf8"))) fail(`${entry}: write "set \`x\`", never "pass \`x\`"`);
 }
 
+// ponytail: a public copy under the portal ID could be taken for an update of the listed plugin; keep it under its own name.
+if (publicBuild) { manifest.name = base.name; delete openai.review; }
 fs.writeFileSync(path.join(packageDir, "plugin.json"), JSON.stringify(manifest, null, 2) + "\n");
 // Portable packages discover root mcp.json automatically; every update must keep the same remote MCP.
 fs.writeFileSync(path.join(packageDir, "mcp.json"), JSON.stringify(mcp, null, 2) + "\n");
@@ -197,7 +202,7 @@ if (checkOnly) {
 } else {
   const outDir = path.join(repo, "local/submission");
   fs.mkdirSync(outDir, { recursive: true });
-  const zip = path.join(outDir, `bull-estate-openai-${manifest.version}.zip`);
+  const zip = path.join(outDir, publicBuild ? "bull-estate-chatgpt.zip" : `bull-estate-openai-${manifest.version}.zip`);
   fs.rmSync(zip, { force: true });
   // Plugin files at the ZIP root, as the portal expects.
   execFileSync("zip", ["-qrX", zip, "."], { cwd: packageDir });

@@ -34,5 +34,16 @@ test("skill variants add, replace and exclude skills in the OpenAI package", () 
   assert.ok(files.includes("skills/chatgpt-only/references/chatgpt-and-codex.md"));
   assert.match(read("skills/chatgpt-only/agents/openai.yaml"), /url: "https:\/\/app\.bullestate\.co\/mcp\/chatgpt"/);
   assert.ok(!files.some((f) => f.startsWith(".claude-plugin/") || f === ".mcp.json"));
+
+  // The public download: own name, no review cases or demo URL, same ChatGPT server.
+  fs.mkdirSync(path.join(copy, "local/submission"), { recursive: true });
+  fs.writeFileSync(path.join(copy, "local/submission/openai-private.json"), JSON.stringify({ demo_recording_url: "https://example.com/private-demo" }));
+  execFileSync("node", [path.join(copy, "scripts/build-openai-plugin.mjs"), "--public"], { stdio: "pipe" });
+  const publicZip = path.join(copy, "local/submission/bull-estate-chatgpt.zip");
+  const manifest = JSON.parse(execFileSync("unzip", ["-p", publicZip, "plugin.json"], { encoding: "utf8" }));
+  assert.equal(manifest.name, "bull-estate");
+  assert.equal(manifest.extensions["com.openai"].review, undefined);
+  assert.doesNotMatch(execFileSync("unzip", ["-p", publicZip], { encoding: "latin1" }), /private-demo/);
+  assert.match(execFileSync("unzip", ["-p", publicZip, "mcp.json"], { encoding: "utf8" }), /app\.bullestate\.co\/mcp\/chatgpt/);
   fs.rmSync(copy, { recursive: true, force: true });
 });

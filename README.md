@@ -21,32 +21,36 @@ Then run `/mcp`, select **bull-estate** and sign in. The plugin brings the conne
 
 ### Claude.ai and Claude Desktop
 
-1. Open [claude.ai/customize/connectors](https://claude.ai/customize/connectors?modal=add-custom-connector), which opens the **Add custom connector** dialog. In Claude Desktop, open **Customize** → **Connectors** and add a custom connector.
-2. Name it `Bull Estate` and paste the URL `https://app.bullestate.co/mcp`.
-3. Click **Add**, then **Authenticate**, and sign in.
+1. Open **Customize** → **Plugins** in [Claude](https://claude.ai/plugins). Under **Personal plugins**, click **+** → **Add marketplace** and paste `bullestate/bull-estate`.
+2. Add Bull Estate.
+3. Open the plugin's **Connectors** tab, press **Connect**, click **Add** and sign in.
 
-A connector added on claude.ai also appears in Claude Desktop and on mobile. To get the skills as well, add the plugin instead of the connector: in **Customize** → **Plugins**, under **Personal plugins**, click **+** → **Add marketplace**, paste `bullestate/bull-estate`, add Bull Estate, then open the plugin's **Connectors** tab, press **Connect**, click **Add** and sign in.
+The plugin brings the connection and all the skills below, and appears in Claude Desktop and on mobile too. Only want the tools, without the skills? Add a custom connector with `https://app.bullestate.co/mcp` instead ([claude.ai/customize/connectors](https://claude.ai/customize/connectors?modal=add-custom-connector)).
 
 Use one of the two, not both: two connections to the same server make Claude's sign-in fail. On Team and Enterprise plans, an admin may need to allow custom connectors and plugins.
 
 ### ChatGPT
 
-1. Open [ChatGPT Plugins](https://chatgpt.com/plugins), select **+**, then **Add custom MCP server**.
-2. Name it `Bull Estate`. Under **Connection**, enter `https://app.bullestate.co/mcp`.
-3. Set authentication to OAuth, review the warning and select **I understand and want to continue**.
-4. Select **Create as a plugin**, install it and sign in.
-5. In a new chat, type `@` and pick **Bull Estate**.
+Until Bull Estate is listed in ChatGPT's directory, upload the plugin yourself:
 
-Your account or workspace policy decides whether you can add custom MCP servers; on a workspace plan, ask your admin if the option is missing.
+1. Download [bull-estate-chatgpt.zip](https://bullestate.co/downloads/bull-estate-chatgpt.zip). Keep it zipped.
+2. Open [ChatGPT Plugins](https://chatgpt.com/plugins), select **Add**, then **Upload plugin archive**, and pick the ZIP.
+3. Install Bull Estate and sign in.
+4. In a new chat, type `@` and pick **Bull Estate**.
+
+Your plan or workspace policy decides whether you can upload plugins. Without **Upload plugin archive**, use **Add** → **Add custom MCP server** with `https://app.bullestate.co/mcp` and OAuth if your workspace offers it. The ZIP is built with `node scripts/build-openai-plugin.mjs --public`.
 
 ### Codex
 
+Update Codex first; older versions can't complete Bull Estate's sign-in.
+
 ```bash
-codex mcp add bull-estate --url https://app.bullestate.co/mcp
+codex plugin marketplace add bullestate/bull-estate
+codex plugin add bull-estate@bull-estate
 codex mcp login bull-estate
 ```
 
-The second command opens the browser sign-in. Then start a new Codex session and ask it to use Bull Estate.
+The plugin brings the connection and all the skills below. The last command opens the browser sign-in. Then start a new Codex session and ask it to use Bull Estate. If you added the server with `codex mcp add` before, remove it first with `codex mcp remove bull-estate`.
 
 ### Cursor, Hermes and other agents
 
