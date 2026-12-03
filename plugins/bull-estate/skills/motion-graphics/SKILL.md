@@ -29,7 +29,8 @@ The cloud motion agent draws graphics in code (HyperFrames: HTML on a timeline) 
 | Room label | 2.5 s from each cut, none on the first and last shots |
 | Lower third | 5 to 6 s over a calm shot in the first third |
 | Price and specs | 5 s, in the last third, before the end card |
-| End card | The last 4 to 5 s |
+| End card | The last 4 to 5 s. For a property or project ad, the Closer instead: the graphics over the film's own hero shot, not a flat card |
+| Animated captions | Word by word at the spoken times, one line at a time, low centre |
 | Motion | Fades and slides of 0.4 to 0.6 s, eased. Graphics enter as a camera move starts and leave before the cut, so text never rides across one |
 | Sound | The base video's sound untouched; no added whooshes unless asked |
 
@@ -38,13 +39,13 @@ The cloud motion agent draws graphics in code (HyperFrames: HTML on a timeline) 
 1. The base video: the assembled cut from `get_video_project` (or a URL), its size, length and cut times (from the shots' lengths, or `extract_frames` timeline).
 2. The brand: the project's `brand`; ask once for what is missing. The logo as a transparent PNG or SVG; upload with `get_upload_url` + `confirm_upload` or `upload_asset`.
 3. The facts: address or neighbourhood, price (and currency), beds, baths, size, open-house date, the call to action. Only what the user gave.
-4. The elements, from `references/brief-templates.md`. With none named: opening title, room labels, spec callout, agent lower third, end card.
+4. The elements, from `references/brief-templates.md`. With none named: opening title, room labels, spec callout, agent lower third, end card. A property or project ad (`property-film`) closes with the Closer, and may add fact cards and animated captions.
 
 ## 2. Write the brief
 
 One brief, in this order: what the video is and its size and length; the base video and what must stay untouched; each element with its exact copy, its time range and its position; the style (brand colours, font, motion feel); what matters most. Templates per element are in `references/brief-templates.md`.
 
-Style defaults for property work: one display font and one text font (Hebrew-capable for Hebrew copy: Heebo, Rubik or Assistant; serif display: Frank Ruhl Libre or Fraunces), the brand's two colours plus white, soft fades and slides of 0.4 to 0.6 s, eased, nothing bouncing or spinning, text on a subtle dark gradient or a solid brand bar so it reads over bright rooms. Hebrew lines right-aligned and right to left; numbers stay left to right.
+Style defaults for property work: one display font and one text font (Hebrew-capable for Hebrew copy: Heebo, Rubik or Assistant; serif display: Frank Ruhl Libre or Fraunces), the brand's two colours plus white, soft fades and slides of 0.4 to 0.6 s, eased, nothing bouncing or spinning, text on a subtle dark gradient or a solid brand bar so it reads over bright rooms. For a luxury ad, a serif in the title's family carries every line (Cormorant Garamond for English, Frank Ruhl Libre for Hebrew), lining figures, no boxes, a soft shadow. Hebrew lines right-aligned and right to left; numbers stay left to right.
 
 Placement: 16:9 keeps text inside a 5% margin; 9:16 keeps it out of the top tenth and the bottom fifth (app buttons) and off the right edge. Room labels sit low-left, the lower third over a calm stretch of footage, never over a face.
 
