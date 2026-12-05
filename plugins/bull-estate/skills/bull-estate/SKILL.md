@@ -15,7 +15,7 @@ Media links use `media.estateoftheart.app`, Bull Estate's media host.
 
 | The user wants | Skill |
 |---|---|
-| A first conversation, "what can you do", a demo, or a video without material or a clear format: a finished 15-second video fast, from their photos or a made-up property | `get-started` |
+| A first conversation, "what can you do", a demo, or a video whose format or material is not clear yet: what Bull Estate makes, who the user is and what they want, then the right workflow through to a finished video | `get-started` |
 | A tour video from real listing photos | `listing-video` |
 | Empty rooms furnished, a before/after | `virtual-staging` |
 | Any video from a floor plan, PDF/CAD plan or design sketch: a walkthrough, a tour, a cinematic one-shot, a sales film (always a hosted Blender model, a camera route and Seedance guided by the Blender video; never clips animated from stills) | `continuous-tour` |
@@ -54,7 +54,7 @@ A request with several parts runs one focused skill per part, in this order: the
 
 ## First run
 
-A new user, "what can you do", or "make me a video" with nothing else: `get-started`. It asks one question and delivers a free 15-second video before anything else. Brand kit (agent or agency name, phone, licence number where their market requires it, logo, two colours; never invented, saved on the video project's `property.agent`), voice and longer pieces are offered after that video.
+A new user, "what can you do", or "make me a video" without a clear format: `get-started`. It says in a few lines what Bull Estate makes, asks who they are, what they want and what they have, hands over to the workflow that makes it and stays until the video is finished. Brand kit (agent or agency name, phone, licence number where their market requires it, logo, two colours; never invented, saved on the video project's `property.agent`), voice and longer pieces are offered after that video.
 
 Reuse before creating: check `search_assets`, `search_characters` and `list_video_projects` first, and skip what already exists.
 

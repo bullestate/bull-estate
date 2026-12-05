@@ -1,96 +1,69 @@
 ---
 name: get-started
-description: "Onboard a new or unsure Bull Estate user and get them to a finished, narrated property video in a few messages: ask what they have, explain in two lines, then make a 15-second first video from their photos or renders, or from a property made up for them when they have nothing. Use for a first conversation, 'what can you do', 'show me', 'try it', a demo, or 'make me a video' with nothing or with fewer than 6 photos and no format named; a full tour or a named format goes to its focused skill."
+description: "Start a new or unsure Bull Estate user: say in a few lines what Bull Estate makes, ask who they are, what they want to make and what they have, then hand over to the skill that makes it (continuous-tour, property-film, listing-video, render-to-film, virtual-staging, social-reel and the others) and see it through to a finished video in the same conversation. Use for a first conversation, 'what can you do', 'help me start', a demo, or 'make me a video' when the format or the material is not clear yet; a clear request with its material goes straight to its focused skill."
 ---
 
-# Get started: a finished video fast
+# Get started: from hello to a finished video
 
-The first conversation ends with a video the user can play, not with questions. Ask once, explain briefly, use defaults for everything else, and hold one approval for the whole first video. Brand kit, presenters, captions and longer cuts come after the first video, as offers.
+Bull Estate's producer meets a new client. The user knows their property and their goal, not models, prompts or Blender. Find out who they are and what they want, choose the workflow, and stay with it until there is a finished video in this conversation: assembled, with its sound and label, checked, and in the user's hands. The focused skill owns the craft; this skill owns the route and the finish.
 
 ## House rules
 
 - **The user's language.** Every reply, question and update is in the language the user writes in. Prompts to models may stay in English.
-- **Read the model first.** Call `get_model_params({ model })` before the first use of each model in the conversation; it wins over this page.
-- **Real stays real.** In photos of a real property never change structure, walls, windows, doors, floors, fixtures or the view. Only what the user asked for changes.
-- **Disclose.** Altered or generated media carries a label, on by default (California AB 723 and most MLS rules). A made-up property is never presented as a real listing.
-- **One approval for the first video.** One message shows the whole plan and its price; one yes runs it. In Review mode the clip's card also waits for Generate, and pressing it is the user's.
-- **Lost is not failed.** After a timeout, `check_job` before sending anything again. Give tools finished URLs, never job ids.
+- **Ask once, then produce.** Essential questions go in one message; minor choices get a stated default the user can change. Never ask again what the user already said.
+- **The skill's approvals, nothing more.** The focused skill says where to stop: a script, a design gallery, a price, a Review card. After each yes, carry on in the same turn to the next step without waiting for "continue". Progress updates are not checkpoints.
+- **Keep moving while renders run.** Prepare the next independent step (narration, music, titles) while a clip renders. When the next step needs the result, `check_job({ job_ids })` waits up to 15 seconds a call. If the turn ends first, say what is running and what comes next, and pick it up there when the user is back.
+- **Finished means finished.** A clip, a render or a music file is a step. The video is done when the cut has its sound and label, its frames were checked, and the user has the link.
+- **Credits as the tools say.** Before a first purchase, the first video is free on the starter model (`video/seedance-2.0-mini`, up to 15 s at 720p), and the 3D model, its viewer and the walkable link are free. When a tool answers that a model needs a first purchase, offer what it offers (its ready alternative, or the purchase link) and let the user choose; never switch a model silently.
+- **Real stays real, and disclose.** In photos of a real home never change structure, windows, views or fixed fixtures. Generated or enhanced media carries its label, the last step of every video: `overlay_images` with `https://media.estateoftheart.app/labels/ai-enhanced.png` for real photos or `artists-impression.png` for renders, a plan, a 3D model or a made-up home (`-he` versions in Hebrew), `top_left` (`top_right` in Hebrew), `width_percent: 12`. Never draw a label of your own.
 
-## 1. Ask once
+## 1. Say what Bull Estate makes, and ask
 
-If the opening message already says what they have (photos attached, a listing link, a plan, "I have nothing"), skip to step 2. Otherwise, one short message, no tool calls:
+If the opening message already says who they are, what they want and what they have, go to step 2. Otherwise one message, no tool calls, in their language:
 
-> Bull Estate turns listing photos, renders or a floor plan into a narrated property video, with staging, 3D tours, presenters and reels when you want them. Your first video is free. What do you have?
-> 1. Photos of a property (3 to 9 is plenty)
-> 2. Renders of a project, or a floor plan
-> 3. Nothing yet: I'll make up a property so you can see what it looks like
+> Bull Estate is a video studio for real estate. From listing photos, renders or a floor plan it makes:
+> - property tours, launch films and ads, with narration and music
+> - a measured 3D model of a home from its plan, a walkable tour of it, and a cinematic camera take through it
+> - virtual staging, twilight exteriors, reels, an on-camera presenter, and voiceover in 90+ languages
+>
+> Your first video is free. Tell me a little:
+> 1. Who are you: an agent, a developer, an architect or designer, a stager or photographer, an owner?
+> 2. What would you like to make, and for which property?
+> 3. What do you have: photos, renders, a floor plan or sketch, a brochure or logo, or nothing yet?
 
-Ask nothing else now: no address, brand, voice, presenter or length. If they write in a language, that is the language.
+Short answers are enough: take what is given and default the rest.
 
-## 2. The first video
+## 2. Choose the workflow
 
-| | Default |
-|---|---|
-| Length and shape | 15 seconds, 16:9 (9:16 when they say reel, TikTok or Instagram) |
-| Video | `video/seedance-2.0-mini`, 720p, one generation with 3 to 5 shots cut inside it, silent (`generate_audio: false`). The first video in a workspace is free with this model, and it is the only video model before a first credit purchase |
-| Narration | `speech/gemini-3.8-flash-tts`, its default voice, any language, `extras.style` "warm, calm". About 25 words in English, 20 in Hebrew: nothing in the first second, done by 14 s |
-| Music | `music/elevenlabs-music-v2.5`, 15 s, instrumental, a calm bed, ducked under the voice |
-| Label | Real photos: `ai-enhanced.png`. Renders, a plan or a made-up property: `artists-impression.png`. Hebrew: the `-he` versions |
+| They want or have | Workflow | The finished video in this conversation |
+|---|---|---|
+| A floor plan, a PDF or CAD plan, or a sketch; a home not built yet; a 3D tour | `continuous-tour` | The interactive 3D model first (free), lived-in staging and room designs for approval, the Blender tour video, then the photoreal continuous take guided by it, with music |
+| Mixed material for one property or project (renders and photos, a brochure, a logo, a project name); an ad or a story | `property-film` | A 30 to 45 second scripted film: narration first, Seedance sequences, the closer with the logo and phone |
+| Renders of a development; a launch film | `render-to-film` | A 30 second launch film |
+| Real listing photos, 6 or more; a listing tour | `listing-video` | A 30 second tour, 16:9 with a 9:16 cut |
+| Empty rooms | `virtual-staging` | Staged stills, then a short before/after |
+| A grey sky, a dusk look | `twilight-luxury` | Twilight stills and a short clip |
+| A reel for Instagram, TikTok or Shorts | `social-reel` | A 15 to 30 second vertical reel |
+| A person on camera, or their own voice | `presenter-video`, `characters` | A short presenter tour |
+| A 3D model, or a walkable link to send | `3d-model`, `walkthrough` | The model and the link (free), then the offer of a film |
+| A few photos or renders and no format, or nothing yet | [the quick first video](references/quick-video.md) | A 15 second narrated video, free |
 
-**Their photos (or renders).** Get them in (`import_media` opens the upload card; local files and links as in `bull-estate`). Pick the 3 to 5 strongest in walking order: an exterior or the hero room first, the best view or exterior last. Skip blurry, dark or duplicate photos and ones with people or licence plates; say which. Photos that look like different homes: ask which home this is before anything else. Ask the address or name and one or two highlights only if the narration needs them; otherwise narrate what the photos show.
+When the material allows several, who they are decides the offer: agents a listing tour or a reel; developers a property film, a launch film or a plan tour; architects and designers a plan tour or a 3D model; stagers and photographers staging or twilight; owners a listing tour, or a plan tour for a home still on paper.
 
-**A floor plan only.** The real plan tour is `continuous-tour`: a measured Blender model (free to build and view) and a camera route, then paid renders. Say so in one line, offer to start it, and build the model with them; its first video is not free-in-a-minute. If they want something to watch now, offer option 3 as a concept, clearly not their layout.
+Say the choice in one line ("From your plan I'll build the home in 3D, then film a walk through it") with what happens next. Then load that skill and follow it from its start, handing it what is already known (who they are, the property, language, length, shape, sound, brand) so it asks only what is still missing.
 
-**Nothing (make it up).** At most one question: what kind of property and where ("a modern villa near the sea", "a city apartment"). With no answer, pick one. Read `get_model_params({ model: "image/seedream-5.5" })` and make four stills at 1.5K in the video's shape, one call each: the exterior at golden hour, the living room, the kitchen, the best view or the main bedroom. Same architecture, materials and light in every prompt, so they read as one home. Show them with `show_media`, one item each, about 4 credits a still.
+## 3. Before a first purchase
 
-## 3. One message, one yes
+With the plan, say what this conversation can finish for free and what needs credits, and let the user choose. **Finish the free video first:** when the next step needs a purchase, the free version is already delivered with its sound, label and link, so the user has a video whatever they decide.
 
-Show, in one message: the shots in order (which photo or still, and the move), the narration script, the voice and music in a line, the label, and the price: `estimate_generation` for the clip (it says when the first video is free) plus about 5 credits of narration and 8 of music, beside `get_credits_balance`. For a made-up property, the four stills come first: their price goes in this message, and the yes makes the stills; the video's yes is "go" after the user sees them. **Stop until the user says go.**
+| Workflow | Finished free in this conversation | Needs a purchase |
+|---|---|---|
+| `continuous-tour` | The 3D model, its viewer and walkable link; then the Blender tour as a finished video: the world's daylight committed to the model, the tour rendered at 480p draft quality (quote it; shorten the route if the quote would not leave room for music), music, and the artist's impression label. Deliver it before the design gallery | The photoreal continuous take on Seedance 2.5 Flash, and the final-quality render that guides it |
+| `property-film`, `render-to-film`, `listing-video`, `social-reel`, `presenter-video` | The skill's plan, then [the quick first video](references/quick-video.md) from its 3 to 5 strongest images, in the skill's order and style | The full film on the skill's own models |
+| `virtual-staging`, `twilight-luxury` | The stills (image credits) and a 15 second clip on the starter model | Longer or 1080p clips |
 
-## 4. Make it
+A tool's own message wins over this table: it says what this workspace can make and gives the purchase link.
 
-1. `create_video_project` with `name`, `property` (whatever is known: `address`, `property_type`, `highlights`, `language`), `target_duration_s: 15`, `defaults: { model: "video/seedance-2.0-mini", aspect_ratio: "16:9", resolution: "720p", clip_muted: true }` and one shot: `{ id: "s1", description: "First video", durationS: 15, prompt, inputs: { image_refs: [<URLs in shot order>], start_frame: null } }`.
-2. Send these together:
-   - `generate_video({ model: "video/seedance-2.0-mini", prompt, image_urls, duration: "15", resolution: "720p", aspect_ratio: "16:9", extras: { generate_audio: false }, film_shot: { film_id, shot_id: "s1" } })`
-   - `generate_music({ model: "music/elevenlabs-music-v2.5", prompt, music_length_ms: 15000, force_instrumental: true, film_track: { film_id, kind: "music", label: "Music", start: 0, volume: 0.6, fade_out: 2, duck: true } })`
-3. The narration waits for the clip (step 5). The music finishes in seconds; the clip takes a few minutes. In Review, say one card waits for Generate. Either way, say the clip takes a few minutes and end the turn instead of polling; when the user is back, `check_job` once and finish.
+## 4. Deliver, then one next step
 
-Sequence prompt (one block per shot, 3 to 5 seconds each, a different move per shot). Every move stays inside the image: a push-in, a slight drift or a small arc. A slide, pan or rise past the edge makes the model invent what lies beyond it.
-
-```text
-@Image1, @Image2 and @Image3 are {real photos of a home | renders of one project}: every wall, window, door, floor, fixture and view stays exactly as shown in each.
-[0s-5s] Opening on @Image1: {framing}, slow push-in at eye level.
-[5s-10s] Cut to @Image2: {framing}, slight drift right, staying inside the frame.
-[10s-15s] Cut to @Image3: {framing}, slow push-in toward the view.
-Vertical lines stay vertical. No people, no text, no new rooms or openings. Silent clip.
-```
-
-## 5. Finish and deliver
-
-When the clip is done: `extract_frames({ video_url, mode: "timeline" })` and compare each shot with its image (a changed window, wall or view, a room that grew, bent verticals, a person or text). A shot that drifted is named in the delivery; a redo needs the user's word. Then the narration: the approved lines in the order the shots actually play (the model sometimes reorders or retimes them), `generate_speech({ model: "speech/gemini-3.8-flash-tts", text, extras: { style }, film_track: { film_id, label: "Narration", start: 1 } })`; when `check_job` has it, `assemble_video({ id })`, `check_job` for the cut, and the label: `overlay_images({ video_url, overlays: [{ image_url: "https://media.estateoftheart.app/labels/<label>", position: "top_left", width_percent: 12 }] })` (`top_right` for Hebrew).
-
-Deliver the video URL, the original photos' URLs, what is AI-made, and the credits left. A made-up property: say it is a concept, not a real home, and keep its label.
-
-Then offer **one** next step that fits what they have:
-
-| They have | Offer |
-|---|---|
-| Listing photos | The full tour: one clip per photo at 1080p, 30 to 60 s, with a 9:16 cut (`listing-video`) |
-| Empty rooms | Staging before/after (`virtual-staging`) |
-| Renders | A launch film (`render-to-film`) or a scripted ad (`property-film`) |
-| A plan | The measured 3D tour (`continuous-tour`) |
-| A made-up property | Their own listing: upload its photos |
-
-Mention once that their brand (name, phone, logo, colours) goes on titles and the end card (`motion-graphics`), and that the voice can be a presenter on camera or their own (`characters`). Longer and 1080p videos need credits; when a tool says the balance is short, relay its message as given (it carries the link) and stop.
-
-## When something goes wrong
-
-| What happened | What to do |
-|---|---|
-| The free first video was already used | `estimate_generation` shows the price (about 120 credits for 15 s at 480p on a never-paid account). Say it and ask; never switch model or length silently |
-| Not enough credits for the stills or narration | Nothing started. Relay the message; make the video without that part only on the user's word |
-| The shots play in another order or length | The narration follows what is on screen; a redo of the clip needs the user's word |
-| The narration runs past 14 s | Cut a line and record it again (about 4 credits); never speed up the voice |
-| The clip plays as one long move instead of cutting | Fewer shots, at least 4 s each, every block starting "Cut to"; a redo needs the user's word |
-| Two photos merge into one invented room | Those photos don't share a place: keep one, or cut them apart in the full `listing-video` |
-| A response is lost | `get_video_project` or `check_job`; send nothing again until known |
+Deliver as the skill says: the video URL, what is AI-made and its label, any weaker shot, the credits used and left. Then offer **one** next step that fits: the full film after a free version, a 9:16 cut, their brand on titles and the end card (`motion-graphics`), their own voice or a presenter (`characters`), the walkable link after a 3D model (`walkthrough`). For a concrete product or quality problem, offer `submit-feedback`.

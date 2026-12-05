@@ -23,7 +23,7 @@ In Claude Code run `/mcp`, choose `bull-estate` and sign in. In Claude desktop o
 
 | Skill | Use it for |
 |---|---|
-| `get-started` | A first conversation: one question, then a free 15-second narrated video from your photos, renders or a made-up property |
+| `get-started` | A first conversation: what Bull Estate makes, a few questions about you and your property, then the right workflow through to a finished video (the first one free) |
 | `bull-estate` | Account and credits, uploads, mixed requests |
 | `listing-video` | Real listing photos into a cinematic tour, 16:9 and 9:16 |
 | `virtual-staging` | Empty rooms staged as stills and video, with before/after |
