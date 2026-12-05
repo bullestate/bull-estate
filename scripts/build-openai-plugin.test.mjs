@@ -24,7 +24,8 @@ test("skill variants add, replace and exclude skills in the OpenAI package", () 
   skill("captions", "ChatGPT captions.");
 
   execFileSync("node", [path.join(copy, "scripts/build-openai-plugin.mjs")], { stdio: "pipe" });
-  const zip = path.join(copy, "local/submission/bull-estate-openai-1.0.0.zip");
+  const { version } = JSON.parse(fs.readFileSync(path.join(repo, "openai/plugin.openai.json"), "utf8"));
+  const zip = path.join(copy, `local/submission/bull-estate-openai-${version}.zip`);
   const files = execFileSync("unzip", ["-Z1", zip], { encoding: "utf8" }).split("\n");
   const read = (entry) => execFileSync("unzip", ["-p", zip, entry], { encoding: "utf8" });
 

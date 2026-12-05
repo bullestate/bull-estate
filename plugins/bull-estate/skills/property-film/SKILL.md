@@ -14,6 +14,7 @@ The film starts from understanding, not from the files. First work out what the 
 
 ## House rules
 
+- **The user's language.** Every reply, question, approval request and progress update is in the language the user writes in. Prompts to models may stay in English.
 - **Read the model first.** Call `get_model_params({ model })` before the first use of each model in the conversation. It wins over this page.
 - **The client's material only.** The film is built only from what the user supplied: renders, photos, logos, documents, their own footage. An earlier ad of the agency, or a film the user likes, is a reference for style, structure, pacing and music feel, never a source of shots or audio. Music is always newly generated.
 - **Real stays real, renders stay as designed.** Never change structure, facade, floor count, windows, views or fixed fixtures of what a photo or render shows. A shot shows only what its source image shows.
