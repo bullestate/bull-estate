@@ -103,7 +103,7 @@
         "commerce_description": "Bull Estate does not sell anything in ChatGPT. When a request needs more credits, the plugin says so and links to an informational page about credits and plans."
       },
       "publication": {
-        "release_notes": "A floor plan you attach in the chat is imported right away and its dimensions are read from the plan. If your plan is not yet designed, we design it first: a furnished, photoreal version in your style, or one we propose; a plan that is already designed is used as it is. The 3D model and every room in the film follow it.",
+        "release_notes": "A floor plan you attach in the chat is imported right away and its dimensions are read from the plan. If your plan is not yet designed, we design it first: a furnished, photoreal version in your style, or one we propose; a plan that is already designed is used as it is. The 3D model and every room in the film follow it. New here? Bull Estate opens its Studio and asks about your property: a cinematic tour from a floor plan, a narrated or a music-driven film from renders, or a home you can walk through and measure.",
         "translations": {
           "de-DE": {
             "subtitle": "Virtual Staging, 3D & Reels",
