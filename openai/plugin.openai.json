@@ -103,7 +103,7 @@
         "commerce_description": "Bull Estate does not sell anything in ChatGPT. When a request needs more credits, the plugin says so and links to an informational page about credits and plans."
       },
       "publication": {
-        "release_notes": "Films from a floor plan now start with a furnished, photoreal top view of the whole home in your style, or one we propose. Approve or change the design from above, and every room in the film follows it.",
+        "release_notes": "Films from a floor plan now start by designing the plan itself: a furnished, photoreal version of your floor plan in your style, or one we propose. Approve or change it, and the 3D model and every room in the film follow it.",
         "translations": {
           "de-DE": {
             "subtitle": "Virtual Staging, 3D & Reels",
