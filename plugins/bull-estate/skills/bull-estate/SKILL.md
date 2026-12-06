@@ -74,7 +74,6 @@ Name rooms only from what the photo shows, never from file names or upload order
 
 - Balance: `get_credits_balance`. Plan, history and charges: `manage_account` (its activity section lists each job's charge and refund; its settings section shows Review or Auto).
 - Credits are bought on the account page (packs or the monthly plan). When a tool says the balance is short, relay its message as given (it carries the link) and stop that step. Never promise credits or refunds.
-- Before a first purchase only `video/seedance-2.0-mini` makes video, and the first video in a workspace is free with it; `estimate_generation` says so. Other video models need a first purchase.
 - Prices: `estimate_generation` with the real model, duration, resolution and count. An estimate-only question generates nothing.
 - Failed jobs are refunded by the server; check `manage_account` rather than guessing from a status.
 

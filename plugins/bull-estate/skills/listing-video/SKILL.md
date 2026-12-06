@@ -29,7 +29,6 @@ The user's photos are the keyframes. Each photo becomes one short clip with one 
 | Recommended | `video/seedance-2.5` | Best fidelity to the photo. 4 to 30 s. Draft at `480p`, then the same take at 1080p with `extras.draft_job_id`. Reference tokens `@Image1` |
 | Lower cost | `video/seedance-2.5-flash` | Same prompts, 720p at most, no drafts |
 | Cheapest | `video/seedance-2.0-mini` | 4 to 15 s, 480p or 720p; for a timing test |
-| Before a first purchase | `video/seedance-2.0-mini` only | The other models need a first credit purchase. A new user's first video goes through `get-started` (free, 15 s); a full tour after that needs credits |
 | Alternative | `video/wan-3.0` (`video/wan-3.0-prime` faster, dearer) | On request or when Seedance refuses a shot. 2 to 30 s. Tokens are `Image 1`, with a space |
 
 ## 1. Gather the photos

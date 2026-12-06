@@ -1,13 +1,13 @@
 # The quick first video
 
-A 15-second narrated video from 3 to 5 of the user's photos or renders, or from a home made up for them. `get-started` uses it when the user has a few images and no format, has nothing yet, or has not bought credits and the chosen skill's full film needs them. It was tested end to end on new accounts: about 5 minutes and 12 to 32 credits, the clip free.
+A 15-second narrated video from 3 to 5 of the user's photos or renders, or from a home made up for them. `get-started` uses it when the user has a few images and no format, has nothing yet, or has not bought credits and the chosen skill's full film needs them. It takes a few minutes.
 
 ## Defaults
 
 | | Default |
 |---|---|
 | Length and shape | 15 seconds, 16:9 (9:16 when they say reel, TikTok or Instagram) |
-| Video | `video/seedance-2.0-mini`, 720p, one generation with 3 to 5 shots cut inside it, silent (`generate_audio: false`). The first video in a workspace is free with this model, and it is the only video model before a first credit purchase |
+| Video | `video/seedance-2.5`, one generation with 3 to 5 shots cut inside it, silent (`generate_audio: false`) |
 | Narration | `speech/gemini-3.8-flash-tts`, its default voice, any language, `extras.style` "warm, calm". About 25 words in English, 20 in Hebrew: nothing in the first second, done by 14 s |
 | Music | `music/elevenlabs-music-v2.5`, 15 s, instrumental, a calm bed, ducked under the voice |
 | Label | Real photos: `ai-enhanced.png`. Renders, a plan or a made-up home: `artists-impression.png`. Hebrew: the `-he` versions |
@@ -20,13 +20,13 @@ A 15-second narrated video from 3 to 5 of the user's photos or renders, or from 
 
 ## One message, one yes
 
-Show, in one message: the shots in order (which image, and the move), the narration script, the voice and music in a line, the label, and the price: `estimate_generation` for the clip (it says when the first video is free) plus about 5 credits of narration and 8 of music, beside `get_credits_balance`. For a made-up home, the four stills come first: their price goes in this message, and the yes makes the stills; the video's yes is "go" after the user sees them. **Stop until the user says go.**
+Show, in one message: the shots in order (which image, and the move), the narration script, the voice and music in a line, the label, and the price: `estimate_generation` for the clip plus about 5 credits of narration and 8 of music, beside `get_credits_balance`. For a made-up home, the four stills come first: their price goes in this message, and the yes makes the stills; the video's yes is "go" after the user sees them. **Stop until the user says go.**
 
 ## Make it
 
-1. `create_video_project` with `name`, `property` (whatever is known: `address`, `property_type`, `highlights`, `language`), `target_duration_s: 15`, `defaults: { model: "video/seedance-2.0-mini", aspect_ratio: "16:9", resolution: "720p", clip_muted: true }` and one shot: `{ id: "s1", description: "First video", durationS: 15, prompt, inputs: { image_refs: [<URLs in shot order>], start_frame: null } }`.
+1. `create_video_project` with `name`, `property` (whatever is known: `address`, `property_type`, `highlights`, `language`), `target_duration_s: 15`, `defaults: { model: "video/seedance-2.5", aspect_ratio: "16:9", clip_muted: true }` and one shot: `{ id: "s1", description: "First video", durationS: 15, prompt, inputs: { image_refs: [<URLs in shot order>], start_frame: null } }`.
 2. Send these together:
-   - `generate_video({ model: "video/seedance-2.0-mini", prompt, image_urls, duration: "15", resolution: "720p", aspect_ratio: "16:9", extras: { generate_audio: false }, film_shot: { film_id, shot_id: "s1" } })`
+   - `generate_video({ model: "video/seedance-2.5", prompt, image_urls, duration: "15", aspect_ratio: "16:9", extras: { generate_audio: false }, film_shot: { film_id, shot_id: "s1" } })`
    - `generate_music({ model: "music/elevenlabs-music-v2.5", prompt, music_length_ms: 15000, force_instrumental: true, film_track: { film_id, kind: "music", label: "Music", start: 0, volume: 0.6, fade_out: 2, duck: true } })`
 3. The narration waits for the clip (next section). The music finishes in seconds; the clip takes a few minutes. In Review, say one card waits for Generate and stop until it is pressed. In Auto, say the clip takes a few minutes and keep the turn: `check_job({ job_ids })` waits up to 15 seconds a call. If the turn ends first, say what is running and finish when the user is back.
 
@@ -50,7 +50,7 @@ Deliver the video URL, the original images' URLs, what is AI-made, and the credi
 
 | What happened | What to do |
 |---|---|
-| The free first video was already used | `estimate_generation` shows the price (about 120 credits for 15 s at 480p on a never-paid account). Say it and ask; never switch model or length silently |
+| A tool says the clip needs a purchase | Relay its message and link and ask; never switch model or length silently |
 | Not enough credits for the stills or narration | Nothing started. Relay the message; make the video without that part only on the user's word |
 | The shots play in another order or length | The narration follows what is on screen; a redo of the clip needs the user's word |
 | The narration runs past 14 s | Cut a line and record it again (about 4 credits); never speed up the voice |
