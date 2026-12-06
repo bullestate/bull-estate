@@ -5,7 +5,22 @@ description: "Produce a plan-accurate film of a home from a validated hosted Ble
 
 # Continuous tour film
 
-Version 1.61 | 2026-12-02 | Frame selection by visibility, readable geometry for design stills, and the first MAGI-2 vs Seedance A/B.
+Version 1.62 | 2026-12-06 | Design the plan before Blender: once the plan is read and its scale is known, make a designed, furnished version of the plan itself and furnish the Blender model from it.
+
+## V1.62 — Design the plan before Blender (ACTIVE; highest precedence for the design stage)
+
+Pilot finding (2026-12-06): when the floor plan itself was designed first, as a furnished image seen from above, and that image was taken into Blender, the model knew where every piece of furniture stands and what the home's design character is, and everything made from the model afterwards read as more real. One image decides the furniture layout, palette, floors and materials for all rooms at once.
+
+- **When.** After the plan is read and its scale is calibrated (dimension-anchor calibration: real metres per pixel, rooms, walls, openings, fixed fixtures), and before Blender is furnished (A.0). Architecture always comes from the original plan; the designed plan never changes walls, openings or room sizes in the model.
+- **What.** One new image of this plan, designed: the same plan seen from straight above, furnished and finished in a photoreal style, with the original's footprint, orientation, framing and scale, so it lies exactly on the original. Make it with `generate_image` (GPT Image 2.5 Sunburst high; `get_model_params` first), the original plan page as the reference image, asking to keep every wall, opening, door swing, fixed fixture and room boundary in place and to add furniture, flooring, materials and colours only. No new rooms, no text.
+- **Style: from the user, or proposed by us.** Use the style the user gave. If they gave none, do not stop to ask: choose one that fits the property and market, name it in one line with why it fits, and design the plan in it.
+- **Check it on the plan.** Open it and the original at the same size and framing (`load_image`) and compare walls, openings, room count and size, fixed fixtures, and furniture footprints against walking clearance and door swings at the calibrated scale. A moved, merged, missing or invented wall, opening or room, or furniture that blocks a door or a passage, rejects the image; correct it before showing it.
+- **Show it and change it on the plan.** Present it to the user as the design proposal, labelled as an illustrative design, before any Blender furnishing or room still. Changes to the furniture layout, palette, flooring or materials are made on the designed plan and shown again, not room by room later.
+- **Then take it to Blender.** Furnish the model from the approved designed plan: place each `FURN_` piece at the position, rotation and footprint read from the image through the calibrated scale, at real-world heights, and record it in the design bible (ID, room, footprint, material, colour). The A.0 lived-in accessories follow its style. Then validate the staged model as usual (clearance, apertures, route) before the source render.
+- **It anchors every room still.** Each room still uses its exact Blender frame for geometry (V1.61) and the approved designed plan as the style reference for that room's materials, colours and pieces. It is a different angle from the eye-level frames, so it does not hand its composition to the still. Name in the prompt which part of the plan is this room.
+- **The closing plan.** The approved designed plan is the basis of the furnished plan at the end of the film; the finale's text and fidelity rules (A.2) still apply, and the original plan's labels are restored from the original, never regenerated.
+- **Cost.** One more still, included in the still-preparation quote and its approval. Re-running it for a requested change is quoted like any other still.
+
 
 ## How this skill is organised
 
