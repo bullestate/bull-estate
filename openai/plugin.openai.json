@@ -1,6 +1,6 @@
 {
   "name": "app-6b0edeb69b008191afe67ebc1ea4ab97",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Real estate videos, virtual staging and 3D home models from listing photos, floor plans and architectural renders. Blender is built in, so plan-based work starts from a measured 3D model of the home, and leading AI video, image and voice models are picked per shot: house tours, social reels, before/after staging, floor plan walkthroughs, launch films for new developments, twilight exteriors, on-camera presenters, voiceover in 90+ languages, captions, music and branded overlays.",
   "extensions": {
     "com.openai": {
@@ -103,7 +103,7 @@
         "commerce_description": "Bull Estate does not sell anything in ChatGPT. When a request needs more credits, the plugin says so and links to an informational page about credits and plans."
       },
       "publication": {
-        "release_notes": "Your first video now runs on Seedance 2.5, the model behind the full films, as a quick 480p draft. The guided start says what Bull Estate makes, asks what you want to make, and takes you to a finished video in the same chat.",
+        "release_notes": "Films from a floor plan now start with a furnished, photoreal top view of the whole home in your style, or one we propose. Approve or change the design from above, and every room in the film follows it.",
         "translations": {
           "de-DE": {
             "subtitle": "Virtual Staging, 3D & Reels",

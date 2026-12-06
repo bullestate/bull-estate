@@ -5,7 +5,21 @@ description: "Produce a plan-accurate film of a home from a validated hosted Ble
 
 # Continuous tour film
 
-Version 1.61 | 2026-12-02 | Frame selection by visibility, readable geometry for design stills, and the first MAGI-2 vs Seedance A/B.
+Version 1.62 | 2026-12-06 | Design the whole home from above first: a furnished photoreal top view is the style master for every room still.
+
+## V1.62 — Design the whole home from above first (ACTIVE; highest precedence for the design stage)
+
+Pilot finding (2026-12-06): when the whole apartment was designed from above before any room, the room stills and the film that followed read as more real and stayed consistent from room to room. One image decides the palette, the floors, the materials and where every piece of furniture stands, for all rooms at once.
+
+- **The first design image is the whole home from above.** Once the Blender model is validated and staged (A.0) and the style is known, make one photoreal furnished top view of the whole home: roof and ceilings off, a vertical camera, the plan's footprint and orientation, every room in one frame. Render it from the model with `run_3d_python` (`commit: false`): a vertical camera over the whole footprint, roof and ceilings hidden, the model's own materials and a directional sun, as in V1.61; this is the same roof-off furnished Blender top view the finale uses (A.2). Design it with `generate_image` (GPT Image 2.5 Sunburst high; `get_model_params` first). It is the style master; no room still is made before it.
+- **Style: from the user, or proposed by us.** Use the style the user gave. If they gave none, do not stop to ask: choose one that fits the property and market, name it in one line with why it fits, and design the top view in it. The top view is how the user sees and approves the design.
+- **Show it, then change it from above.** Present the top view as the design proposal before any room still, labelled as an illustrative design. Changes to palette, flooring, furniture or layout of the furnishings are made on the top view and shown again, not room by room later.
+- **Check it against the plan.** Compare with the plan and the Blender top view: walls, openings, number and size of rooms, fixed fixtures, furniture footprints and walking clearance. A merged, moved, missing or invented room, wall or opening rejects the image; correct it before showing it.
+- **Then it anchors every room still.** Each room still uses its exact Blender frame for geometry (V1.61) and the approved top view as the style reference for that room's materials, colours and pieces. It is a different angle from the eye-level frames, so it does not hand its composition to the still. Name in the prompt which part of the top view is this room.
+- **Keep the model in step.** Add the top view's pieces to the design bible inventory (ID, room, footprint, material, colour). If it moved, added or removed furniture, update the Blender proxies cheaply and recheck the route before the source render; ask before any drastic change.
+- **The closing plan.** The approved top view is the design reference for the furnished plan at the end of the film. The tested finale keeps its own Blender top-view still for the ascent (A.2); do not replace that input.
+- **Cost.** One more still, included in the still-preparation quote and its approval. Re-running the top view for a requested change is quoted like any other still.
+
 
 ## How this skill is organised
 
