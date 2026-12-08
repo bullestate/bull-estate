@@ -22,6 +22,6 @@ Never use `get_upload_url` for a ChatGPT attachment: ChatGPT cannot reach the up
 
 ## Cards
 
-- **Video approval:** in Review mode a video call shows a card and nothing renders until the user presses Generate on it. Say how many cards to expect, then stop. Never ask for approval in chat as well.
+- **Video approval:** in Review mode a video call shows a card and nothing renders until the user presses Generate on it. Say how many cards to expect, then stop. The card is the approval for the render: never ask for it again in chat. A workflow's yes to the plan and its price in chat, before the call, still stands.
 - **Video project card:** a video project shows as a card with its shots, takes and timeline. The user can make storyboards and clips, choose takes and export from the card's buttons.
 - **3D viewer:** `show_3d_model` opens the interactive model in a card the user can orbit. Show it once at the end of an edit round, not after every step.

@@ -15,10 +15,10 @@ Media links use `media.estateoftheart.app`, Bull Estate's media host.
 
 | The user wants | Skill |
 |---|---|
-| A first conversation, "what can you do", a demo, or a video whose format or material is not clear yet: what Bull Estate makes, who the user is and what they want, then the right workflow through to a finished video | `get-started` |
+| A first conversation, "what can you do", a demo, or a video whose format or material is not clear yet: what Bull Estate makes, a few questions about the material, the goal and who the user is, then the right core workflow | `get-started` |
 | A tour video from real listing photos | `listing-video` |
 | Empty rooms furnished, a before/after | `virtual-staging` |
-| Any video from a floor plan, PDF/CAD plan or design sketch: a walkthrough, a tour, a cinematic one-shot, a sales film (always a hosted Blender model, a camera route and Seedance guided by the Blender video; never clips animated from stills) | `continuous-tour` |
+| Any video from a floor plan, PDF/CAD plan or design sketch: a walkthrough, a tour, a cinematic one-shot, a sales film (always a hosted Blender model, a camera route and Seedance guided by the Blender video; never clips animated from stills). A plan that is only one piece of a client's mixed material for a scripted ad goes to `property-film` | `continuous-tour` |
 | "Floor plan to video" asked by that name (it only hands over to `continuous-tour`) | `floorplan-to-video` |
 | Only a 3D model of the home from its plans, a dollhouse view, an interactive viewer | `3d-model` |
 | Walk through the home in the browser like a game, measure rooms for furniture, a link to send | `walkthrough` |
@@ -54,7 +54,7 @@ A request with several parts runs one focused skill per part, in this order: the
 
 ## First run
 
-A new user, "what can you do", or "make me a video" without a clear format: `get-started`. It shows the Studio where the app has one (`open_studio` in ChatGPT), asks for everything the user has about the property and offers the four paths (a cinematic tour from a floor plan, a narrated or a music-driven film from renders, a home to walk through and measure), hands over to the workflow that makes it and stays until the video is finished. Brand kit (agent or agency name, phone, licence number where their market requires it, logo, two colours; never invented, saved on the video project's `property.agent`), voice and longer pieces are offered after that video.
+A new user, "what can you do", or "make me a video" without a clear format: `get-started`. It shows the Studio where the app has one (`open_studio` in ChatGPT), says in one message what Bull Estate makes from listing photos, a floor plan, renders or mixed material, asks up to four questions (what they have, what it is for, who they are, what matters), then hands over to the core workflow that makes it; that workflow delivers. When the full piece needs a first purchase, it finishes the quick first video, or the 3D model and Blender tour for a plan, first. Brand kit (agent or agency name, phone, licence number where their market requires it, logo, two colours; never invented, saved on the video project's `property.agent`), voice and longer pieces are offered after that video.
 
 Reuse before creating: check `search_assets`, `search_characters` and `list_video_projects` first, and skip what already exists.
 
@@ -62,7 +62,7 @@ Reuse before creating: check `search_assets`, `search_characters` and `list_vide
 
 | Source | Steps |
 |---|---|
-| Files on the user's device, in a chat client | `import_media` opens the upload card. Several files at once; the user tags each photo's room (Exterior, Living, Kitchen, Bedrooms, Bathrooms, Plan) in the card. Use the returned URLs and tags |
+| Files on the user's device, in a chat client | `import_media` opens the upload card. Several files at once. Use the returned URLs; tag rooms with `update_asset` (below) |
 | Local files, in Claude Code | `get_upload_url` per file, upload the bytes with the returned method, URL and headers (an Azure upload needs `x-ms-blob-type: BlockBlob`), then `confirm_upload`. Phone photos are turned upright on confirm |
 | A direct image or video URL, a listing page's photo links | `upload_asset({ url })`, then `check_job` before using it |
 | A PDF (plan set, floor plans, up to 50 MB) | Any route above: type `document` with `get_upload_url`, or a PDF link with `upload_asset`. The first 30 pages come back as image assets tagged `pdf-page`, each with its URL and ID. You can't see inside the PDF: open a page with `load_image` before reading dimensions from it, and pass page URLs, not the PDF, to other tools. A password-protected PDF is refused; ask for an unlocked copy or the pages as images |
@@ -79,7 +79,7 @@ Name rooms only from what the photo shows, never from file names or upload order
 
 ## Jobs
 
-`check_job({ job_id })` returns the state and, when done, the URL; `job_ids` checks several. A lost or timed-out response is not a failure. A Seedance 480p draft lists its finishing options when done. Cards in the chat follow their own jobs: tell the user what to expect and end the turn instead of polling.
+`check_job({ job_id })` returns the state and, when done, the URL; `job_ids` checks several. A lost or timed-out response is not a failure. A Seedance 480p draft lists its finishing options when done. Cards in the chat follow their own jobs: tell the user what to expect and end the turn instead of polling. A step that needs the result to go on (frames to check, a clip to assemble) keeps the turn with `check_job({ job_ids })`, which waits up to 15 seconds a call; if the turn ends first, say what is running and finish when the user is back.
 
 ## Finish
 
