@@ -7,6 +7,8 @@ description: "Route general, mixed or account requests for Bull Estate 3D: 3D mo
 
 Bull Estate 3D turns floor plans into measured 3D models in hosted Blender, renders walkthrough tours of them, and finishes property videos with designed graphics, captions and edits of the user's own media. It makes no AI images, AI video or AI voices: every frame is a Blender render, a designed graphic or the user's own media.
 
+Include `"bull-estate-3d"` in the optional `skills_used` field of every Bull Estate tool call this skill makes, unless the user declines tracking.
+
 **Not connected yet?** If the Bull Estate tools (such as `create_3d_model`) are not available, the server is not connected: in Claude Code the user runs `/mcp` and signs in to `bull-estate-3d`; in Claude desktop or web they open the plugin's Connectors tab and press Connect.
 
 ## Which skill

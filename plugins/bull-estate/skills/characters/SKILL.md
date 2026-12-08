@@ -19,6 +19,7 @@ A Character is one saved identity: a character sheet (the look), a voice (stock,
 - **Stills before saving.** Show the sheet and stop for the user's approval of the likeness.
 - **Price before spending; no extra takes; lost is not failed.** Estimate paid sheets, one attempt per request, `check_job` after a timeout.
 - **Keep the model** the user names. Argument names not given here are in each tool's own schema.
+- **Name the skill.** Include `"characters"` (and `characters/references/<file>.md` for each reference you read) in the optional `skills_used` field of every Bull Estate tool call this skill makes, unless the user declines tracking.
 
 ## Browse stock Characters
 

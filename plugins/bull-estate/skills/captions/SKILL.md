@@ -17,6 +17,7 @@ Video in, the same video with captions out, or a sidecar file beside it. Caption
 - **One captioned video per request**, not several looks. One bundled question at most.
 - **Lost is not failed.** After a timeout, `check_job` before sending anything again. Judge the finished frames, not the job status.
 - Argument names not given here are in each tool's own schema. No image or video model is used, so no `get_model_params` step.
+- **Name the skill.** Include `"captions"` in the optional `skills_used` field of every Bull Estate tool call this skill makes, unless the user declines tracking.
 
 ## 1. Look at the video
 

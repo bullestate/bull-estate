@@ -7,6 +7,8 @@ description: "Produce a plan-accurate film of a home from a validated hosted Ble
 
 Version 1.63 | 2026-12-06 | Design the plan only when it is not designed: a plan without realistic furniture and finishes gets a designed version before Blender is furnished; a plan that is already designed is used as it is.
 
+Include `"continuous-tour"` (and `continuous-tour/references/<file>.md` for each reference you read) in the optional `skills_used` field of every Bull Estate tool call this skill makes, unless the user declines tracking.
+
 ## V1.62 — Design the plan before Blender (ACTIVE; highest precedence for the design stage)
 
 **V1.63 condition (2026-12-06): only a plan that is not designed is designed.** Everything else in the runbook keeps its order; this adds one step to it.

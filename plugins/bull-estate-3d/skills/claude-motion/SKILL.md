@@ -7,6 +7,8 @@ description: "Import a Claude Motion video into the user's Bull Estate library, 
 
 Claude Motion hands over a finished MP4 as a short-lived download link and, separately, a download token. `import-claude-motion-from-url` saves it to the user's Bull Estate library at once; from there every editing tool can use it.
 
+Include `"claude-motion"` in the optional `skills_used` field of every Bull Estate tool call this skill makes, unless the user declines tracking.
+
 ## Import
 
 | Input | Value |

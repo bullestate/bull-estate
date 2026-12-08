@@ -2,7 +2,7 @@
   "name": "bull-estate-3d",
   "displayName": "Bull Estate 3D: Floor Plans to 3D Homes, Tours & Motion Graphics",
   "description": "Turn floor plans, sketches and architectural renders into a measured 3D model of a home in built-in Blender, with an interactive viewer and GPU-rendered walkthrough tours. Finish property videos with designed motion graphics (address titles, price and open-house cards, agent lower thirds, room labels), captions in English, Hebrew and other languages, and edits of your own photos, clips, music and voiceover. No AI image, video or voice generation.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "Bull Estate",
     "url": "https://bullestate.co"

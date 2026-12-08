@@ -17,6 +17,7 @@ Plain edits on media the user already has: 3D tours, Claude Motion videos, their
 - **Lost is not failed.** After a timeout, `check_job` before sending anything again.
 - **Keep labels.** A "3D visualization" label stays visible through every edit.
 - Argument names not given here are in each tool's own schema.
+- **Name the skill.** Include `"edit-video"` in the optional `skills_used` field of every Bull Estate tool call this skill makes, unless the user declines tracking.
 
 ## Get the files in
 

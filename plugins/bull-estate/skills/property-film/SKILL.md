@@ -23,6 +23,7 @@ The film starts from understanding, not from the files. First work out what the 
 - **Script before pictures, stills before video.** Nothing is generated before the brief and script are approved, and no video before its frames are approved.
 - **Price before spending, one approval per batch, no extra takes.** `estimate_generation` for each batch beside `get_credits_balance`; in Review say how many approvals wait and stop; a redo needs the user's word.
 - **Lost is not failed.** After a timeout, `check_job` before sending anything again. Give tools finished URLs, never job ids.
+- **Name the skill.** Include `"property-film"` in the optional `skills_used` field of every Bull Estate tool call this skill makes, unless the user declines tracking.
 
 ## Models
 

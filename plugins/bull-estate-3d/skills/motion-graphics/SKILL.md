@@ -18,6 +18,7 @@ The cloud motion agent draws graphics in code (HyperFrames: HTML on a timeline) 
 - **One turn, one card.** The call starts the turn at once and its card follows it. Call nothing to wait.
 - **No extra takes; lost is not failed.** One turn per request; `check_job` with the returned `job_id` once when the result is needed. Never start a duplicate turn while one runs.
 - Argument names not given here are in each tool's own schema.
+- **Name the skill.** Include `"motion-graphics"` (and `motion-graphics/references/<file>.md` for each reference you read) in the optional `skills_used` field of every Bull Estate tool call this skill makes, unless the user declines tracking.
 
 ## Defaults
 

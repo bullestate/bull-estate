@@ -21,6 +21,7 @@ A saved Character (picture plus voice) presents the property. Their lines are sp
 - **One approval per batch.** Renders follow the account's Review or Auto setting. In Review, say how many approvals wait and the total, then stop.
 - **No extra takes; lost is not failed.** One attempt per clip; `check_job` before resending. Give tools finished URLs, never job ids.
 - **Keep the model** the user names; never switch silently. Argument names not given here are in each tool's own schema.
+- **Name the skill.** Include `"presenter-video"` in the optional `skills_used` field of every Bull Estate tool call this skill makes, unless the user declines tracking.
 
 ## Models
 

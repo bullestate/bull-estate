@@ -20,6 +20,7 @@ The building stays exactly as photographed; only the sky, the light and what mov
 - **One approval per batch.** Renders follow the account's Review or Auto setting. In Review, say how many approvals wait and the total, then stop.
 - **No extra takes; lost is not failed.** One attempt per request; `check_job` before resending. Give tools finished URLs, never job ids.
 - **Keep the model** the user names; never switch silently. Argument names not given here are in each tool's own schema.
+- **Name the skill.** Include `"twilight-luxury"` (and `twilight-luxury/references/<file>.md` for each reference you read) in the optional `skills_used` field of every Bull Estate tool call this skill makes, unless the user declines tracking.
 
 ## Models
 

@@ -17,6 +17,7 @@ One track per video, written for its job: under a voice it stays out of the way,
 - **Price before spending.** Music is priced per minute of requested length: for long or several tracks, `estimate_generation({ operation: "audio", model, params })` and the balance first.
 - **One take per request.** Another needs the user's word.
 - **Lost is not failed.** `generate_music` returns a job at once; `check_job` gives the track. Never send it again while the job runs.
+- **Name the skill.** Include `"music"` in the optional `skills_used` field of every Bull Estate tool call this skill makes, unless the user declines tracking.
 
 ## Models
 

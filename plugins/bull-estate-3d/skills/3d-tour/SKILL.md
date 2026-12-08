@@ -18,6 +18,7 @@ A tour is the model seen through keyframed cameras, rendered with Blender Cycles
 - **Draft, then final.** A `draft` at 480p checks the moves; the tour to publish renders `final` at 1080p (or 720p) only after the user approves the draft.
 - **Lost is not failed.** The render card follows the job; poll with `get_3d_model({ id, render_id, wait_seconds: 55 })` only when you need the clips.
 - **Label it.** "3D visualization" stays on the finished video.
+- **Name the skill.** Include `"3d-tour"` (and `3d-tour/references/<file>.md` for each reference you read) in the optional `skills_used` field of every Bull Estate tool call this skill makes, unless the user declines tracking.
 
 ## 1. Plan the shots
 

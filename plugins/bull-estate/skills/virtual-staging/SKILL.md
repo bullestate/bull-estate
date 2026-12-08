@@ -21,6 +21,7 @@ Each empty room photo gets furniture, never new architecture. The first staged r
 - **No extra takes.** One attempt per requested still or clip; a redo needs the user's word.
 - **Lost is not failed.** After a timeout, `check_job` before sending anything again. Give tools finished URLs, never job ids.
 - **Keep the model** the user names; never switch silently. Argument names not given here are in each tool's own schema.
+- **Name the skill.** Include `"virtual-staging"` (and `virtual-staging/references/<file>.md` for each reference you read) in the optional `skills_used` field of every Bull Estate tool call this skill makes, unless the user declines tracking.
 
 ## Models
 

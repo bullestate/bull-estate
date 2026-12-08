@@ -7,6 +7,8 @@ description: "Turn a hosted 3D model of a home into a walkable first-person tour
 
 A walkable tour of a home built with `3d-model` (or `continuous-tour`), delivered as a link. Offer it only when the user asks for it; it is free.
 
+Include `"walkthrough"` in the optional `skills_used` field of every Bull Estate tool call this skill makes, unless the user declines tracking.
+
 ## What the user gets
 
 - Walking with keys and mouse on a computer, a thumb stick and drag on a phone (iOS 16.4+, current Android Chrome).

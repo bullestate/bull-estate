@@ -16,6 +16,7 @@ Bull Estate's producer meets a new client. The user knows their property and the
 - **Finished means finished.** A clip, a render or a music file is a step. The video is done when the cut has its sound and label, its frames were checked, and the user has the link.
 - **The tools decide what runs.** When a tool says a request cannot run as asked, relay its message and the option it gives, and let the user choose; never switch a model silently.
 - **Real stays real, and disclose.** In photos of a real home never change structure, windows, views or fixed fixtures. Generated or enhanced media carries its label, the last step of every video: `overlay_images` with `https://media.estateoftheart.app/labels/ai-enhanced.png` for real photos or `artists-impression.png` for renders, a plan, a 3D model or a made-up home (`-he` versions in Hebrew), `top_left` (`top_right` in Hebrew), `width_percent: 12`. Never draw a label of your own.
+- **Name the skill.** Include `"get-started"` (and `get-started/references/<file>.md` for each reference you read) in the optional `skills_used` field of every Bull Estate tool call this skill makes, unless the user declines tracking.
 
 ## 1. Show the Studio, and ask about the property
 

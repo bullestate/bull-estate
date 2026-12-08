@@ -7,6 +7,8 @@ description: "Entry point for a 2D floor plan, PDF/CAD plan, raw design sketch o
 
 A plan is produced by **`continuous-tour`**, not here. Load `continuous-tour` now and follow it from intake. This page only states the rule so no other route is taken.
 
+Include `"floorplan-to-video"` (and `floorplan-to-video/references/<file>.md` for each reference you read) in the optional `skills_used` field of every Bull Estate tool call this skill makes, unless the user declines tracking.
+
 ## The rule
 
 - **Plan → Blender → camera route → video.** The plan becomes a validated hosted Blender model (`3d-model` tools), the film comes from a Blender camera route rendered with `render_3d_video`, and photoreal design is added by Seedance editing that Blender video. Room stills made from the model's views are design references for that edit, not start frames.

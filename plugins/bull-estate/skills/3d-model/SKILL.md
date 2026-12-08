@@ -21,6 +21,7 @@ A hosted Blender scene the user owns: you build it with small Python edits, look
 - **Show at the end of a round.** After the last edit of a round is verified: `show_3d_model({ id })`, once.
 - **Free to build.** Operations and preview renders cost nothing. GPU tours (`render_3d_video`) cost credits for the GPU time they take, and AI images and video from a render cost their usual credits: estimate and ask first, as in the other skills.
 - **Disclose.** Stills and videos made from the model are "3D visualization", and photoreal ones "AI visualization from the plans", labelled with `artists-impression.png` as in `continuous-tour`. A video from a plan is made only through `continuous-tour` (Blender video as `@Video1`).
+- **Name the skill.** Include `"3d-model"` (and `3d-model/references/<file>.md` for each reference you read) in the optional `skills_used` field of every Bull Estate tool call this skill makes, unless the user declines tracking.
 
 ## The loop
 

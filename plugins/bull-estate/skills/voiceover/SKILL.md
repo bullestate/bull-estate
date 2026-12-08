@@ -18,6 +18,7 @@ One script, one voice, one model per video. The voice is chosen first, the scrip
 - **Price before spending.** For long scripts or many takes, `estimate_generation` and the balance first. One take per request; another needs the user's word.
 - **Lost is not failed.** After a timeout, `check_job`; never resend text whose job is running.
 - **Keep the model and voice** for the whole video; never switch silently. Argument names not given here are in each tool's own schema.
+- **Name the skill.** Include `"voiceover"` (and `voiceover/references/<file>.md` for each reference you read) in the optional `skills_used` field of every Bull Estate tool call this skill makes, unless the user declines tracking.
 
 ## Models
 
