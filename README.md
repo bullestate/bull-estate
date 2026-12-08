@@ -66,7 +66,7 @@ The same skills and server are packaged for other clients, following the Agent P
 
 ### Skills
 
-The `bull-estate` skill routes a request to the focused skill for it and handles the first run, credits, uploads and jobs. Each focused skill is a full playbook: the tool sequence, approval points, camera language, and the fidelity and labelling rules.
+The `bull-estate` skill routes a request to the focused skill for it and handles the first run, credits, uploads and jobs. Each focused skill says what it makes and loads its full workflow from the Bull Estate server with `get_workflow`: the tool sequence, approval points, camera language, and the fidelity and labelling rules. Workflows update on the server, with no plugin release.
 
 | Skill | What it does |
 | --- | --- |
@@ -150,7 +150,6 @@ plugins/bull-estate/
   package.json                      Package metadata for npm
   skills/<skill>/SKILL.md           One skill per outcome
   skills/<skill>/agents/openai.yaml Codex and ChatGPT skill metadata
-  skills/<skill>/references/*       Longer reference material
 openai/                             ChatGPT and Codex directory listing, review cases, /mcp/chatgpt server
 skill-variants/openai/              ChatGPT and Codex notes, ChatGPT-only or replacement skills
 scripts/
