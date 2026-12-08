@@ -98,7 +98,7 @@ One connection to the server gives every client these tools:
 | **Image** | `generate_image`, `load_image` |
 | **Video** | `generate_video`, `check_job` |
 | **3D models** | `create_3d_model`, `run_3d_python`, `get_3d_model`, `show_3d_model`, `render_3d_video` |
-| **Motion graphics** | `generate_motion_graphics` |
+| **Video Box and motion graphics** | `create_video_box`, `video_box_exec`, `review_video_box`, `show_video_box`, `list_video_boxes`, `update_video_box`, `render_video_box`, `run_video_box_agent` (the video agent); `generate_motion_graphics` only in the 3D plugin's directory listing |
 | **Speech and music** | `generate_speech`, `design_voice`, `clone_voice`, `transcribe`, `generate_music`, `list_speech_pronunciations`, `add_speech_pronunciations`, `delete_speech_pronunciations` |
 | **Media editing** | `trim_video`, `scale_video`, `extract_frames`, `merge_media`, `add_audio_to_video`, `overlay_images`, `stitch_clips`, `add_subtitles`, `show_media` |
 | **Models** | `list_models`, `get_model_params` |
