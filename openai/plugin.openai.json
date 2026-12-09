@@ -1,6 +1,6 @@
 {
   "name": "app-6b0edeb69b008191afe67ebc1ea4ab97",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Real estate videos, virtual staging and 3D home models from listing photos, floor plans and architectural renders. Blender is built in, so plan-based work starts from a measured 3D model of the home, and leading AI video, image and voice models are picked per shot: house tours, social reels, before/after staging, floor plan walkthroughs, launch films for new developments, twilight exteriors, on-camera presenters, voiceover in 90+ languages, captions, music and branded overlays.",
   "extensions": {
     "com.openai": {
@@ -367,11 +367,14 @@
   },
   "keywords": [
     "real estate video",
+    "property ad",
+    "real estate ad",
+    "floor plan to video",
+    "3d walkthrough",
+    "project launch film",
     "listing video",
     "property tour video",
     "house tour video",
-    "real estate reels",
-    "virtual staging",
     "virtual tour",
     "floor plan to 3d",
     "3d floor plan",
@@ -381,13 +384,10 @@
     "render to video",
     "new development video",
     "pre-construction marketing",
-    "twilight photo",
-    "sky replacement",
     "realtor marketing",
     "real estate agent video",
     "open house video",
     "just listed video",
-    "ai presenter",
     "real estate voiceover",
     "3d house rendering",
     "vacation rental video"
