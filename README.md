@@ -70,10 +70,10 @@ The `get-started` skill runs the first conversation and hands over to the skill 
 
 | Skill | What it does |
 | --- | --- |
-| [`get-started`](plugins/bull-estate/skills/get-started/SKILL.md) | A first conversation: what Bull Estate makes, a few questions about the property and the goal, then the skill that makes it. |
-| [`walkthrough`](plugins/bull-estate/skills/walkthrough/SKILL.md) | Turn a hosted 3D model into a walkable browser tour with room sizes, a tape measure and a top view, as a public link that opens on a computer or phone with no account. |
-| [`continuous-tour`](plugins/bull-estate/skills/continuous-tour/SKILL.md) | Produce a long, continuous walkthrough film that stays true to the plans: a validated Blender model and camera route, approved room designs, Seedance takes guided by the Blender video, a roof-off ascent into the furnished floor plan, and one timed music cue; or a 30-60 second music-driven cinematic one-shot with no cuts. |
-| [`property-film`](plugins/bull-estate/skills/property-film/SKILL.md) | Turn the client's mixed material for one property (renders, photos, logos, brochures, their own footage) into a scripted ad: research and script first, narration recorded first, shots cut to its words with bold camera moves, and a closer on the project's hero frame with its logo and call to action. |
+| [`get-started`](plugins/bull-estate/skills/get-started/SKILL.md) | A first conversation: what Bull Estate makes, a few questions about the property and the goal, then the skill that fits the material. |
+| [`plan-to-film`](plugins/bull-estate/skills/plan-to-film/SKILL.md) | A cinematic film of a home from its floor plan alone: a measured Blender model, room designs approved by the user, then a professional video of the home guided by the model, with one music cue. |
+| [`property-ad`](plugins/bull-estate/skills/property-ad/SKILL.md) | A scripted ad film from renders, photos, a brochure or a logo: narration and music or music only, bold camera moves, and a graphic closer with a call to action (phone, logo or link). |
+| [`virtual-tour`](plugins/bull-estate/skills/virtual-tour/SKILL.md) | A link where anyone walks through the home in the browser, like a computer game, and measures rooms and walls; opens on a computer or phone with no account. |
 
 ### MCP tools
 

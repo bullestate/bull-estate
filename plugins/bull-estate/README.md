@@ -23,10 +23,10 @@ In Claude Code run `/mcp`, choose `bull-estate` and sign in. In Claude desktop o
 
 | Skill | Use it for |
 |---|---|
-| `get-started` | A first conversation: what Bull Estate makes, a few questions about you and your property, then the right workflow through to a finished video (the first one free) |
-| `continuous-tour` | Floor plan or PDF plan to a measured Blender model, a camera route and a continuous video tour |
-| `property-film` | A researched, scripted film from any mix of renders, photos and documents, cut from multi-shot Seedance sequences |
-| `walkthrough` | Walk through the home in the browser, measure rooms, share a link |
+| `get-started` | A first conversation: what Bull Estate makes, a few questions about you and your property, then the skill that fits your material |
+| `plan-to-film` | A cinematic film of a home from its floor plan alone: a measured 3D model, approved room designs, a professional video guided by the model |
+| `property-ad` | A scripted ad from renders, photos, a brochure or a logo, with narration and music or music only, ending on a call to action |
+| `virtual-tour` | Walk through the home in the browser like a game, measure rooms and walls, share a link |
 
 ## Honest listings
 

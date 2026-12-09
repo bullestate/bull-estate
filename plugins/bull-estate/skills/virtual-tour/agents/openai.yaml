@@ -1,7 +1,7 @@
 interface:
-  display_name: "Bull Estate — Property Film"
-  short_description: "Turn client material into a scripted property ad"
-  default_prompt: "Use $property-film for this."
+  display_name: "Bull Estate — Virtual Tour"
+  short_description: "Walk a home in the browser and measure it"
+  default_prompt: "Use $virtual-tour for this."
 dependencies:
   tools:
     - type: "mcp"
