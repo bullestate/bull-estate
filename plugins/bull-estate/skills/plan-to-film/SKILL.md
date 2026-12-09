@@ -14,10 +14,11 @@ description: "Turn a floor plan (PDF, CAD or a sketch) into a cinematic film of 
 1. Read the plan and register the source evidence
 2. Design the plan when it is not designed
 3. Build and validate the hosted Blender model, furnished
-4. Animate one continuous camera route and inspect it
-5. Approve the photoreal room designs that will guide the video
-6. Render the Blender-guided video segments
-7. Add the music cue, check the seams and deliver
+4. Make the music and read its beat map
+5. Time one continuous camera route to the music and inspect it
+6. Approve the photoreal room designs that will guide the video
+7. Render the Blender-guided video
+8. Check the seams and deliver
 
 ## Start here
 
