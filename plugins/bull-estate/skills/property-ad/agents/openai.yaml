@@ -1,7 +1,7 @@
 interface:
-  display_name: "Bull Estate — Render to Film"
-  short_description: "Turn architectural renders into a launch film"
-  default_prompt: "Use $render-to-film for this."
+  display_name: "Bull Estate — Property Ad"
+  short_description: "A scripted property ad with a call to action"
+  default_prompt: "Use $property-ad for this."
 dependencies:
   tools:
     - type: "mcp"

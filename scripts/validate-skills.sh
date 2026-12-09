@@ -21,8 +21,8 @@ for skill in "${skills[@]}"; do
   grep -qF "\$$skill" "$ui_file" || fail "$skill default_prompt must mention \$$skill."
   short="$(sed -n 's/^  short_description: "\(.*\)"$/\1/p' "$ui_file")"
   (( ${#short} >= 25 && ${#short} <= 64 )) || fail "$skill short_description must be 25-64 characters."
-  [[ "$skill" == bull-estate ]] || grep -qF "\`$skill\`" "$skills_root/bull-estate/SKILL.md" ||
-    fail "The bull-estate router does not route to $skill."
+  [[ "$skill" == get-started ]] || sed -n 3p "$skills_root/get-started/SKILL.md" | grep -qF "$skill" ||
+    fail "get-started does not hand over to $skill."
 done
 
 # The Codex manifest repeats the portable OpenAI listing metadata.

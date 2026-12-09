@@ -1,7 +1,7 @@
 interface:
-  display_name: "Bull Estate — Continuous Tour Film"
-  short_description: "Plan-accurate walkthrough or cinematic one-shot film"
-  default_prompt: "Use $continuous-tour for this."
+  display_name: "Bull Estate — Plan to Film"
+  short_description: "A cinematic film of a home from its floor plan"
+  default_prompt: "Use $plan-to-film for this."
 dependencies:
   tools:
     - type: "mcp"
