@@ -14,14 +14,14 @@ test("skill variants add, replace and exclude skills in the OpenAI package", () 
   const copy = fs.mkdtempSync(path.join(os.tmpdir(), "bull-estate-openai-test-"));
   for (const dir of ["scripts", "plugins", "openai", "skill-variants"]) fs.cpSync(path.join(repo, dir), path.join(copy, dir), { recursive: true });
   const variants = path.join(copy, "skill-variants/openai");
-  fs.writeFileSync(path.join(variants, "exclude.txt"), "# Claude only\nmusic\n");
+  fs.writeFileSync(path.join(variants, "exclude.txt"), "# Claude only\nproperty-film\n");
   const skill = (name, body) => {
     fs.mkdirSync(path.join(variants, "skills", name, "agents"), { recursive: true });
     fs.writeFileSync(path.join(variants, "skills", name, "SKILL.md"), `---\nname: ${name}\ndescription: "Test."\n---\n\n${body}\n`);
-    fs.copyFileSync(path.join(repo, "plugins/bull-estate/skills/captions/agents/openai.yaml"), path.join(variants, "skills", name, "agents/openai.yaml"));
+    fs.copyFileSync(path.join(repo, "plugins/bull-estate/skills/walkthrough/agents/openai.yaml"), path.join(variants, "skills", name, "agents/openai.yaml"));
   };
   skill("chatgpt-only", "Only in ChatGPT.");
-  skill("captions", "ChatGPT captions.");
+  skill("walkthrough", "ChatGPT walkthrough.");
 
   execFileSync("node", [path.join(copy, "scripts/build-openai-plugin.mjs")], { stdio: "pipe" });
   const { version } = JSON.parse(fs.readFileSync(path.join(repo, "openai/plugin.openai.json"), "utf8"));
@@ -29,9 +29,9 @@ test("skill variants add, replace and exclude skills in the OpenAI package", () 
   const files = execFileSync("unzip", ["-Z1", zip], { encoding: "utf8" }).split("\n");
   const read = (entry) => execFileSync("unzip", ["-p", zip, entry], { encoding: "utf8" });
 
-  assert.ok(!files.some((f) => f.startsWith("skills/music/")), "excluded skill is left out");
+  assert.ok(!files.some((f) => f.startsWith("skills/property-film/")), "excluded skill is left out");
   assert.match(read("skills/chatgpt-only/SKILL.md"), /Only in ChatGPT\.[\s\S]*In ChatGPT or Codex/);
-  assert.match(read("skills/captions/SKILL.md"), /ChatGPT captions\./, "variant replaces the common skill");
+  assert.match(read("skills/walkthrough/SKILL.md"), /ChatGPT walkthrough\./, "variant replaces the common skill");
   assert.ok(files.includes("skills/chatgpt-only/references/chatgpt-and-codex.md"));
   assert.match(read("skills/chatgpt-only/agents/openai.yaml"), /url: "https:\/\/app\.bullestate\.co\/mcp\/chatgpt"/);
   assert.ok(!files.some((f) => f.startsWith(".claude-plugin/") || f === ".mcp.json"));

@@ -1,6 +1,6 @@
 ---
 name: get-started
-description: "Start a new or unsure Bull Estate user: say what Bull Estate makes from listing photos, floor plans, renders or mixed material (listing tours, reels, virtual staging, twilight exteriors, a 3D home with a walkable link, plan walkthrough films, launch films, scripted ads, presenters), ask a few questions about what they have, what it is for and who they are, then hand over to the core skill that makes it (listing-video, social-reel, virtual-staging, twilight-luxury, continuous-tour, 3d-model, render-to-film, property-film, presenter-video). Use for a first conversation, 'what can you do', 'help me start', a demo, or 'make me a video' when the format or the material is not clear yet; a clear request with its material goes straight to its focused skill."
+description: "Start a new or unsure Bull Estate user: say what Bull Estate makes (a cinematic film of a home from its floor plan, a scripted property film from renders, photos and other material, and a walkable 3D tour link with measurements), ask a few questions about what they have, what it is for and who they are, then hand over to the core skill that makes it (continuous-tour, property-film, walkthrough). Use for a first conversation, 'what can you do', 'help me start', a demo, or 'make me a video' when the format or the material is not clear yet; a clear request with its material goes straight to its focused skill."
 ---
 
 # Get started: what Bull Estate makes, then the right workflow

@@ -1,6 +1,6 @@
 ---
 name: continuous-tour
-description: "Produce a plan-accurate film of a home from a validated hosted Blender model: a long continuous walkthrough (approved photoreal room designs, sequential Seedance takes guided by the Blender video, a roof-off ascent into the furnished floor plan, one timed music cue) or a 30-60 second music-driven cinematic one-shot with no cuts. Use for a seamless plan-accurate tour, an unbroken one-take walkthrough, a cinematic property film or a sales film from architectural plans, a floor plan to video, plan to 3D tour, or any video from a PDF/CAD plan or design sketch; this is the route for every video made from a floor plan (floorplan-to-video hands over to it)."
+description: "Produce a plan-accurate film of a home from a validated hosted Blender model: a long continuous walkthrough (approved photoreal room designs, sequential Seedance takes guided by the Blender video, a roof-off ascent into the furnished floor plan, one timed music cue) or a 30-60 second music-driven cinematic one-shot with no cuts. Use for a seamless plan-accurate tour, an unbroken one-take walkthrough, a cinematic property film or a sales film from architectural plans, a floor plan to video, plan to 3D tour, or any video from a PDF/CAD plan or design sketch; this is the route for every video made from a floor plan."
 ---
 
 # Continuous tour film
