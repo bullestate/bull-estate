@@ -5,20 +5,22 @@ description: "Turn a floor plan (PDF, CAD or a sketch) into a cinematic film of 
 
 # Plan to film
 
-**What comes out:** A cinematic film of the home made from its floor plan alone: a measured 3D model, room designs approved by the user, then a professional video of the home guided by the model, with one music cue.
+**What comes out:** A 30 second cinematic film of the home made from its floor plan alone: a measured 3D model, photoreal room designs, then one continuous shot guided by the model and timed to music, ending with the roof lifting off and a rise to the furnished plan seen from above.
 
 **What it needs:** A floor plan with dimensions. Optional: renders or photos for the design, a style, the music mood.
 
 ## Steps
 
-1. Read the plan and register the source evidence
+1. Read and calibrate the plan, build the shell of the model
 2. Design the plan when it is not designed
-3. Build and validate the hosted Blender model, furnished
-4. Make the music and read its beat map
-5. Time one continuous camera route to the music and inspect it
-6. Approve the photoreal room designs that will guide the video
-7. Render the Blender-guided video
-8. Check the seams and deliver
+3. Furnish the model and check its dimensions and light against the plan
+4. Make the music and read its analysis
+5. Time one camera route to the music's real changes and show a free sketch
+6. Render the route on GPU
+7. Make the photoreal stills that will guide the video
+8. Render the film in one take
+9. Check the film against the render
+10. Add the score and the label, and deliver
 
 ## Start here
 
