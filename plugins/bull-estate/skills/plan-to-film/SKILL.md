@@ -11,14 +11,14 @@ description: "Turn a floor plan (PDF, CAD or a sketch) into a cinematic film of 
 
 ## Steps
 
-1. Read and calibrate the plan, build the shell of the model
+1. Read and calibrate the plan, list its furniture, build the shell of the model
 2. Make the designed plan, unless the plan already is one
-3. Furnish the model and check its dimensions, openings and light against the plan
+3. Furnish the model and check its dimensions, openings, furniture and light against the plan
 4. Make the music and read its analysis
-5. Time one camera route to the music's real changes and show a free sketch
-6. Render the route on GPU and show it with the music
-7. Make the photoreal stills that will guide the video
-8. Render the film in one take, as a draft with the music
+5. Time one camera route to the music's real changes, with a signature dolly along one long piece
+6. Render the route on GPU at 480p and show it with the music
+7. Make the photoreal stills that will guide the video and show them in one gallery
+8. Render the film in one take from the render with its music, as a draft
 9. Check the draft against the render
 10. After the draft is approved, render the same take at 1080p, add the score and the label, and deliver
 
