@@ -1,6 +1,6 @@
 ---
 name: plan-to-film
-description: "Turn a floor plan (PDF, CAD or a sketch) into a cinematic film of the home, from the plan alone: the home built as a measured 3D model in Blender, its rooms designed for the user's approval, then a professional cinematic video of the home guided by the model, with one music cue. Use for a floor plan to video, a film of a home before it is built or furnished, a plan-accurate tour or one-shot, or any video from a PDF/CAD plan or design sketch of a home; renders of a whole building or project go to property-ad, and a link to walk through the home is virtual-tour."
+description: "Turn a floor plan (PDF, CAD or a sketch) into a cinematic film of the home, from the plan alone: the home built as a measured 3D model in Blender, its rooms designed, then a professional cinematic video of the home guided by the model, with one music cue. Use for a floor plan to video, a film of a home before it is built or furnished, a plan-accurate tour or one-shot, or any video from a PDF/CAD plan or design sketch of a home; renders of a whole building or project go to property-ad, and a link to walk through the home is virtual-tour."
 ---
 
 # Plan to film
