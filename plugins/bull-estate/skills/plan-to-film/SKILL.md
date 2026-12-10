@@ -20,7 +20,7 @@ description: "Turn a floor plan (PDF, CAD or a sketch) into a cinematic film of 
 7. Make the photoreal stills that will guide the video and show them in one gallery
 8. Render the film in one take from the render with its music, as a draft
 9. Check the draft against the render
-10. After the draft is approved, render the same take at 1080p, add the score and the label, and deliver
+10. After the draft is approved, render the same take at 1080p with its music, and deliver
 
 ## Start here
 
