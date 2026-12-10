@@ -7,20 +7,20 @@ description: "Turn a floor plan (PDF, CAD or a sketch) into a cinematic film of 
 
 **What comes out:** A 30 second cinematic film of the home made from its floor plan alone: a measured 3D model, photoreal room designs, then one continuous shot guided by the model and timed to music, ending with the roof lifting off and a rise to the furnished plan seen from above.
 
-**What it needs:** A floor plan with dimensions. Optional: renders or photos for the design, a style, the music mood.
+**What it needs:** A floor plan with dimensions; the plan alone is enough. Anything else on the home helps: renders, photos, a design reference, a finishes specification, the address and floor, the music mood.
 
 ## Steps
 
 1. Read and calibrate the plan, build the shell of the model
-2. Design the plan when it is not designed
-3. Furnish the model and check its dimensions and light against the plan
+2. Make the designed plan, unless the plan already is one
+3. Furnish the model and check its dimensions, openings and light against the plan
 4. Make the music and read its analysis
 5. Time one camera route to the music's real changes and show a free sketch
-6. Render the route on GPU
+6. Render the route on GPU and show it with the music
 7. Make the photoreal stills that will guide the video
-8. Render the film in one take
-9. Check the film against the render
-10. Add the score and the label, and deliver
+8. Render the film in one take, as a draft with the music
+9. Check the draft against the render
+10. After the draft is approved, render the same take at 1080p, add the score and the label, and deliver
 
 ## Start here
 
