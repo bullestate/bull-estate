@@ -11,14 +11,11 @@ description: "Turn renders, photos, a brochure, a logo or a project page of one 
 
 ## Steps
 
-1. Collect and sort the material
-2. Ask the user
-3. Research the property
-4. The property brief and the script
-5. Frames and the hero frame
-6. Plan the sequences, estimate, render
-7. Check, finals, the closer
-8. Sound, cut, deliver
+1. Collect, sort and research the material
+2. Ask, then the script (the user's approval), narration and music
+3. Film the scenes
+4. The draft with sound (the user's approval)
+5. The final film, with the logo and phone at the end
 
 ## Start here
 
