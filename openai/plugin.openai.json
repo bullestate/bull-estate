@@ -1,45 +1,36 @@
 {
   "name": "app-6b0edeb69b008191afe67ebc1ea4ab97",
-  "version": "1.1.1",
-  "description": "Real estate videos, virtual staging and 3D home models from listing photos, floor plans and architectural renders. Blender is built in, so plan-based work starts from a measured 3D model of the home, and leading AI video, image and voice models are picked per shot: house tours, social reels, before/after staging, floor plan walkthroughs, launch films for new developments, twilight exteriors, on-camera presenters, voiceover in 90+ languages, captions, music and branded overlays.",
+  "version": "1.1.2",
+  "description": "Bull Estate makes three things for a property: a cinematic film of a home from its floor plan, a scripted property ad from renders and photos, and a virtual tour anyone can walk through in the browser and measure. Blender is built in, so a film or tour from a plan starts from a measured 3D model of the home, and leading AI video, image and voice models are picked per shot. The ad can carry narration in 90+ languages (Hebrew included), music, captions and your logo and phone number.",
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Bull Estate: Listing Videos",
-        "shortDescription": "Virtual staging, 3D & reels",
-        "longDescription": "Turn listing photos, floor plans and architectural renders into property videos, virtual staging and 3D home models, right in ChatGPT. Attach your media and say what you need. Bull Estate plans the shots, shows you the key frames along the way, and delivers the finished video.\n\nWhat makes Bull Estate different:\n• Real 3D modelling built in. Blender, the professional 3D software, runs inside Bull Estate. From a floor plan or a sketch it first builds a measured 3D model of the home, then designs the rooms, camera moves and walkthroughs from that model, so the layout and proportions come from the plan rather than guesswork.\n• Many AI models, one studio. Bull Estate works with several leading AI video, image and voice models and picks one suited to each shot and voice, so you don't have to compare tools yourself.\n• Real stays real. Bull Estate is designed to leave the walls, windows, views and fixed fixtures in photos of a real home as they are.\n\nWhat you can make:\n• Listing videos and house tours: a cinematic tour from your listing photos, with smooth camera moves designed to keep each room as photographed, in 16:9 for YouTube and listing sites plus a 9:16 cut.\n• Social reels: 15 to 30 second vertical videos for Instagram Reels, TikTok and YouTube Shorts, such as \"Just listed\", \"Open house\" and \"Just sold\" posts, price reveals and agent intros.\n• Virtual staging: furnish empty rooms in the style you choose, declutter, and show before/after comparisons as stills or short clips.\n• Floor plan to 3D: turn a 2D floor plan or a hand sketch into an interactive 3D model of the home, a dollhouse view, photoreal room designs and a walkthrough video based on the plan.\n• New developments and off-plan sales: launch films from architectural renders, with aerial and facade moves, lobby and amenity sequences, unit interiors and a developer end card.\n• Exteriors: day-to-dusk twilight, a blue sky in place of a grey one, glowing windows, moving clouds and water, and drone-style rises.\n• Presenters and narration: an on-camera agent, architect or designer, or your own digital twin, walking viewers through the home, and voiceover in 90+ languages, with native Hebrew.\n• Finishing touches: captions and subtitles (right-to-left included), a music bed, and branded titles with the address, price, beds, baths and size, your logo, agent card and contact details.\n\nWho it's for: real estate agents and brokers, developers and new-home sales teams, architects and interior designers, home stagers, real estate photographers, vacation-rental hosts, property managers, and owners selling a home or planning a build.\n\nHonest listings: staged and enhanced media carries a \"Virtually staged\" or \"AI-enhanced\" label by default, renders are labelled as an artist's impression, and your original photos are kept alongside.\n\nGood to know: Bull Estate makes images, video and audio. It does not search for homes, estimate prices, or post to your social accounts or listing portals. A video takes a few minutes. In Review mode you approve each video request before it renders. AI results can vary, so review each image and video before you use it.",
+        "displayName": "Bull Estate: Films & Tours",
+        "shortDescription": "Plan films, ads & 3D tours",
+        "longDescription": "Turn a floor plan, renders or photos of a property into a film, an ad or a walkable tour, right in ChatGPT. Attach what you have and say what it is for. Bull Estate recommends the right one, shows you the key frames along the way, and delivers the finished piece.\n\nWhat you can make:\n• A film from a floor plan: from a PDF, CAD plan or sketch, Bull Estate builds the home as a measured 3D model, designs the rooms, and films a continuous cinematic walk through it with music, ending on the furnished floor plan from above. Made for homes that are not built or not furnished yet.\n• A property ad: from renders, photos, a brochure or a logo, a 30 to 90 second scripted ad with narration or music, captions, and your logo and phone number at the end. For a listing, a project launch or social media.\n• A virtual tour: a link anyone can open on a computer or phone to walk through the home in 3D, with room names, a top view and a tape measure for rooms and walls.\n\nWhat makes Bull Estate different:\n• Real 3D modelling built in. Blender, the professional 3D software, runs inside Bull Estate, so the layout and proportions of a film or tour come from the plan rather than guesswork.\n• Many AI models, one studio. Bull Estate picks a leading video, image and voice model suited to each shot and voice.\n• Real stays real. In photos of a real home, walls, windows, views and fixed fixtures stay as they are, and generated or enhanced media is labelled.\n\nWho it's for: real estate agents and brokers, developers and new-home sales teams, architects and interior designers, and owners selling a home or planning a build.\n\nGood to know: Bull Estate makes images, video and audio. It does not search for homes, estimate prices, or post to your social accounts or listing portals. A video takes a few minutes. In Review mode you approve each video request before it renders. AI results can vary, so review each image and video before you use it.",
         "developerName": "Bull Estate",
         "category": "Creativity",
         "capabilities": [
-          "Listing videos and house tours from listing photos",
-          "Vertical reels for Instagram, TikTok and YouTube Shorts",
-          "Just listed, open house and just sold videos",
-          "Virtual staging of empty rooms, with before and after",
-          "Decluttering rooms in listing photos",
-          "Measured 3D models of the home in built-in Blender, from plans or sketches",
-          "Interactive 3D viewer, 3D floor plans and dollhouse views",
-          "Floor plan walkthrough videos based on the 3D model",
-          "Photoreal room designs from a floor plan",
-          "Launch films for new developments from architectural renders",
-          "Off-plan and pre-construction marketing videos",
-          "Twilight photos and sky replacement",
-          "Drone-style exteriors with moving clouds and water",
-          "Leading AI video, image and voice models, picked per shot",
-          "On-camera agent presenters and digital twins",
-          "Voiceover in 90+ languages, including Hebrew",
-          "Captions and subtitles, including right-to-left",
-          "Music beds for property videos",
-          "Branded price, address, agent and logo overlays",
-          "Vacation rental promo videos"
+          "Cinematic films of a home from its floor plan, PDF, CAD plan or sketch",
+          "Measured 3D models of the home in built-in Blender",
+          "Photoreal room designs from a floor plan, approved before filming",
+          "Continuous one-take walkthroughs with music, ending on the furnished floor plan",
+          "Scripted property ads from renders, photos, a brochure or a logo",
+          "Launch films for new developments and off-plan projects",
+          "Narration in 90+ languages, including Hebrew, or your own cloned voice",
+          "Music, captions (right-to-left included), logo and phone on the end card",
+          "Virtual tour links to walk through a home in the browser, on computer or phone",
+          "Room names, top view and a tape measure for rooms and walls",
+          "Leading AI video, image and voice models, picked per shot"
         ],
         "websiteURL": "https://bullestate.co",
         "supportURL": "https://bullestate.co/how-to-connect/",
         "privacyPolicyURL": "https://bullestate.co/privacy/",
         "termsOfServiceURL": "https://bullestate.co/terms/",
         "defaultPrompt": [
-          "Turn these listing photos into a 30-second house tour video, with a 9:16 reel for Instagram.",
-          "Virtually stage this empty living room in a warm modern style and show me a before and after.",
-          "Turn this floor plan into a 3D model of the home and make a walkthrough video."
+          "Turn this floor plan into a cinematic film of the apartment, furnished in a warm modern style.",
+          "Make a 45-second ad for this project from these renders, with narration and our logo at the end.",
+          "Give me a link where buyers can walk through this home and measure the rooms."
         ],
         "brandColor": "#382848",
         "brandColorDark": "#5DF9CA",
@@ -103,7 +94,7 @@
         "commerce_description": "Bull Estate does not sell anything in ChatGPT. When a request needs more credits, the plugin says so and links to an informational page about credits and plans."
       },
       "publication": {
-        "release_notes": "Bull Estate now makes three things for a property: a cinematic film of a home from its floor plan, a scripted property ad from renders and photos, and a virtual tour you can walk through and measure. New here? Get started asks what you have and picks the right one; or go straight to Plan to film, Property ad or Virtual tour.",
+        "release_notes": "The listing now describes the three things Bull Estate makes: a cinematic film of a home from its floor plan, a scripted property ad from renders and photos, and a virtual tour you can walk through and measure. New here? Get started asks what you have and picks the right one.",
         "translations": {
           "de-DE": {
             "subtitle": "Virtual Staging, 3D & Reels",
