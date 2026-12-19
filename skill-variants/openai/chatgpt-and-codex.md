@@ -24,4 +24,5 @@ Never use `get_upload_url` for a ChatGPT attachment: ChatGPT cannot reach the up
 
 - **Video approval:** in Review mode a video call shows a card and nothing renders until the user presses Generate on it. Say how many cards to expect, then stop. The card is the approval for the render: never ask for it again in chat. A workflow's yes to the plan and its price in chat, before the call, still stands.
 - **Video project card:** a video project shows as a card with its shots, takes and timeline. The user can make storyboards and clips, choose takes and export from the card's buttons.
+- **Video Box card:** a property ad's film lives in its Video Box: `show_video_box` plays the clips, narration, music, captions and closer together, and the user watches, asks for changes and exports there. Export the ad with `render_video_box`, never `assemble_video`.
 - **3D viewer:** `show_3d_model` opens the interactive model in a card the user can orbit. Show it once at the end of an edit round, not after every step.
