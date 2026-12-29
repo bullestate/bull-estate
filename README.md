@@ -2,7 +2,7 @@
 
 **A real-estate video plugin for Claude, Claude Code, ChatGPT and Codex.** Start from a sketch, a 2D floor plan or listing photos. Bull Estate builds a Blender 3D model of the home, renders visualizations that stay true to that model, and cuts them into narrated listing films with captions and the agent's branding.
 
-> [bullestate.co](https://bullestate.co) | [Pricing](https://bullestate.co/pricing/) | [Install guide](https://bullestate.co/how-to-connect/)
+> [bullestate.co](https://bullestate.co) | [Pricing](https://bullestate.co/pricing/) | [Install guide](https://bullestate.co/how-to-connect/) | [Add to ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b0edeb69b008191afe67ebc1ea4ab97)
 
 Everything runs on Bull Estate's hosted MCP server at `https://app.bullestate.co/mcp`. You sign in once in the browser; there are no API keys to copy, and one account and credit balance work in every client.
 
@@ -31,18 +31,17 @@ Use one of the two, not both: two connections to the same server make Claude's s
 
 ### ChatGPT
 
-Until Bull Estate is listed in ChatGPT's directory, upload the plugin yourself:
+Bull Estate is listed in ChatGPT's plugin directory as **Bull Estate: Listing Videos**.
 
-1. Download [bull-estate-chatgpt.zip](https://bullestate.co/downloads/bull-estate-chatgpt.zip). Keep it zipped.
-2. Open [ChatGPT Plugins](https://chatgpt.com/plugins), select **Add**, then **Upload plugin archive**, and pick the ZIP.
-3. Install Bull Estate and sign in.
-4. In a new chat, type `@` and pick **Bull Estate**.
+1. Open [Bull Estate in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b0edeb69b008191afe67ebc1ea4ab97), or search for Bull Estate under **Plugins**.
+2. Select **Install plugin** and sign in.
+3. In a new chat, type `@` and pick **Bull Estate**.
 
-Your plan or workspace policy decides whether you can upload plugins. Without **Upload plugin archive**, use **Add** → **Add custom MCP server** with `https://app.bullestate.co/mcp` and OAuth if your workspace offers it. The ZIP is built with `node scripts/build-openai-plugin.mjs --public`.
+The plugin brings the connection and all the skills. On a Business or Enterprise workspace, an admin may need to allow it first. Added Bull Estate as a custom MCP server or an uploaded ZIP before? Remove that copy, so it doesn't show up twice.
 
 ### Codex
 
-Update Codex first; older versions can't complete Bull Estate's sign-in.
+Install it from the same [plugin page as ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b0edeb69b008191afe67ebc1ea4ab97), or in the terminal. Update Codex first; older versions can't complete Bull Estate's sign-in.
 
 ```bash
 codex plugin marketplace add bullestate/bull-estate
