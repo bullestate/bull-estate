@@ -41,21 +41,17 @@ The plugin brings the connection and all the skills. On a Business or Enterprise
 
 ### Codex
 
-Install it from the same [plugin page as ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b0edeb69b008191afe67ebc1ea4ab97), or in the terminal. Update Codex first; older versions can't complete Bull Estate's sign-in.
+The same listing installs Bull Estate in Codex. Update Codex first; older versions can't complete Bull Estate's sign-in.
 
-```bash
-codex plugin marketplace add bullestate/bull-estate
-codex plugin add bull-estate@bull-estate
-codex mcp login bull-estate
-```
+1. Open [Bull Estate's plugin page](https://chatgpt.com/plugins/plugin_asdk_app_6b0edeb69b008191afe67ebc1ea4ab97) and select **Install plugin**.
+2. Start a new Codex session, sign in when it asks, and ask it to use Bull Estate.
 
-The plugin brings the connection and all the skills below. The last command opens the browser sign-in. Then start a new Codex session and ask it to use Bull Estate. If you added the server with `codex mcp add` before, remove it first with `codex mcp remove bull-estate`.
+The plugin brings the connection and all the skills below. Installed it from this repository or added the server by hand before? Remove that copy first, with `codex plugin remove bull-estate@bull-estate` or `codex mcp remove bull-estate`, so it doesn't show up twice.
 
 ### Cursor, Hermes and other agents
 
 The same skills and server are packaged for other clients, following the Agent Plugins layout:
 
-- **Codex** reads `.agents/plugins/marketplace.json` and `plugins/bull-estate/.codex-plugin/plugin.json`; each skill's `agents/openai.yaml` names the Bull Estate server.
 - **Cursor** reads `.cursor-plugin/marketplace.json` and `plugins/bull-estate/.cursor-plugin/plugin.json`. To test locally, link the plugin folder: `ln -s /path/to/bull-estate/plugins/bull-estate ~/.cursor/plugins/local/bull-estate`.
 - **Hermes and other Agent Plugins v1 clients** read `plugins/bull-estate/plugin.json` and `mcp.json`. With Hermes, connecting the server directly is the reliable path: `hermes mcp add bull-estate --url https://app.bullestate.co/mcp --auth oauth`, then `hermes mcp login bull-estate`.
 
